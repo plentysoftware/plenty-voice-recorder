@@ -358,6 +358,12 @@
     <string name="rec_cut_name">%s (cut)</string>
 
     <!-- Your data, About -->
+    <string name="rec_space_recordings">Recordings</string>
+    <string name="rec_space_bin">Recycle bin</string>
+    <string name="rec_space_models">Transcription models</string>
+    <string name="rec_space_waiting">Waiting to be transcribed</string>
+    <string name="rec_space_waveforms">Waveforms</string>
+    <string name="rec_space_nothing">Nothing yet.</string>
     <string name="rec_folder_section">Recordings as sound files</string>
     <string name="rec_made_by">Made by</string>
     <string name="rec_whats_new">What\'s new</string>

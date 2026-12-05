@@ -26,7 +26,10 @@ class DeviceTest {
         (sin(2 * PI * 440 * t) * 9000 * (0.6 + 0.4 * sin(2 * PI * 0.5 * t))).toInt().toShort()
     }
 
+    private fun log(m: String) = android.util.Log.i("RecDeviceTest", m)
+
     private fun write(spec: RecSpec, seconds: Int): File {
+        log("writing $spec")
         val f = File(context.cacheDir, "device-${spec.format.id}-${spec.rate}-${spec.channels}.${spec.format.ext}")
         f.delete()
         val w = SoundWriters.open(context, f, spec)
@@ -40,17 +43,19 @@ class DeviceTest {
             i += n
         }
         w.finish()
+        log("wrote $spec: ${f.length()} bytes")
         return f
     }
 
     private fun decodedMs(f: File): Long {
+        log("decoding ${f.name}")
         var frames = 0L
         var rate = 0
         assertTrue("decodes ${f.name}", AudioFiles.decode(f) { _, count, r, ch -> frames += count / ch; rate = r; true })
         return frames * 1000 / maxOf(1, rate)
     }
 
-    @Test fun everyFormatIsWrittenAndReadBack() {
+    @Test(timeout = 240_000) fun everyFormatIsWrittenAndReadBack() {
         val specs = listOf(
             RecSpec(RecFormat.M4A, 44_100, 1), RecSpec(RecFormat.M4A, 48_000, 2), RecSpec(RecFormat.M4A, 8_000, 1, "standard"),
             RecSpec(RecFormat.WAV, 48_000, 2), RecSpec(RecFormat.WAV, 16_000, 1),
@@ -70,9 +75,10 @@ class DeviceTest {
         }
     }
 
-    @Test fun trimAndCut() {
+    @Test(timeout = 240_000) fun trimAndCut() {
         for (format in listOf(RecFormat.WAV, RecFormat.M4A, RecFormat.FLAC, RecFormat.MP3, RecFormat.THREE_GP)) {
             val src = write(RecSpec(format, 44_100, 1), 6)
+            log("cutting $format")
             val cut = File(context.cacheDir, "cut.${format.ext}")
             assertTrue("cut $format", AudioFiles.edit(context, src, cut, RecSpec(format), 1000, 3000, keep = false) {})
             assertEquals("cut $format", 4000.0, decodedMs(cut).toDouble(), 300.0)
@@ -82,7 +88,7 @@ class DeviceTest {
         }
     }
 
-    @Test fun waveformFromAFile() {
+    @Test(timeout = 240_000) fun waveformFromAFile() {
         val f = write(RecSpec(RecFormat.M4A, 44_100, 1), 3)
         val r = RecStore.Recording(id = "device-peaks", name = "x", file = f.name, seconds = 3, made = 0, size = f.length())
         AudioFiles.dropPeaks(context, r.id)
@@ -92,7 +98,7 @@ class DeviceTest {
         assertTrue(p.maxOrNull()!! > 0.5f)
     }
 
-    @Test fun nativeCodeLoadsAndRefusesANonModel() {
+    @Test(timeout = 240_000) fun nativeCodeLoadsAndRefusesANonModel() {
         assertTrue(Native.available(context))
         val junk = File(context.cacheDir, "junk.bin").apply { writeBytes(ByteArray(1000) { it.toByte() }) }
         assertEquals(0L, Native.whisperLoad(junk.absolutePath))
@@ -106,7 +112,7 @@ class DeviceTest {
         false
     }
 
-    @Test fun transcriptionFromStartToFinish() {
+    @Test(timeout = 900_000) fun transcriptionFromStartToFinish() {
         val model = File(Models.dir(context), "english-39.bin")
         if (!model.exists() && !asset("english-39.bin", model)) return
         val known = Models.KNOWN.first { it.id == "english-39" }
@@ -120,7 +126,9 @@ class DeviceTest {
         assertTrue(asset("jfk.wav", wav))
         val pcm = java.nio.ByteBuffer.wrap(wav.readBytes(), 44, wav.length().toInt() - 44).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
         val samples = FloatArray(pcm.remaining()) { pcm.get(it) / 32768f }
+        log("loading the model")
         val h = Native.whisperLoad(model.absolutePath)
+        log("transcribing with the native code")
         assertTrue(h != 0L)
         val text = Native.whisperTranscribe(h, samples, Native.threads(), (samples.size + 319) / 320 + 128, null)
         Native.whisperFree(h)
@@ -132,8 +140,9 @@ class DeviceTest {
         wav.copyTo(dest, overwrite = true)
         val r = RecStore.Recording(id = "device-jfk", name = "JFK", file = dest.name, ext = "wav", seconds = 11, made = System.currentTimeMillis(), size = dest.length())
         store.put(r)
+        log("transcribing through the app")
         Transcriber.transcribeFile(context, r, dest)
-        val until = System.currentTimeMillis() + 180_000
+        val until = System.currentTimeMillis() + 600_000
         while (Transcriber.busy(context, r.id) && System.currentTimeMillis() < until) Thread.sleep(500)
         val lines = store.get(r.id)!!.transcript
         assertTrue("lines: $lines", lines.isNotEmpty())

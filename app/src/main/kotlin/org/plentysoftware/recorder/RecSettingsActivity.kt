@@ -212,14 +212,32 @@ class RecSettingsActivity : RecBaseActivity() {
                 SettingsSection(
                     s(R.string.rec_storage), listOf(
                         SettingsRow.Action(s(R.string.rec_space_used), value = {
-                            val store = RecStore.get(this)
-                            val bytes = listOf(store.dir, store.binDir).sumOf { d -> d.listFiles()?.sumOf { it.length() } ?: 0L }
-                            android.text.format.Formatter.formatShortFileSize(this, bytes)
-                        }) {},
+                            Models.size(this, space().sumOf { it.second })
+                        }) { a ->
+                            // what takes the room, in plain words
+                            val parts = space().filter { it.second > 0 }
+                            val text = if (parts.isEmpty()) s(R.string.rec_space_nothing)
+                            else parts.joinToString("\n") { "${it.first}: ${Models.size(this, it.second)}" }
+                            PlentyDialogs.show(a, s(R.string.rec_space_used), text + "\n\n" + s(R.string.rec_storage_note), s(org.fossify.commons.R.string.ok), {})
+                        },
                         SettingsRow.Note(s(R.string.rec_storage_note)),
                     )
                 ),
             )
+        )
+    }
+
+    private fun size(d: java.io.File): Long = d.listFiles()?.sumOf { if (it.isDirectory) size(it) else it.length() } ?: 0L
+
+    /** The room the app takes on this phone, part by part. */
+    private fun space(): List<Pair<String, Long>> {
+        val store = RecStore.get(this)
+        return listOf(
+            s(R.string.rec_space_recordings) to size(store.dir),
+            s(R.string.rec_space_bin) to size(store.binDir),
+            s(R.string.rec_space_models) to size(Models.dir(this)),
+            s(R.string.rec_space_waiting) to size(java.io.File(filesDir, "transcribe")),
+            s(R.string.rec_space_waveforms) to size(java.io.File(filesDir, "peaks")),
         )
     }
 
