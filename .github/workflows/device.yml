@@ -6,7 +6,8 @@ name: Device
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    # main, and work branches (v0.5, checks-...) so an update is checked before it's released
+    branches: [main, 'v*', 'checks-*']
 concurrency:
   group: device-${{ github.ref }}
   cancel-in-progress: true
