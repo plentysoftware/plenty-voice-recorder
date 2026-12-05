@@ -143,8 +143,16 @@ class CodecWriter(
             val buf = codec.getInputBuffer(idx)!!
             buf.clear()
             var room = buf.remaining() / 2 / channels * channels
-            if (frame > 0) room = room / frame * frame
+            // whole frames when the buffer has room for one (an encoder with smaller buffers puts frames together itself)
+            if (frame > 0 && room >= frame) room = room / frame * frame
             val take = minOf(room, count - i)
+            if (take <= 0 && !end) {
+                // nothing fits (it shouldn't happen): handed back empty rather than going round for ever
+                codec.queueInputBuffer(idx, 0, 0, fed * 1_000_000L / rate, 0)
+                drain(false)
+                if (room <= 0) throw IllegalStateException("The encoder's input is full")
+                continue
+            }
             buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(pcm, i, take)
             val us = fed * 1_000_000L / rate
             i += take
@@ -157,10 +165,12 @@ class CodecWriter(
     }
 
     private fun drain(toEnd: Boolean) {
+        // at the end: at most five seconds of waiting for the encoder's last frames
+        var waits = 0
         while (true) {
             val idx = codec.dequeueOutputBuffer(info, if (toEnd) 10_000 else 0)
             when {
-                idx == MediaCodec.INFO_TRY_AGAIN_LATER -> if (!toEnd) return
+                idx == MediaCodec.INFO_TRY_AGAIN_LATER -> if (!toEnd || ++waits > 500) return
                 idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
                     track = muxer.addTrack(codec.outputFormat)
                     muxer.start()
@@ -256,7 +266,10 @@ object AudioFiles {
             var inputDone = false
             var pcm = ShortArray(0)
             var float = false
+            var idle = 0
             while (true) {
+                // a decoder that stops answering (rare): given up on after ten seconds, rather than waiting for ever
+                if (idle > 1000) return false
                 if (!inputDone) {
                     val idx = c.dequeueInputBuffer(10_000)
                     if (idx >= 0) {
@@ -272,6 +285,7 @@ object AudioFiles {
                     }
                 }
                 val o = c.dequeueOutputBuffer(info, 10_000)
+                if (o == MediaCodec.INFO_TRY_AGAIN_LATER) idle++ else idle = 0
                 if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                     val f = c.outputFormat
                     rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE)
