@@ -1,0 +1,68 @@
+name: Device
+# The app's own checks on an Android emulator (app/src/androidTest): every format it records is written and read back
+# by Android, trimming and cutting, the native code, and transcription from start to finish with FUTO's English-39
+# model (downloaded here and put in the test's assets, never in the app). Runs on every push to main, or by hand.
+# The report goes to ci-results (folder "device").
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+concurrency:
+  group: device-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: The model and a test recording, for the test only
+        run: |
+          mkdir -p app/src/androidTest/assets
+          curl -fsSL --retry 3 -o app/src/androidTest/assets/english-39.bin https://keyboard.futo.org/voice-input-english-39.bin
+          cp app/src/main/cpp/whisper.cpp/samples/jfk.wav app/src/androidTest/assets/jfk.wav
+      - name: Build the app and its checks
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :app:assembleFossDebug :app:assembleFossDebugAndroidTest 2>&1 | tee build.log
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the checks
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: ./gradlew --no-daemon :app:connectedFossDebugAndroidTest 2>&1 | tee -a build.log
+      - name: Save the report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "# Device checks"
+            echo
+            for f in app/build/outputs/androidTest-results/connected/debug/flavors/foss/*.xml app/build/outputs/androidTest-results/connected/*/*.xml; do
+              [ -f "$f" ] || continue
+              grep -o '<testsuite [^>]*>' "$f"
+              grep -o '<testcase [^>]*>' "$f" | sed 's/^/- /'
+              grep -A3 '<failure' "$f" | head -60
+            done
+          } > report.md 2>/dev/null
+          touch build.log
+          bash plenty-apps/tools/publish_ci_result.sh device "${{ job.status }}" build.log report.md

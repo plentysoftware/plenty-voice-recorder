@@ -23,6 +23,7 @@ android {
         targetSdk = libs.versions.app.build.targetSDK.get().toInt()
         versionName = project.property("VERSION_NAME").toString()
         versionCode = project.property("VERSION_CODE").toString().toInt()
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // the app-icon Record shortcut names the app's own package (which a debug build adds .debug to)
         resValue("string", "rec_application_id", project.property("APP_ID").toString())
         ndk {
@@ -116,4 +117,6 @@ dependencies {
     implementation(libs.androidx.work)
     implementation(libs.media3.exoplayer)
     testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
 }
