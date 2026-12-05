@@ -12,40 +12,40 @@
 
 ### English-39, audio_ctx 0
 ```
-multilingual=0 took=765ms
+multilingual=0 took=685ms
 0	8000	 And so my fellow Americans ask not what your country can do for you
 8000	11000	 ask what you can do for your country.
 ```
 
 ### English-39, audio_ctx 768
 ```
-multilingual=0 took=369ms
+multilingual=0 took=333ms
 0	8000	 And so my fellow Americans ask not what your country can do for you
 8000	11000	 ask what you can do for your country.
 ```
 
 ### English-74, audio_ctx 0
 ```
-multilingual=0 took=1550ms
+multilingual=0 took=1364ms
 0	11000	 And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.
 ```
 
 ### English-74, audio_ctx 768
 ```
-multilingual=0 took=718ms
+multilingual=0 took=626ms
 0	11000	 And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.
 ```
 
 ### English-244, audio_ctx 0
 ```
-multilingual=0 took=5239ms
+multilingual=0 took=4757ms
 0	8000	 And so, my fellow Americans, ask not what your country can do for you.
 8000	11000	 Ask what you can do for your country.
 ```
 
 ### English-244, audio_ctx 768
 ```
-multilingual=0 took=2504ms
+multilingual=0 took=2216ms
 0	8000	 And so, my fellow Americans, ask not what your country can do for you.
 8000	11000	 Ask what you can do for your country.
 ```

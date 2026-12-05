@@ -1,16 +1,16 @@
 # native: success
 
-- commit: 773813a4ba9797ec1728636a480a5d2070746503
-- ref: v0.5
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47527118507
-- time: 2026-12-05T13:58:46Z
+- commit: ba084435b6e4337bea6bad02602fee8c98a04351
+- ref: main
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47546550158
+- time: 2026-12-05T17:15:22Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
--- Configuring done (1.4s)
+-- Configuring done (4.6s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/host
 [ 73%] Building CXX object whisper.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
