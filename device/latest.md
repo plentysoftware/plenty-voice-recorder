@@ -1,18 +1,27 @@
 # device: success
 
-- commit: d8e3b726119d3bf605e9b2476e97814043c963e0
-- ref: v0.5
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47544500984
-- time: 2026-12-05T17:12:33Z
+- commit: ba084435b6e4337bea6bad02602fee8c98a04351
+- ref: main
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47546550095
+- time: 2026-12-05T17:24:23Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+> Task :app:packageFossDebugResources UP-TO-DATE
+> Task :plenty-apps:commons:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :plenty-apps:commons:generateDebugRFile UP-TO-DATE
+> Task :app:processFossDebugNavigationResources UP-TO-DATE
+> Task :app:parseFossDebugLocalResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesFossDebug UP-TO-DATE
+> Task :plenty-apps:commons:kspDebugKotlin UP-TO-DATE
 > Task :app:generateFossDebugBuildConfig UP-TO-DATE
+> Task :app:generateFossDebugRFile UP-TO-DATE
 > Task :app:javaPreCompileFossDebug UP-TO-DATE
 > Task :app:mapFossDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileFossDebugNavigationResources UP-TO-DATE
 > Task :app:createFossDebugCompatibleScreenManifests UP-TO-DATE
 > Task :app:extractDeepLinksFossDebug UP-TO-DATE
 > Task :app:preFossDebugAndroidTestBuild SKIPPED
@@ -20,20 +29,14 @@
 > Task :app:generateFossDebugAndroidTestResValues UP-TO-DATE
 > Task :app:generateFossDebugAndroidTestResources UP-TO-DATE
 > Task :app:mergeFossDebugAndroidTestResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesFossDebugAndroidTest UP-TO-DATE
 > Task :app:packageFossDebugAndroidTestResources UP-TO-DATE
 > Task :app:processFossDebugAndroidTestNavigationResources UP-TO-DATE
 > Task :app:parseFossDebugAndroidTestLocalResources UP-TO-DATE
-> Task :plenty-apps:commons:dataBindingGenBaseClassesDebug UP-TO-DATE
 > Task :app:generateFossDebugAndroidTestRFile UP-TO-DATE
 > Task :app:javaPreCompileFossDebugAndroidTest UP-TO-DATE
 > Task :app:generateFossDebugAssets UP-TO-DATE
-> Task :plenty-apps:commons:generateDebugRFile UP-TO-DATE
 > Task :app:generateFossDebugGlobalSynthetics UP-TO-DATE
-> Task :app:checkFossDebugDuplicateClasses UP-TO-DATE
-> Task :app:desugarFossDebugFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexFossDebug UP-TO-DATE
-> Task :app:preFossReleaseBuild UP-TO-DATE
-> Task :plenty-apps:commons:kspDebugKotlin UP-TO-DATE
 > Task :plenty-apps:commons:compileDebugKotlin UP-TO-DATE
 > Task :plenty-apps:commons:javaPreCompileDebug UP-TO-DATE
 > Task :plenty-apps:commons:compileDebugJavaWithJavac UP-TO-DATE
@@ -45,27 +48,20 @@
 > Task :plenty-apps:commons:compileDebugLibraryResources UP-TO-DATE
 > Task :plenty-apps:commons:generateDebugAssets UP-TO-DATE
 > Task :plenty-apps:commons:mergeDebugAssets UP-TO-DATE
+> Task :app:checkFossDebugDuplicateClasses UP-TO-DATE
 > Task :plenty-apps:commons:compressDebugJavaRes UP-TO-DATE
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug UP-TO-DATE
 > Task :plenty-apps:commons:mergeDebugJniLibFolders UP-TO-DATE
 > Task :plenty-apps:commons:mergeDebugNativeLibs NO-SOURCE
 > Task :plenty-apps:commons:copyDebugJniLibsProjectOnly UP-TO-DATE
-> Task :app:configureCMakeRelease[arm64-v8a]
-> Task :app:mergeFossDebugResources UP-TO-DATE
-> Task :app:processFossDebugNavigationResources UP-TO-DATE
-> Task :app:parseFossDebugLocalResources UP-TO-DATE
-> Task :app:dataBindingGenBaseClassesFossDebug UP-TO-DATE
-> Task :app:generateFossDebugRFile UP-TO-DATE
 > Task :app:compileFossDebugKotlin UP-TO-DATE
 > Task :app:compileFossDebugJavaWithJavac UP-TO-DATE
 > Task :app:checkFossDebugAarMetadata UP-TO-DATE
-> Task :app:compileFossDebugNavigationResources UP-TO-DATE
 > Task :app:processFossDebugMainManifest UP-TO-DATE
 > Task :app:processFossDebugManifest UP-TO-DATE
 > Task :app:processFossDebugManifestForPackage UP-TO-DATE
 > Task :app:processFossDebugResources UP-TO-DATE
 > Task :app:bundleFossDebugClassesToCompileJar UP-TO-DATE
-> Task :app:dataBindingGenBaseClassesFossDebugAndroidTest UP-TO-DATE
 > Task :app:mergeFossDebugAndroidTestManifest UP-TO-DATE
 > Task :app:processFossDebugAndroidTestManifest UP-TO-DATE
 > Task :app:generateFossDebugAndroidTestBuildConfig UP-TO-DATE
@@ -73,11 +69,15 @@
 > Task :app:compileFossDebugAndroidTestJavaWithJavac UP-TO-DATE
 > Task :app:mergeFossDebugAssets UP-TO-DATE
 > Task :app:compressFossDebugAssets UP-TO-DATE
+> Task :app:desugarFossDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexFossDebug UP-TO-DATE
 > Task :app:compressFossDebugJavaRes UP-TO-DATE
 > Task :app:mergeFossDebugJavaResource UP-TO-DATE
 > Task :app:mergeLibDexFossDebug UP-TO-DATE
 > Task :app:dexBuilderFossDebug UP-TO-DATE
 > Task :app:mergeProjectDexFossDebug UP-TO-DATE
+> Task :app:preFossReleaseBuild UP-TO-DATE
+> Task :app:configureCMakeRelease[arm64-v8a]
 > Task :app:buildCMakeRelease[arm64-v8a]
 > Task :app:configureCMakeRelease[armeabi-v7a]
 > Task :app:buildCMakeRelease[armeabi-v7a]
@@ -117,7 +117,7 @@
 
 > Task :app:connectedFossDebugAndroidTest
 Running tests on devices: test(AVD) - 14
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1796490629428.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1796491341999.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 47s
+BUILD SUCCESSFUL in 1m 49s
 106 actionable tasks: 10 executed, 96 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
