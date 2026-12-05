@@ -1,36 +1,15 @@
 # build: success
 
-- commit: 7e296e2e367a574cfc872237b3752c569069adec
+- commit: 2192060c8f901577502da541ffd2ce24f3555119
 - ref: v0.5
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47532421170
-- time: 2026-12-05T15:07:49Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47541737023
+- time: 2026-12-05T16:33:21Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -69,19 +48,40 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-a
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:357:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:417:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
-> Task :app:processFossDebugManifestForPackage
+> Task :app:mapFossDebugSourceSetPaths
+> Task :app:compileFossDebugNavigationResources
+> Task :app:createFossDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksFossDebug
+
+> Task :app:processFossDebugMainManifest
+/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/AndroidManifest.xml Warning:
+	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processFossDebugManifest
+> Task :app:preFossReleaseBuild UP-TO-DATE
+
+> Task :app:configureCMakeRelease[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :app:processFossDebugManifestForPackage
 > Task :app:buildCMakeRelease[arm64-v8a]
 > Task :app:mergeLibDexFossDebug
 > Task :app:configureCMakeRelease[armeabi-v7a]
 > Task :app:processFossDebugResources
 
 > Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/kotlin/org/plentysoftware/recorder/AudioFiles.kt:404:23 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SoundWriter'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/kotlin/org/plentysoftware/recorder/AudioFiles.kt:418:23 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SoundWriter'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/kotlin/org/plentysoftware/recorder/RecSync.kt:177:37 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/kotlin/org/plentysoftware/recorder/RecUi.kt:129:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/kotlin/org/plentysoftware/recorder/Recorder.kt:92:24 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
@@ -105,10 +105,10 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/
 > Task :app:writeFossDebugAppMetadata
 > Task :app:writeFossDebugSigningConfigVersions
 > Task :app:preFossDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileFossDebugUnitTest
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:stripFossDebugDebugSymbols
+> Task :app:javaPreCompileFossDebugUnitTest
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
@@ -117,7 +117,7 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:testFossDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796482962869.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796488076181.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 8s
+BUILD SUCCESSFUL in 5m 24s
 77 actionable tasks: 77 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
