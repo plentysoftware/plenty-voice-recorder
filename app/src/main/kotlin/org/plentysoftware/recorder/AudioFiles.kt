@@ -81,6 +81,10 @@ class CodecWriter(
     private val info = MediaCodec.BufferInfo()
     private val convert: Resampler? = if (fromRate != rate || fromChannels != channels) Resampler(fromRate, fromChannels, rate) else null
     private var scratch = ShortArray(0)
+    /** AMR is made in 20 ms frames, and some phones' encoders only take whole ones: the rest waits for the next write. */
+    private val frame = if (mime == MediaFormat.MIMETYPE_AUDIO_AMR_WB || mime == MediaFormat.MIMETYPE_AUDIO_AMR_NB) rate / 50 * channels else 0
+    private var held = ShortArray(0)
+    private var heldCount = 0
     override var bytes = 0L
         private set
 
@@ -103,13 +107,29 @@ class CodecWriter(
     override fun write(pcm: ShortArray, count: Int) {
         val c = convert
         if (c == null) {
-            feed(pcm, count, false)
+            whole(pcm, count)
             return
         }
         val f = c.push(pcm, count)
         if (scratch.size < f.size) scratch = ShortArray(f.size)
         for (i in f.indices) scratch[i] = (f[i] * 32767f).toInt().coerceIn(-32768, 32767).toShort()
-        feed(scratch, f.size, false)
+        whole(scratch, f.size)
+    }
+
+    /** Feeds whole frames (AMR), keeping the rest for next time; anything else goes straight in. */
+    private fun whole(pcm: ShortArray, count: Int) {
+        if (frame == 0) {
+            feed(pcm, count, false)
+            return
+        }
+        if (held.size < heldCount + count) held = held.copyOf(heldCount + count + frame)
+        System.arraycopy(pcm, 0, held, heldCount, count)
+        heldCount += count
+        val n = heldCount / frame * frame
+        if (n == 0) return
+        feed(held, n, false)
+        System.arraycopy(held, n, held, 0, heldCount - n)
+        heldCount -= n
     }
 
     private fun feed(pcm: ShortArray, count: Int, end: Boolean) {
@@ -122,7 +142,8 @@ class CodecWriter(
             }
             val buf = codec.getInputBuffer(idx)!!
             buf.clear()
-            val room = buf.remaining() / 2 / channels * channels
+            var room = buf.remaining() / 2 / channels * channels
+            if (frame > 0) room = room / frame * frame
             val take = minOf(room, count - i)
             buf.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(pcm, i, take)
             val us = fed * 1_000_000L / rate
@@ -163,6 +184,13 @@ class CodecWriter(
 
     override fun finish() {
         try {
+            // the last part of a frame, padded with silence
+            if (frame > 0 && heldCount > 0) {
+                val last = ShortArray(frame)
+                System.arraycopy(held, 0, last, 0, heldCount)
+                heldCount = 0
+                feed(last, frame, false)
+            }
             feed(ShortArray(0), 0, true)
             drain(true)
         } finally {
