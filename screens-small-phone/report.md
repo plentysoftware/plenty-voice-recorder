@@ -22,59 +22,53 @@ light: first open 4
 ![light: main screen](shots/005-light-main-screen.png)  
 light: main screen
 
-![light: settings](shots/006-light-settings.png)  
+![light: top bar Starred](shots/006-light-top-bar-starred.png)  
+light: top bar Starred
+
+![light: settings](shots/007-light-settings.png)  
 light: settings
 
-![Settings > Recording, High](shots/007-settings-recording-high.png)  
-Settings > Recording, High
+![Settings > Recording, M4A · 44.1 kHz · Mono](shots/008-settings-recording-m4a-44-1-khz-mono.png)  
+Settings > Recording, M4A · 44.1 kHz · Mono
 
-- Settings > Recording, High: opened a new screen or dialog
+- Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
 
-![Settings > Make it yours](shots/008-settings-make-it-yours.png)  
+![Settings > Transcription, Off](shots/009-settings-transcription-off.png)  
+Settings > Transcription, Off
+
+- Settings > Transcription, Off: opened a new screen or dialog
+
+![Settings > Make it yours](shots/010-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/009-settings-accessibility.png)  
+![Settings > Accessibility](shots/011-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/010-settings-language-and-region.png)  
+![Settings > Language and region](shots/012-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
 - Settings > Notification settings: opened another app (com.android.settings)
 
-![Settings > About Notification settings](shots/011-settings-about-notification-settings.png)  
+![Settings > About Notification settings](shots/013-settings-about-notification-settings.png)  
 Settings > About Notification settings
 
 - Settings > About Notification settings: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/012-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/014-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/013-settings-your-data.png)  
+![Settings > Your data](shots/015-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
-
-- Settings > Save recordings to a folder: opened another app (com.google.android.documentsui)
-
-![Settings > About Save recordings to a folder](shots/014-settings-about-save-recordings-to-a-folder.png)  
-Settings > About Save recordings to a folder
-
-- Settings > About Save recordings to a folder: opened a new screen or dialog
-
-- Settings > Add recordings from a folder: opened another app (com.google.android.documentsui)
-
-![Settings > About Add recordings from a folder](shots/015-settings-about-add-recordings-from-a-folder.png)  
-Settings > About Add recordings from a folder
-
-- Settings > About Add recordings from a folder: opened a new screen or dialog
 
 ![Settings > Recycle bin](shots/016-settings-recycle-bin.png)  
 Settings > Recycle bin
@@ -122,59 +116,53 @@ dark: first open 4
 ![dark: main screen](shots/025-dark-main-screen.png)  
 dark: main screen
 
-![dark: settings](shots/026-dark-settings.png)  
+![dark: top bar Starred](shots/026-dark-top-bar-starred.png)  
+dark: top bar Starred
+
+![dark: settings](shots/027-dark-settings.png)  
 dark: settings
 
-![Settings > Recording, High](shots/027-settings-recording-high.png)  
-Settings > Recording, High
+![Settings > Recording, M4A · 44.1 kHz · Mono](shots/028-settings-recording-m4a-44-1-khz-mono.png)  
+Settings > Recording, M4A · 44.1 kHz · Mono
 
-- Settings > Recording, High: opened a new screen or dialog
+- Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
 
-![Settings > Make it yours](shots/028-settings-make-it-yours.png)  
+![Settings > Transcription, Off](shots/029-settings-transcription-off.png)  
+Settings > Transcription, Off
+
+- Settings > Transcription, Off: opened a new screen or dialog
+
+![Settings > Make it yours](shots/030-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/029-settings-accessibility.png)  
+![Settings > Accessibility](shots/031-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/030-settings-language-and-region.png)  
+![Settings > Language and region](shots/032-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
 - Settings > Notification settings: opened another app (com.android.settings)
 
-![Settings > About Notification settings](shots/031-settings-about-notification-settings.png)  
+![Settings > About Notification settings](shots/033-settings-about-notification-settings.png)  
 Settings > About Notification settings
 
 - Settings > About Notification settings: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/032-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/034-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/033-settings-your-data.png)  
+![Settings > Your data](shots/035-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
-
-- Settings > Save recordings to a folder: opened another app (com.google.android.documentsui)
-
-![Settings > About Save recordings to a folder](shots/034-settings-about-save-recordings-to-a-folder.png)  
-Settings > About Save recordings to a folder
-
-- Settings > About Save recordings to a folder: opened a new screen or dialog
-
-- Settings > Add recordings from a folder: opened another app (com.google.android.documentsui)
-
-![Settings > About Add recordings from a folder](shots/035-settings-about-add-recordings-from-a-folder.png)  
-Settings > About Add recordings from a folder
-
-- Settings > About Add recordings from a folder: opened a new screen or dialog
 
 ![Settings > Recycle bin](shots/036-settings-recycle-bin.png)  
 Settings > Recycle bin
