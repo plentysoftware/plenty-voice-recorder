@@ -113,6 +113,8 @@ class DeviceTest {
     }
 
     @Test(timeout = 900_000) fun transcriptionFromStartToFinish() {
+        // the app always loads its native code first (Transcriber, Models): so does this
+        assertTrue(Native.available(context))
         val model = File(Models.dir(context), "english-39.bin")
         if (!model.exists() && !asset("english-39.bin", model)) return
         val known = Models.KNOWN.first { it.id == "english-39" }
