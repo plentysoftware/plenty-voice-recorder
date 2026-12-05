@@ -1,9 +1,9 @@
 # household: success
 
-- commit: 5b24e16055a928998e2d1ce412514850d1344649
-- ref: v0.5
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47529598851
-- time: 2026-12-05T14:45:14Z
+- commit: ba084435b6e4337bea6bad02602fee8c98a04351
+- ref: main
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47546550420
+- time: 2026-12-05T17:33:52Z
 
 ## Errors
 ```
@@ -83,7 +83,7 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796481140494.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796491293760.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -93,7 +93,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 22s
+BUILD SUCCESSFUL in 1m 45s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_NdzKEXtn.", "removed", null], ["Work phone", "dev_6YQy_RAz.", "on", null], ["Google sdk_gphone64_x86_64", "dev_kK9a1tcV.", "on", null]], "records": {"recordings": {"(other)": 2}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_NdzKEXtn.", "removed", null], ["Work phone", "dev_6YQy_RAz.", "on", null], ["Google sdk_gphone64_x86_64", "dev_kK9a1tcV.", "removed", "dev_Ka7m7ao6oxuF"], ["Google sdk_gphone64_x86_64", "dev_Ka7m7ao6.", "on", null]], "records": {"recordings": {"(other)": 2}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_NdzKEXtn.", "removed", null], ["Work phone", "dev_6YQy_RAz.", "on", null], ["Google sdk_gphone64_x86_64", "dev_kK9a1tcV.", "removed", "dev_Ka7m7ao6oxuF"], ["Google sdk_gphone64_x86_64", "dev_Ka7m7ao6.", "on", null]], "records": {"recordings": {"(other)": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_Dh95Xf46.", "removed", null], ["Work phone", "dev_TYJII24r.", "on", null], ["Google sdk_gphone64_x86_64", "dev_dMzaAOXn.", "on", null]], "records": {"recordings": {"(other)": 2}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_Dh95Xf46.", "removed", null], ["Work phone", "dev_TYJII24r.", "on", null], ["Google sdk_gphone64_x86_64", "dev_dMzaAOXn.", "removed", "dev_hfhlRDqjmztN"], ["Google sdk_gphone64_x86_64", "dev_hfhlRDqj.", "on", null]], "records": {"recordings": {"(other)": 2}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_Dh95Xf46.", "removed", null], ["Work phone", "dev_TYJII24r.", "on", null], ["Google sdk_gphone64_x86_64", "dev_dMzaAOXn.", "removed", "dev_hfhlRDqjmztN"], ["Google sdk_gphone64_x86_64", "dev_hfhlRDqj.", "on", null]], "records": {"recordings": {"(other)": 2}}}
 1 problems
 ```
