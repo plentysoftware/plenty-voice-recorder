@@ -19,183 +19,173 @@ light: first open 3
 ![light: first open 4](shots/004-light-first-open-4.png)  
 light: first open 4
 
-![light: main screen](shots/005-light-main-screen.png)  
+![light: first open 5](shots/005-light-first-open-5.png)  
+light: first open 5
+
+![light: first open 6](shots/006-light-first-open-6.png)  
+light: first open 6
+
+![light: first open 7](shots/007-light-first-open-7.png)  
+light: first open 7
+
+![light: first open 8](shots/008-light-first-open-8.png)  
+light: first open 8
+
+![light: main screen](shots/009-light-main-screen.png)  
 light: main screen
 
-![light: tab Record](shots/006-light-tab-record.png)  
+![light: tab Record](shots/010-light-tab-record.png)  
 light: tab Record
 
-![light: top bar Recording 1](shots/007-light-top-bar-recording-1.png)  
-light: top bar Recording 1
-
-![light: settings](shots/008-light-settings.png)  
+![light: settings](shots/011-light-settings.png)  
 light: settings
 
-![Settings > Recording, M4A · 44.1 kHz · Mono](shots/009-settings-recording-m4a-44-1-khz-mono.png)  
+![Settings > Recording, M4A · 44.1 kHz · Mono](shots/012-settings-recording-m4a-44-1-khz-mono.png)  
 Settings > Recording, M4A · 44.1 kHz · Mono
 
 - Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
 
-![Settings > Transcription, Off](shots/010-settings-transcription-off.png)  
-Settings > Transcription, Off
+![Settings > Format, M4A: small, plays everywhere](shots/013-settings-format-m4a-small-plays-everywhere.png)  
+Settings > Format, M4A: small, plays everywhere
 
-- Settings > Transcription, Off: opened a new screen or dialog
+- Settings > Format, M4A: small, plays everywhere: opened a new screen or dialog
 
-![Settings > Make it yours](shots/011-settings-make-it-yours.png)  
-Settings > Make it yours
+![Settings > About Format](shots/014-settings-about-format.png)  
+Settings > About Format
 
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Accessibility](shots/012-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Language and region](shots/013-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-- Settings > Notification settings: opened another app (com.android.settings)
-
-![Settings > About Notification settings](shots/014-settings-about-notification-settings.png)  
-Settings > About Notification settings
-
-- Settings > About Notification settings: opened a new screen or dialog
-
-![Settings > Plenty Connect](shots/015-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen or dialog
-
-![Settings > Your data](shots/016-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen or dialog
-
-![Settings > Recycle bin](shots/017-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen or dialog
-
-![Settings > About Recycle bin](shots/018-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
-
-- Settings > About Recycle bin: opened a new screen or dialog
-
-![Settings > Privacy and security](shots/019-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen or dialog
-
-![Settings > Advanced](shots/020-settings-advanced.png)  
-Settings > Advanced
-
-- Settings > Advanced: opened a new screen or dialog
-
-- Settings > Help: opened another app (com.android.chrome)
-
-![Settings > About](shots/021-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen or dialog
+- Settings > About Format: opened a new screen or dialog
 
 
 ## dark
 
 
-![dark: first open 1](shots/022-dark-first-open-1.png)  
+![dark: first open 1](shots/015-dark-first-open-1.png)  
 dark: first open 1
 
-![dark: first open 2](shots/023-dark-first-open-2.png)  
+![dark: first open 2](shots/016-dark-first-open-2.png)  
 dark: first open 2
 
-![dark: first open 3](shots/024-dark-first-open-3.png)  
+![dark: first open 3](shots/017-dark-first-open-3.png)  
 dark: first open 3
 
-![dark: first open 4](shots/025-dark-first-open-4.png)  
+![dark: first open 4](shots/018-dark-first-open-4.png)  
 dark: first open 4
 
-![dark: main screen](shots/026-dark-main-screen.png)  
+![dark: main screen](shots/019-dark-main-screen.png)  
 dark: main screen
 
-![dark: tab Record](shots/027-dark-tab-record.png)  
+![dark: tab Record](shots/020-dark-tab-record.png)  
 dark: tab Record
 
-![dark: top bar Recording 1](shots/028-dark-top-bar-recording-1.png)  
-dark: top bar Recording 1
-
-![dark: settings](shots/029-dark-settings.png)  
+![dark: settings](shots/021-dark-settings.png)  
 dark: settings
 
-![Settings > Recording, M4A · 44.1 kHz · Mono](shots/030-settings-recording-m4a-44-1-khz-mono.png)  
+![Settings > Recording, M4A · 44.1 kHz · Mono](shots/022-settings-recording-m4a-44-1-khz-mono.png)  
 Settings > Recording, M4A · 44.1 kHz · Mono
 
 - Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
 
-![Settings > Transcription, Off](shots/031-settings-transcription-off.png)  
-Settings > Transcription, Off
+![Settings > Format, M4A: small, plays everywhere](shots/023-settings-format-m4a-small-plays-everywhere.png)  
+Settings > Format, M4A: small, plays everywhere
 
-- Settings > Transcription, Off: opened a new screen or dialog
+- Settings > Format, M4A: small, plays everywhere: opened a new screen or dialog
 
-![Settings > Make it yours](shots/032-settings-make-it-yours.png)  
-Settings > Make it yours
+![Settings > About Format](shots/024-settings-about-format.png)  
+Settings > About Format
 
-- Settings > Make it yours: opened a new screen or dialog
+- Settings > About Format: opened a new screen or dialog
 
-![Settings > Accessibility](shots/033-settings-accessibility.png)  
-Settings > Accessibility
+![Settings > Quality, High](shots/025-settings-quality-high.png)  
+Settings > Quality, High
 
-- Settings > Accessibility: opened a new screen or dialog
+- Settings > Quality, High: opened a new screen or dialog
 
-![Settings > Language and region](shots/034-settings-language-and-region.png)  
-Settings > Language and region
+![Settings > About Quality](shots/026-settings-about-quality.png)  
+Settings > About Quality
 
-- Settings > Language and region: opened a new screen or dialog
+- Settings > About Quality: opened a new screen or dialog
 
-- Settings > Notification settings: opened another app (com.android.settings)
+![Settings > Channels, Mono (one channel)](shots/027-settings-channels-mono-one-channel.png)  
+Settings > Channels, Mono (one channel)
 
-![Settings > About Notification settings](shots/035-settings-about-notification-settings.png)  
-Settings > About Notification settings
+- Settings > Channels, Mono (one channel): opened a new screen or dialog
 
-- Settings > About Notification settings: opened a new screen or dialog
+![Settings > About Channels](shots/028-settings-about-channels.png)  
+Settings > About Channels
 
-![Settings > Plenty Connect](shots/036-settings-plenty-connect.png)  
-Settings > Plenty Connect
+- Settings > About Channels: opened a new screen or dialog
 
-- Settings > Plenty Connect: opened a new screen or dialog
+![Settings > Microphone, Automatic](shots/029-settings-microphone-automatic.png)  
+Settings > Microphone, Automatic
 
-![Settings > Your data](shots/037-settings-your-data.png)  
-Settings > Your data
+- Settings > Microphone, Automatic: opened a new screen or dialog
 
-- Settings > Your data: opened a new screen or dialog
+![Settings > About Microphone](shots/030-settings-about-microphone.png)  
+Settings > About Microphone
 
-![Settings > Recycle bin](shots/038-settings-recycle-bin.png)  
-Settings > Recycle bin
+- Settings > About Microphone: opened a new screen or dialog
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Keep the screen on: changed something on the page
 
-![Settings > About Recycle bin](shots/039-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
+![Settings > Keep the screen on (changed)](shots/031-settings-keep-the-screen-on-changed.png)  
+Settings > Keep the screen on (changed)
 
-- Settings > About Recycle bin: opened a new screen or dialog
+![Settings > About Keep the screen on](shots/032-settings-about-keep-the-screen-on.png)  
+Settings > About Keep the screen on
 
-![Settings > Privacy and security](shots/040-settings-privacy-and-security.png)  
-Settings > Privacy and security
+- Settings > About Keep the screen on: opened a new screen or dialog
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Start recording straight away: changed something on the page
 
-![Settings > Advanced](shots/041-settings-advanced.png)  
-Settings > Advanced
+![Settings > Start recording straight away (changed)](shots/033-settings-start-recording-straight-away-changed.png)  
+Settings > Start recording straight away (changed)
 
-- Settings > Advanced: opened a new screen or dialog
+![Settings > About Start recording straight away](shots/034-settings-about-start-recording-straight-away.png)  
+Settings > About Start recording straight away
 
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > About Start recording straight away: opened a new screen or dialog
 
-![Settings > About](shots/042-settings-about.png)  
-Settings > About
+- Settings > Save where each recording was made: changed something on the page
 
-- Settings > About: opened a new screen or dialog
+![Settings > Save where each recording was made (changed)](shots/035-settings-save-where-each-recording-was-made-changed.png)  
+Settings > Save where each recording was made (changed)
+
+![Settings > About Save where each recording was made](shots/036-settings-about-save-where-each-recording-was-made.png)  
+Settings > About Save where each recording was made
+
+- Settings > About Save where each recording was made: opened a new screen or dialog
+
+- Settings > Add a Record button to the home screen: opened another app (com.google.android.apps.nexuslauncher)
+
+![Settings > About Add a Record button to the home screen](shots/037-settings-about-add-a-record-button-to-the-home-screen.png)  
+Settings > About Add a Record button to the home screen
+
+- Settings > About Add a Record button to the home screen: opened a new screen or dialog
+
+![Settings > Add Record to quick settings](shots/038-settings-add-record-to-quick-settings.png)  
+Settings > Add Record to quick settings
+
+- Settings > Add Record to quick settings: opened a new screen or dialog
+
+![Settings > About Add Record to quick settings](shots/039-settings-about-add-record-to-quick-settings.png)  
+Settings > About Add Record to quick settings
+
+- Settings > About Add Record to quick settings: opened a new screen or dialog
+
+- Settings > Skip silence: changed something on the page
+
+![Settings > Skip silence (changed)](shots/040-settings-skip-silence-changed.png)  
+Settings > Skip silence (changed)
+
+![Settings > About Skip silence](shots/041-settings-about-skip-silence.png)  
+Settings > About Skip silence
+
+- Settings > About Skip silence: opened a new screen or dialog
+
+![Settings > Space used on this phone, 0 B](shots/042-settings-space-used-on-this-phone-0-b.png)  
+Settings > Space used on this phone, 0 B
+
+- Settings > Space used on this phone, 0 B: opened a new screen or dialog
 
 
 ## The icon on the home screen
