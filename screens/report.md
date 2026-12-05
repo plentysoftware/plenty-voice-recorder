@@ -2,8 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Space used on this phone, 0 B**
-- Nothing happened after tapping **Settings > Space used on this phone, 0 B**
+None found.
 
 ## light
 
@@ -20,121 +19,187 @@ light: first open 3
 ![light: first open 4](shots/004-light-first-open-4.png)  
 light: first open 4
 
-![light: first open 5](shots/005-light-first-open-5.png)  
-light: first open 5
-
-![light: first open 6](shots/006-light-first-open-6.png)  
-light: first open 6
-
-![light: first open 7](shots/007-light-first-open-7.png)  
-light: first open 7
-
-![light: first open 8](shots/008-light-first-open-8.png)  
-light: first open 8
-
-![light: main screen](shots/009-light-main-screen.png)  
+![light: main screen](shots/005-light-main-screen.png)  
 light: main screen
 
-![light: tab Record](shots/010-light-tab-record.png)  
+![light: tab Record](shots/006-light-tab-record.png)  
 light: tab Record
 
-![light: settings](shots/011-light-settings.png)  
+![light: top bar Recording 1](shots/007-light-top-bar-recording-1.png)  
+light: top bar Recording 1
+
+![light: settings](shots/008-light-settings.png)  
 light: settings
 
-![Settings > Recording, M4A · 44.1 kHz · Mono](shots/012-settings-recording-m4a-44-1-khz-mono.png)  
+![Settings > Recording, M4A · 44.1 kHz · Mono](shots/009-settings-recording-m4a-44-1-khz-mono.png)  
 Settings > Recording, M4A · 44.1 kHz · Mono
 
 - Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
 
-![Settings > Channels, Mono (one channel)](shots/013-settings-channels-mono-one-channel.png)  
-Settings > Channels, Mono (one channel)
+![Settings > Transcription, Off](shots/010-settings-transcription-off.png)  
+Settings > Transcription, Off
 
-- Settings > Channels, Mono (one channel): opened a new screen or dialog
+- Settings > Transcription, Off: opened a new screen or dialog
 
-![Settings > About Channels](shots/014-settings-about-channels.png)  
-Settings > About Channels
+![Settings > Make it yours](shots/011-settings-make-it-yours.png)  
+Settings > Make it yours
 
-- Settings > About Channels: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen or dialog
 
-- Settings > Skip silence: changed something on the page
+![Settings > Accessibility](shots/012-settings-accessibility.png)  
+Settings > Accessibility
 
-![Settings > Skip silence (changed)](shots/015-settings-skip-silence-changed.png)  
-Settings > Skip silence (changed)
+- Settings > Accessibility: opened a new screen or dialog
 
-![Settings > About Skip silence](shots/016-settings-about-skip-silence.png)  
-Settings > About Skip silence
+![Settings > Language and region](shots/013-settings-language-and-region.png)  
+Settings > Language and region
 
-- Settings > About Skip silence: opened a new screen or dialog
+- Settings > Language and region: opened a new screen or dialog
 
-- Settings > Space used on this phone, 0 B: **nothing happened**
+- Settings > Notification settings: opened another app (com.android.settings)
+
+![Settings > About Notification settings](shots/014-settings-about-notification-settings.png)  
+Settings > About Notification settings
+
+- Settings > About Notification settings: opened a new screen or dialog
+
+![Settings > Plenty Connect](shots/015-settings-plenty-connect.png)  
+Settings > Plenty Connect
+
+- Settings > Plenty Connect: opened a new screen or dialog
+
+![Settings > Your data](shots/016-settings-your-data.png)  
+Settings > Your data
+
+- Settings > Your data: opened a new screen or dialog
+
+![Settings > Recycle bin](shots/017-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a new screen or dialog
+
+![Settings > About Recycle bin](shots/018-settings-about-recycle-bin.png)  
+Settings > About Recycle bin
+
+- Settings > About Recycle bin: opened a new screen or dialog
+
+![Settings > Privacy and security](shots/019-settings-privacy-and-security.png)  
+Settings > Privacy and security
+
+- Settings > Privacy and security: opened a new screen or dialog
+
+![Settings > Advanced](shots/020-settings-advanced.png)  
+Settings > Advanced
+
+- Settings > Advanced: opened a new screen or dialog
+
+- Settings > Help: opened another app (com.android.chrome)
+
+![Settings > About](shots/021-settings-about.png)  
+Settings > About
+
+- Settings > About: opened a new screen or dialog
 
 
 ## dark
 
 
-![dark: first open 1](shots/017-dark-first-open-1.png)  
+![dark: first open 1](shots/022-dark-first-open-1.png)  
 dark: first open 1
 
-![dark: first open 2](shots/018-dark-first-open-2.png)  
+![dark: first open 2](shots/023-dark-first-open-2.png)  
 dark: first open 2
 
-![dark: first open 3](shots/019-dark-first-open-3.png)  
+![dark: first open 3](shots/024-dark-first-open-3.png)  
 dark: first open 3
 
-![dark: first open 4](shots/020-dark-first-open-4.png)  
+![dark: first open 4](shots/025-dark-first-open-4.png)  
 dark: first open 4
 
-![dark: main screen](shots/021-dark-main-screen.png)  
+![dark: main screen](shots/026-dark-main-screen.png)  
 dark: main screen
 
-![dark: tab Record](shots/022-dark-tab-record.png)  
+![dark: tab Record](shots/027-dark-tab-record.png)  
 dark: tab Record
 
-![dark: settings](shots/023-dark-settings.png)  
+![dark: top bar Recording 1](shots/028-dark-top-bar-recording-1.png)  
+dark: top bar Recording 1
+
+![dark: settings](shots/029-dark-settings.png)  
 dark: settings
 
-![Settings > Recording, M4A · 44.1 kHz · Mono](shots/024-settings-recording-m4a-44-1-khz-mono.png)  
+![Settings > Recording, M4A · 44.1 kHz · Mono](shots/030-settings-recording-m4a-44-1-khz-mono.png)  
 Settings > Recording, M4A · 44.1 kHz · Mono
 
 - Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
 
-![Settings > Format, M4A: small, plays everywhere](shots/025-settings-format-m4a-small-plays-everywhere.png)  
-Settings > Format, M4A: small, plays everywhere
+![Settings > Transcription, Off](shots/031-settings-transcription-off.png)  
+Settings > Transcription, Off
 
-- Settings > Format, M4A: small, plays everywhere: opened a new screen or dialog
+- Settings > Transcription, Off: opened a new screen or dialog
 
-- Settings > Add a Record button to the home screen: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Make it yours](shots/032-settings-make-it-yours.png)  
+Settings > Make it yours
 
-![Settings > About Add a Record button to the home screen](shots/026-settings-about-add-a-record-button-to-the-home-screen.png)  
-Settings > About Add a Record button to the home screen
+- Settings > Make it yours: opened a new screen or dialog
 
-- Settings > About Add a Record button to the home screen: opened a new screen or dialog
+![Settings > Accessibility](shots/033-settings-accessibility.png)  
+Settings > Accessibility
 
-![Settings > Add Record to quick settings](shots/027-settings-add-record-to-quick-settings.png)  
-Settings > Add Record to quick settings
+- Settings > Accessibility: opened a new screen or dialog
 
-- Settings > Add Record to quick settings: opened a new screen or dialog
+![Settings > Language and region](shots/034-settings-language-and-region.png)  
+Settings > Language and region
 
-![Settings > About Add Record to quick settings](shots/028-settings-about-add-record-to-quick-settings.png)  
-Settings > About Add Record to quick settings
+- Settings > Language and region: opened a new screen or dialog
 
-- Settings > About Add Record to quick settings: opened a new screen or dialog
+- Settings > Notification settings: opened another app (com.android.settings)
 
-- Settings > Skip silence: changed something on the page
+![Settings > About Notification settings](shots/035-settings-about-notification-settings.png)  
+Settings > About Notification settings
 
-![Settings > Skip silence (changed)](shots/029-settings-skip-silence-changed.png)  
-Settings > Skip silence (changed)
+- Settings > About Notification settings: opened a new screen or dialog
 
-![Settings > About Skip silence](shots/030-settings-about-skip-silence.png)  
-Settings > About Skip silence
+![Settings > Plenty Connect](shots/036-settings-plenty-connect.png)  
+Settings > Plenty Connect
 
-- Settings > About Skip silence: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
 
-- Settings > Space used on this phone, 0 B: **nothing happened**
+![Settings > Your data](shots/037-settings-your-data.png)  
+Settings > Your data
+
+- Settings > Your data: opened a new screen or dialog
+
+![Settings > Recycle bin](shots/038-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a new screen or dialog
+
+![Settings > About Recycle bin](shots/039-settings-about-recycle-bin.png)  
+Settings > About Recycle bin
+
+- Settings > About Recycle bin: opened a new screen or dialog
+
+![Settings > Privacy and security](shots/040-settings-privacy-and-security.png)  
+Settings > Privacy and security
+
+- Settings > Privacy and security: opened a new screen or dialog
+
+![Settings > Advanced](shots/041-settings-advanced.png)  
+Settings > Advanced
+
+- Settings > Advanced: opened a new screen or dialog
+
+- Settings > Help: opened another app (com.android.chrome)
+
+![Settings > About](shots/042-settings-about.png)  
+Settings > About
+
+- Settings > About: opened a new screen or dialog
 
 
 ## The icon on the home screen
 
 
-![app drawer](shots/031-app-drawer.png)  
+![app drawer](shots/043-app-drawer.png)  
 app drawer
