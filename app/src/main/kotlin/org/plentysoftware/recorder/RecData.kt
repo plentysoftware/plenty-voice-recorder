@@ -289,6 +289,8 @@ class RecApp : org.fossify.commons.FossifyApp() {
             store.tidyBin()
             // a recording the app was closed in the middle of: kept if it plays
             if (store.tidyFiles() > 0) org.plentysoftware.connect.ConnectSync.soon(this)
+            // transcription that hadn't finished when the app was closed carries on
+            if (Transcriber.pendingAll(this) > 0) Transcriber.start(this)
         }
         // before the first-time setup's "Use Plenty Connect?" can run it
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> RecSync.maybeSync(c, force, done) }

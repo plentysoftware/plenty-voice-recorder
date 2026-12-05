@@ -105,9 +105,14 @@ class RecordActivity : RecBaseActivity() {
         top.colour()
         window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
         window.setNavigationBarAppearance(RecUi.page(this))
-        // back from Settings: the defaults may have changed, and a model may be there now
+        // back from Settings: the defaults may have changed (unless they were changed here for this recording), and a
+        // model may be there now
         if (Recorder.state == Recorder.State.IDLE && shown == "ready") {
-            if (prefs.transcription && !transcribeTouched) transcribe = prefs.transcribeOnStart
+            if (!transcribeTouched) transcribe = prefs.transcription && prefs.transcribeOnStart
+            if (!specTouched) {
+                spec = prefs.spec
+                mic = prefs.mic
+            }
             shown = ""
         }
         update()
@@ -163,6 +168,7 @@ class RecordActivity : RecBaseActivity() {
     }
 
     private var transcribeTouched = false
+    private var specTouched = false
 
     // ---------------------------------------------------------------- the screen
 
@@ -224,6 +230,7 @@ class RecordActivity : RecBaseActivity() {
         opts.addView(RecUi.row(this, R.drawable.rec_ic_file, getString(R.string.rec_format), spec.format.label + " · " + formatLine(spec.format)) {
             RecUi.pick(this, getString(R.string.rec_format), RecFormat.entries.map { it to "${it.label}: ${formatLine(it)}" }, spec.format) {
                 spec = spec.copy(format = it)
+                specTouched = true
                 showReady()
             }
         })
@@ -231,6 +238,7 @@ class RecordActivity : RecBaseActivity() {
             getString(if (spec.quality == "high") R.string.rec_quality_high else R.string.rec_quality_standard) + " · " + "${spec.bitrate() / 1000} kbps") {
             RecUi.pick(this, getString(R.string.rec_quality), listOf("high" to getString(R.string.rec_quality_high), "standard" to getString(R.string.rec_quality_standard)), spec.quality) {
                 spec = spec.copy(quality = it)
+                specTouched = true
                 showReady()
             }
         })
@@ -238,12 +246,14 @@ class RecordActivity : RecBaseActivity() {
             opts.addView(RecUi.row(this, R.drawable.rec_ic_wave, getString(R.string.rec_rate), RecSpec.khz(spec.rate)) {
                 RecUi.pick(this, getString(R.string.rec_rate), RecFormat.RATES.map { it to rateLabel(it) }, spec.rate) {
                     spec = spec.copy(rate = it)
+                    specTouched = true
                     showReady()
                 }
             })
             opts.addView(RecUi.row(this, R.drawable.rec_ic_channels, getString(R.string.rec_channels), getString(if (spec.channels == 2) R.string.rec_stereo else R.string.rec_mono)) {
                 RecUi.pick(this, getString(R.string.rec_channels), listOf(1 to getString(R.string.rec_mono_long), 2 to getString(R.string.rec_stereo_long)), spec.channels) {
                     spec = spec.copy(channels = it)
+                    specTouched = true
                     showReady()
                 }
             })
@@ -255,6 +265,7 @@ class RecordActivity : RecBaseActivity() {
         opts.addView(RecUi.row(this, R.drawable.rec_ic_mic, getString(R.string.rec_microphone), mics.firstOrNull { it.first == mic }?.second) {
             RecUi.pick(this, getString(R.string.rec_microphone), Mics.choices(this), mic) {
                 mic = it
+                specTouched = true
                 showReady()
             }
         })

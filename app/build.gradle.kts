@@ -72,11 +72,6 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             resValue("string", "rec_application_id", project.property("APP_ID").toString() + ".debug")
-            ndk {
-                // debug builds are for the emulator checks and a 64-bit phone: quicker to build
-                abiFilters.clear()
-                abiFilters += listOf("arm64-v8a", "x86_64")
-            }
         }
         release {
             isMinifyEnabled = true

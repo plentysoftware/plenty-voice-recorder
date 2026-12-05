@@ -212,6 +212,13 @@ object Transcriber {
                 TranscribeService.stop(c)
                 return
             }
+            // a piece of a recording that's gone (deleted, or cut short when the app was closed mid-recording): dropped
+            val known = RecStore.get(c).allRaw().any { safeId(it.id) == job.id && !it.deleted } || Recorder.id?.let { safeId(it) } == job.id
+            if (!known) {
+                job.file.delete()
+                changed()
+                continue
+            }
             val model = Models.current(c)
             if (model == null || !Native.available(c)) {
                 problem = c.getString(if (model == null) R.string.rec_transcribe_no_model else R.string.rec_native_missing)
