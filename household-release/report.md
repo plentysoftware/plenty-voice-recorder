@@ -35,92 +35,103 @@ light: main screen: Play From your old phone (recording)
 
 - light: main screen: opened Play From your old phone (recording)
 
-![light: main screen: Play From your old phone (recording) > Settings](shots/007-light-main-screen-play-from-your-old-phone-recording-setting.png)  
-light: main screen: Play From your old phone (recording) > Settings
+![light: main screen: Play From your old phone (recording) > Star (changed)](shots/007-light-main-screen-play-from-your-old-phone-recording-star-ch.png)  
+light: main screen: Play From your old phone (recording) > Star (changed)
 
-![light: main screen: Play From your old phone (recording) > Starred (changed)](shots/008-light-main-screen-play-from-your-old-phone-recording-starred.png)  
-light: main screen: Play From your old phone (recording) > Starred (changed)
+![light: main screen: Play From your old phone (recording) > Share](shots/008-light-main-screen-play-from-your-old-phone-recording-share.png)  
+light: main screen: Play From your old phone (recording) > Share
 
-![light: tab Record](shots/009-light-tab-record.png)  
+![light: main screen: Play From your old phone (recording) > More (changed)](shots/009-light-main-screen-play-from-your-old-phone-recording-more-ch.png)  
+light: main screen: Play From your old phone (recording) > More (changed)
+
+![light: main screen: Play From your other phone (recording)](shots/010-light-main-screen-play-from-your-other-phone-recording.png)  
+light: main screen: Play From your other phone (recording)
+
+- light: main screen: opened Play From your other phone (recording)
+
+![light: main screen: Play From your other phone (recording) > Star (changed)](shots/011-light-main-screen-play-from-your-other-phone-recording-star-.png)  
+light: main screen: Play From your other phone (recording) > Star (changed)
+
+![light: main screen: Play From your other phone (recording) > Share](shots/012-light-main-screen-play-from-your-other-phone-recording-share.png)  
+light: main screen: Play From your other phone (recording) > Share
+
+![light: main screen: Play From your other phone (recording) > More (changed)](shots/013-light-main-screen-play-from-your-other-phone-recording-more-.png)  
+light: main screen: Play From your other phone (recording) > More (changed)
+
+![light: tab Record](shots/014-light-tab-record.png)  
 light: tab Record
 
-![light: settings](shots/010-light-settings.png)  
+![light: top bar Recording 4](shots/015-light-top-bar-recording-4.png)  
+light: top bar Recording 4
+
+![light: settings](shots/016-light-settings.png)  
 light: settings
 
-![Settings > Recording, High](shots/011-settings-recording-high.png)  
-Settings > Recording, High
+![Settings > Recording, M4A · 44.1 kHz · Mono](shots/017-settings-recording-m4a-44-1-khz-mono.png)  
+Settings > Recording, M4A · 44.1 kHz · Mono
 
-- Settings > Recording, High: opened a new screen or dialog
+- Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
 
-![Settings > Make it yours](shots/012-settings-make-it-yours.png)  
+![Settings > Transcription, Off](shots/018-settings-transcription-off.png)  
+Settings > Transcription, Off
+
+- Settings > Transcription, Off: opened a new screen or dialog
+
+![Settings > Make it yours](shots/019-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen or dialog
 
-![Settings > Accessibility](shots/013-settings-accessibility.png)  
+![Settings > Accessibility](shots/020-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen or dialog
 
-![Settings > Language and region](shots/014-settings-language-and-region.png)  
+![Settings > Language and region](shots/021-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
 - Settings > Notification settings: opened another app (com.android.settings)
 
-![Settings > About Notification settings](shots/015-settings-about-notification-settings.png)  
+![Settings > About Notification settings](shots/022-settings-about-notification-settings.png)  
 Settings > About Notification settings
 
 - Settings > About Notification settings: opened a new screen or dialog
 
-![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/023-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/017-settings-your-data.png)  
+![Settings > Your data](shots/024-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-- Settings > Save recordings to a folder: opened another app (com.google.android.documentsui)
-
-![Settings > About Save recordings to a folder](shots/018-settings-about-save-recordings-to-a-folder.png)  
-Settings > About Save recordings to a folder
-
-- Settings > About Save recordings to a folder: opened a new screen or dialog
-
-- Settings > Add recordings from a folder: opened another app (com.google.android.documentsui)
-
-![Settings > About Add recordings from a folder](shots/019-settings-about-add-recordings-from-a-folder.png)  
-Settings > About Add recordings from a folder
-
-- Settings > About Add recordings from a folder: opened a new screen or dialog
-
-![Settings > Recycle bin](shots/020-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/025-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/021-settings-about-recycle-bin.png)  
+![Settings > About Recycle bin](shots/026-settings-about-recycle-bin.png)  
 Settings > About Recycle bin
 
 - Settings > About Recycle bin: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/022-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/027-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Advanced](shots/023-settings-advanced.png)  
+![Settings > Advanced](shots/028-settings-advanced.png)  
 Settings > Advanced
 
 - Settings > Advanced: opened a new screen or dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/024-settings-about.png)  
+![Settings > About](shots/029-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -129,32 +140,32 @@ Settings > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_WvEzgru6.", "removed", null], ["Work phone", "dev_2sddbaCT.", "on", null], ["Google sdk_gphone64_x86_64", "dev_QjI42uvY.", "on", null]], "records": {"recordings": {"(other)": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_ClHu4l8a.", "removed", null], ["Work phone", "dev_PW9xySZ6.", "on", null], ["Google sdk_gphone64_x86_64", "dev_3doYLA9_.", "on", null]], "records": {"recordings": {"(other)": 2}}}
 
-![reinstalled: first open 1](shots/025-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/030-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/026-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/031-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/027-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/032-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/028-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/033-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_WvEzgru6.", "removed", null], ["Work phone", "dev_2sddbaCT.", "on", null], ["Google sdk_gphone64_x86_64", "dev_QjI42uvY.", "removed", "dev_AIwop5VbGe9_"], ["Google sdk_gphone64_x86_64", "dev_AIwop5Vb.", "on", null]], "records": {"recordings": {"(other)": 2}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_ClHu4l8a.", "removed", null], ["Work phone", "dev_PW9xySZ6.", "on", null], ["Google sdk_gphone64_x86_64", "dev_3doYLA9_.", "removed", "dev_iLTF_yvYOa-z"], ["Google sdk_gphone64_x86_64", "dev_iLTF_yvY.", "on", null]], "records": {"recordings": {"(other)": 2}}}
 
-![reinstalled: main screen](shots/029-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/034-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/030-plenty-connect-page.png)  
+![Plenty Connect page](shots/035-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/031-left-plenty-connect.png)  
+![left Plenty Connect](shots/036-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_WvEzgru6.", "removed", null], ["Work phone", "dev_2sddbaCT.", "on", null], ["Google sdk_gphone64_x86_64", "dev_QjI42uvY.", "removed", "dev_AIwop5VbGe9_"], ["Google sdk_gphone64_x86_64", "dev_AIwop5Vb.", "on", null]], "records": {"recordings": {"(other)": 2}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_ClHu4l8a.", "removed", null], ["Work phone", "dev_PW9xySZ6.", "on", null], ["Google sdk_gphone64_x86_64", "dev_3doYLA9_.", "removed", "dev_iLTF_yvYOa-z"], ["Google sdk_gphone64_x86_64", "dev_iLTF_yvY.", "on", null]], "records": {"recordings": {"(other)": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -171,5 +182,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-o3tgfA
+Plenty Connect 0.16.0 on port 8787, data in /tmp/household-fDgpX1
 ```
