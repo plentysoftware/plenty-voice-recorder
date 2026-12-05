@@ -134,12 +134,16 @@ class CodecWriter(
 
     private fun feed(pcm: ShortArray, count: Int, end: Boolean) {
         var i = 0
+        var stalled = 0
         while (i < count || end) {
             val idx = codec.dequeueInputBuffer(10_000)
             if (idx < 0) {
                 drain(false)
+                // an encoder that's stopped taking sound for ten seconds won't start again
+                if (++stalled > 1000) throw IllegalStateException("The encoder stopped")
                 continue
             }
+            stalled = 0
             val buf = codec.getInputBuffer(idx)!!
             buf.clear()
             var room = buf.remaining() / 2 / channels * channels
