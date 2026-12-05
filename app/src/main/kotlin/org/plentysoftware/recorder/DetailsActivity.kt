@@ -132,6 +132,8 @@ class DetailsActivity : RecBaseActivity() {
             return
         }
         r = now
+        // its sound arrived from the server (played, or shared): the waveform and the file's details now
+        if (!audioLoaded && store.fileOf(now) != null) loadAudio()
         top.setTitle(now.name)
         top.setSubtitle(listOfNotNull(DateFormat.getMediumDateFormat(this).format(Date(now.made)), RecStore.duration(now.seconds)).joinToString(" · "))
         drawActions()
@@ -273,10 +275,13 @@ class DetailsActivity : RecBaseActivity() {
         toast(getString(R.string.rec_marked_at, Transcript.clock(at, false)))
     }
 
+    private var audioLoaded = false
+
     /** The waveform, and the file's own details (once, away from the main thread). */
     private fun loadAudio() {
         val rec = r ?: return
         val f = store.fileOf(rec) ?: return
+        audioLoaded = true
         ensureBackgroundThread {
             val i = AudioFiles.info(f, rec.ext)
             val p = AudioFiles.peaks(this, rec, f)

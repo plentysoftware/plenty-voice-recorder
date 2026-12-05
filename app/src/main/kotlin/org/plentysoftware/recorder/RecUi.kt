@@ -112,7 +112,8 @@ object RecUi {
 
     /** A switch-like pill: on (accent) or off. */
     fun pill(c: Context, text: String, on: Boolean, onClick: () -> Unit): TextView = PlentyUi.text(c, text, 0.9f, bold = true).apply {
-        val bg = if (on) accent(c) else card(c)
+        // off: a soft tint, so it reads as a button on a card too
+        val bg = if (on) accent(c) else soft(c)
         setTextColor(if (on) PlentyTheme.onColor(bg) else PlentyTheme.readableAccent(accent(c), bg, true))
         background = ripple(c, bg, 20)
         gravity = Gravity.CENTER
