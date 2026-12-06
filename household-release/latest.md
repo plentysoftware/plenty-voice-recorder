@@ -1,15 +1,22 @@
 # household-release: success
 
-- commit: ba084435b6e4337bea6bad02602fee8c98a04351
+- commit: f6565ebd32caa357a37349d8fe6ccf679dbfafb4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47546550420
-- time: 2026-12-05T17:35:10Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47608778634
+- time: 2026-12-06T05:19:16Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
@@ -46,15 +53,20 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -69,6 +81,7 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
 > Task :app:compileFossReleaseJavaWithJavac
@@ -83,7 +96,7 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796491258827.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796533575132.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -93,10 +106,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 29s
+BUILD SUCCESSFUL in 3m 26s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
 Screen: normal, 1080x2400
 
@@ -108,26 +121,13 @@ Screen: normal, 1080x2400
 
 - light: main screen: opened Play From your old phone (recording)
 - light: main screen: opened Play From your other phone (recording)
-- Settings > Recording, M4A · 44.1 kHz · Mono: opened a new screen or dialog
-- Settings > Transcription, Off: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Notification settings: opened another app (com.android.settings)
-- Settings > About Notification settings: opened a new screen or dialog
 - Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > About Recycle bin: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
-- Settings > Advanced: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_H8_40mcC.", "removed", null], ["Work phone", "dev_VBKTMjVP.", "on", null], ["Google sdk_gphone64_x86_64", "dev_Y9PEj7Ag.", "on", null]], "records": {"recordings": {"(other)": 2}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_H8_40mcC.", "removed", null], ["Work phone", "dev_VBKTMjVP.", "on", null], ["Google sdk_gphone64_x86_64", "dev_Y9PEj7Ag.", "removed", "dev_FK51RfbBIhAW"], ["Google sdk_gphone64_x86_64", "dev_FK51RfbB.", "on", null]], "records": {"recordings": {"(other)": 2}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_H8_40mcC.", "removed", null], ["Work phone", "dev_VBKTMjVP.", "on", null], ["Google sdk_gphone64_x86_64", "dev_Y9PEj7Ag.", "removed", "dev_FK51RfbBIhAW"], ["Google sdk_gphone64_x86_64", "dev_FK51RfbB.", "on", null]], "records": {"recordings": {"(other)": 2}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:cI_jYSsSIPofjxSUgcFmWHOcZi2v9DyWQiAxpoTlpcLMiiH4Tw", "dev_Zs41kdKa.", "removed", null], ["s1:XhgFjfk12MOya-E8F3ONbn24ySJoug9HESPIrA9BymaSI7C2frI", "dev_tvgms_04.", "on", null], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_Acqxpg1X.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:cI_jYSsSIPofjxSUgcFmWHOcZi2v9DyWQiAxpoTlpcLMiiH4Tw", "dev_Zs41kdKa.", "removed", null], ["s1:XhgFjfk12MOya-E8F3ONbn24ySJoug9HESPIrA9BymaSI7C2frI", "dev_tvgms_04.", "on", null], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_Acqxpg1X.", "removed", "dev_3kwIsNbPY744"], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_3kwIsNbP.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:cI_jYSsSIPofjxSUgcFmWHOcZi2v9DyWQiAxpoTlpcLMiiH4Tw", "dev_Zs41kdKa.", "removed", null], ["s1:XhgFjfk12MOya-E8F3ONbn24ySJoug9HESPIrA9BymaSI7C2frI", "dev_tvgms_04.", "on", null], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_Acqxpg1X.", "removed", "dev_3kwIsNbPY744"], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_3kwIsNbP.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+0 problems
 ```
