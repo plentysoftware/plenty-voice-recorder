@@ -2,9 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync now**
-- Nothing happened after tapping **Settings > Plenty Connect > Encrypted link, On**
-- Nothing happened after tapping **Settings > Your data > Choose what to export > Select all**
+None found.
 Screen: normal, 1080x2400
 
 
@@ -74,158 +72,48 @@ Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-- Settings > Plenty Connect > Sync now: **nothing happened**
+![Settings > Plenty Connect > Sync now](shots/018-settings-plenty-connect-sync-now.png)  
+Settings > Plenty Connect > Sync now
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen or dialog
-
-![Settings > Plenty Connect > About Sync in the background](shots/019-settings-plenty-connect-about-sync-in-the-background.png)  
-Settings > Plenty Connect > About Sync in the background
-
-- Settings > Plenty Connect > About Sync in the background: opened a new screen or dialog
-
-- Settings > Plenty Connect > Encrypted link, On: **nothing happened**
-
-![Settings > Plenty Connect > About Encrypted link](shots/020-settings-plenty-connect-about-encrypted-link.png)  
-Settings > Plenty Connect > About Encrypted link
-
-- Settings > Plenty Connect > About Encrypted link: opened a new screen or dialog
-
-- Settings > Plenty Connect > Voice recordings: changed something on the page
-
-![Settings > Plenty Connect > Voice recordings (changed)](shots/021-settings-plenty-connect-voice-recordings-changed.png)  
-Settings > Plenty Connect > Voice recordings (changed)
-
-![Settings > Other ways to sync](shots/022-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen or dialog
-
-![Settings > Other ways to sync > Sync with your other phone, Off](shots/023-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
-Settings > Other ways to sync > Sync with your other phone, Off
-
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
-
-![Settings > Other ways to sync > About Sync with your other phone](shots/024-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
-Settings > Other ways to sync > About Sync with your other phone
-
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
-
-![Settings > Other ways to sync > Sync through a folder, Off](shots/025-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
-Settings > Other ways to sync > Sync through a folder, Off
-
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
-
-![Settings > Other ways to sync > About Sync through a folder](shots/026-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
-Settings > Other ways to sync > About Sync through a folder
-
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
-
-![Settings > Your data](shots/027-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export](shots/028-settings-your-data-choose-what-to-export.png)  
-Settings > Your data > Choose what to export
-
-- Settings > Your data > Choose what to export: opened a new screen or dialog
-
-- Settings > Your data > Choose what to export > Select all: **nothing happened**
-
-![Settings > Your data > Choose what to export > Select none](shots/029-settings-your-data-choose-what-to-export-select-none.png)  
-Settings > Your data > Choose what to export > Select none
-
-- Settings > Your data > Choose what to export > Select none: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Recording](shots/030-settings-your-data-choose-what-to-export-recording.png)  
-Settings > Your data > Choose what to export > Recording
-
-- Settings > Your data > Choose what to export > Recording: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Transcription](shots/031-settings-your-data-choose-what-to-export-transcription.png)  
-Settings > Your data > Choose what to export > Transcription
-
-- Settings > Your data > Choose what to export > Transcription: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Notifications](shots/032-settings-your-data-choose-what-to-export-notifications.png)  
-Settings > Your data > Choose what to export > Notifications
-
-- Settings > Your data > Choose what to export > Notifications: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Permissions](shots/033-settings-your-data-choose-what-to-export-permissions.png)  
-Settings > Your data > Choose what to export > Permissions
-
-- Settings > Your data > Choose what to export > Permissions: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Make it yours](shots/034-settings-your-data-choose-what-to-export-make-it-yours.png)  
-Settings > Your data > Choose what to export > Make it yours
-
-- Settings > Your data > Choose what to export > Make it yours: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Accessibility](shots/035-settings-your-data-choose-what-to-export-accessibility.png)  
-Settings > Your data > Choose what to export > Accessibility
-
-- Settings > Your data > Choose what to export > Accessibility: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Language and region](shots/036-settings-your-data-choose-what-to-export-language-and-region.png)  
-Settings > Your data > Choose what to export > Language and region
-
-- Settings > Your data > Choose what to export > Language and region: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Format](shots/037-settings-your-data-choose-what-to-export-format.png)  
-Settings > Your data > Choose what to export > Format
-
-- Settings > Your data > Choose what to export > Format: opened a new screen or dialog
-
-![Settings > Your data > Choose what to export > Privacy and security](shots/038-settings-your-data-choose-what-to-export-privacy-and-securit.png)  
-Settings > Your data > Choose what to export > Privacy and security
-
-- Settings > Your data > Choose what to export > Privacy and security: opened a new screen or dialog
-
-- Settings > Your data > Choose what to export > Help: opened another app (com.android.chrome)
-
-- Settings > Your data > Choose what to export > About: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:TyYDft1Itiu9puyoZpOmyFJQuhP5aOh3j4R9jXtxNsnNKkESgA", "dev_lqtyTDwD.", "removed", null], ["s1:lnRqmiW5Mo-vii-4YzuLrhZZwMnVoYYr6hkWZugNpenDOUr1kqg", "dev_ReXtkXHi.", "on", null], ["s1:PEIgs1TKhO5hZp72zFnCP4pKz8c-Ph1qpECHJiBX2d-AP5mLSst9Nma-sy0eDg15-MGfXNis", "dev_k0h1R4jB.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:zX8_JiLu2P1FG3ZbFXY3y8IhKPolDTSBpv2eorBbiW741C0acQ", "dev_tsgnuN63.", "removed", null], ["s1:RsCMye02R52mf5KcjTZxcLeLWaI1FzH50VcZjFQrS7QMPuRV-WE", "dev_UMgXhsyU.", "on", null], ["s1:LDP8pRYTxfrhWEDlp8UygvIZVu8L0kFble3yidMIMSP2IHZ39l9YMbICCdlshNvw_9vc6iB4", "dev_jBh3Nppo.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: first open 1](shots/039-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/019-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/040-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/020-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/041-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/021-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/042-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/022-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:TyYDft1Itiu9puyoZpOmyFJQuhP5aOh3j4R9jXtxNsnNKkESgA", "dev_lqtyTDwD.", "removed", null], ["s1:lnRqmiW5Mo-vii-4YzuLrhZZwMnVoYYr6hkWZugNpenDOUr1kqg", "dev_ReXtkXHi.", "on", null], ["s1:PEIgs1TKhO5hZp72zFnCP4pKz8c-Ph1qpECHJiBX2d-AP5mLSst9Nma-sy0eDg15-MGfXNis", "dev_k0h1R4jB.", "removed", "dev_6bXeUBzRgw84"], ["s1:PEIgs1TKhO5hZp72zFnCP4pKz8c-Ph1qpECHJiBX2d-AP5mLSst9Nma-sy0eDg15-MGfXNis", "dev_6bXeUBzR.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:zX8_JiLu2P1FG3ZbFXY3y8IhKPolDTSBpv2eorBbiW741C0acQ", "dev_tsgnuN63.", "removed", null], ["s1:RsCMye02R52mf5KcjTZxcLeLWaI1FzH50VcZjFQrS7QMPuRV-WE", "dev_UMgXhsyU.", "on", null], ["s1:LDP8pRYTxfrhWEDlp8UygvIZVu8L0kFble3yidMIMSP2IHZ39l9YMbICCdlshNvw_9vc6iB4", "dev_jBh3Nppo.", "removed", "dev_uQzbssPF9Xo1"], ["s1:LDP8pRYTxfrhWEDlp8UygvIZVu8L0kFble3yidMIMSP2IHZ39l9YMbICCdlshNvw_9vc6iB4", "dev_uQzbssPF.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: main screen](shots/043-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/023-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/044-plenty-connect-page.png)  
+![Plenty Connect page](shots/024-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/045-left-plenty-connect.png)  
+![left Plenty Connect](shots/025-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:TyYDft1Itiu9puyoZpOmyFJQuhP5aOh3j4R9jXtxNsnNKkESgA", "dev_lqtyTDwD.", "removed", null], ["s1:lnRqmiW5Mo-vii-4YzuLrhZZwMnVoYYr6hkWZugNpenDOUr1kqg", "dev_ReXtkXHi.", "on", null], ["s1:PEIgs1TKhO5hZp72zFnCP4pKz8c-Ph1qpECHJiBX2d-AP5mLSst9Nma-sy0eDg15-MGfXNis", "dev_k0h1R4jB.", "removed", "dev_6bXeUBzRgw84"], ["s1:PEIgs1TKhO5hZp72zFnCP4pKz8c-Ph1qpECHJiBX2d-AP5mLSst9Nma-sy0eDg15-MGfXNis", "dev_6bXeUBzR.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:zX8_JiLu2P1FG3ZbFXY3y8IhKPolDTSBpv2eorBbiW741C0acQ", "dev_tsgnuN63.", "removed", null], ["s1:RsCMye02R52mf5KcjTZxcLeLWaI1FzH50VcZjFQrS7QMPuRV-WE", "dev_UMgXhsyU.", "on", null], ["s1:LDP8pRYTxfrhWEDlp8UygvIZVu8L0kFble3yidMIMSP2IHZ39l9YMbICCdlshNvw_9vc6iB4", "dev_jBh3Nppo.", "removed", "dev_uQzbssPF9Xo1"], ["s1:LDP8pRYTxfrhWEDlp8UygvIZVu8L0kFble3yidMIMSP2IHZ39l9YMbICCdlshNvw_9vc6iB4", "dev_uQzbssPF.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
 - Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
@@ -236,5 +124,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-ZCeH3P
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-NbM39h
 ```
