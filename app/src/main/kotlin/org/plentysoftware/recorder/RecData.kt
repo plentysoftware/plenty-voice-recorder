@@ -347,6 +347,8 @@ class RecApp : org.fossify.commons.FossifyApp() {
         ))
         // saving where recordings are made needs this phone's location permission: a file can switch it off, never on
         org.plentysoftware.settings.PlentySettingsFile.protect("plenty_recorder", "location", false)
+        // which transcription model file this phone has is this phone's own
+        org.plentysoftware.settings.PlentySettingsFile.phoneOnly("plenty_recorder", "model")
         org.plentysoftware.settings.PlentySettingsRules.appTextRules += mapOf(
             "quality" to { v: String -> v in setOf("high", "standard") },
             "format" to { v: String -> RecFormat.entries.any { it.id == v } },
