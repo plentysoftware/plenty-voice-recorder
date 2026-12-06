@@ -12,7 +12,7 @@ One-tap recording (app, home-screen shortcut, quick settings tile) in M4A, WAV, 
 
 - The Plenty Connect page names a recording the server didn't keep for any reason, and how many more.
 - `model` (the transcription model file on this phone) is `phoneOnly`.
-- Shared code 807f0c0; Screens and Household run on p3-* branches.
+- Shared code 807f0c0; Screens on the shared workflow with all six variants (dim dark added); Screens and Household run on p3-* branches.
 
 ## Held (waiting for Declan's go)
 
