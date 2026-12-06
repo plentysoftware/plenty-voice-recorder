@@ -1,15 +1,42 @@
 # household-p2-recorder-release: success
 
-- commit: 53829f889dc3b1923be3e795f0fc46f6e3ca61ce
+- commit: f6565ebd32caa357a37349d8fe6ccf679dbfafb4
 - ref: p2-recorder
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47598905649
-- time: 2026-12-06T03:11:44Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47602520797
+- time: 2026-12-06T03:38:42Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
@@ -69,7 +96,7 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796525585770.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796527541780.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -79,13 +106,11 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 25s
+BUILD SUCCESSFUL in 3m 33s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
 Screen: normal, 1080x2400
 
 ## Plenty Connect app first
@@ -97,37 +122,12 @@ Screen: normal, 1080x2400
 - light: main screen: opened Play From your old phone (recording)
 - light: main screen: opened Play From your other phone (recording)
 - Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Sync now: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen or dialog
-- Settings > Plenty Connect > About Sync in the background: opened a new screen or dialog
-- Settings > Plenty Connect > Encrypted link, On: **nothing happened**
-- Settings > Plenty Connect > About Encrypted link: opened a new screen or dialog
-- Settings > Plenty Connect > Voice recordings: changed something on the page
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Select all: **nothing happened**
-- Settings > Your data > Choose what to export > Select none: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Recording: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Transcription: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Notifications: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Permissions: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Make it yours: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Accessibility: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Language and region: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Format: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Privacy and security: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Help: opened another app (com.android.chrome)
-- Settings > Your data > Choose what to export > About: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:kvuYnMaU132SQYzBMgaV6fDyVBHKF69JiF8UyzCOeHrQLnQLVA", "dev_0lUAa-UQ.", "removed", null], ["s1:6naWZWbRPdcSocguxen0iuul2JY7vLbarjpyVbgL7ei37t1NlVc", "dev_iQyYDCwW.", "on", null], ["s1:AK0LsSUPb35J8jMFsmaOIOsC-cyX39UcySR2x2cwlV3Jskfjh6-gS5fDqQB-PuQAzfZhnTpb", "dev_-vMfrpq_.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- uninstalled and installed again: {"devices": [["s1:kvuYnMaU132SQYzBMgaV6fDyVBHKF69JiF8UyzCOeHrQLnQLVA", "dev_0lUAa-UQ.", "removed", null], ["s1:6naWZWbRPdcSocguxen0iuul2JY7vLbarjpyVbgL7ei37t1NlVc", "dev_iQyYDCwW.", "on", null], ["s1:AK0LsSUPb35J8jMFsmaOIOsC-cyX39UcySR2x2cwlV3Jskfjh6-gS5fDqQB-PuQAzfZhnTpb", "dev_-vMfrpq_.", "removed", "dev_IRwDAun4Pjj6"], ["s1:AK0LsSUPb35J8jMFsmaOIOsC-cyX39UcySR2x2cwlV3Jskfjh6-gS5fDqQB-PuQAzfZhnTpb", "dev_IRwDAun4.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- left and joined again: {"devices": [["s1:kvuYnMaU132SQYzBMgaV6fDyVBHKF69JiF8UyzCOeHrQLnQLVA", "dev_0lUAa-UQ.", "removed", null], ["s1:6naWZWbRPdcSocguxen0iuul2JY7vLbarjpyVbgL7ei37t1NlVc", "dev_iQyYDCwW.", "on", null], ["s1:AK0LsSUPb35J8jMFsmaOIOsC-cyX39UcySR2x2cwlV3Jskfjh6-gS5fDqQB-PuQAzfZhnTpb", "dev_-vMfrpq_.", "removed", "dev_IRwDAun4Pjj6"], ["s1:AK0LsSUPb35J8jMFsmaOIOsC-cyX39UcySR2x2cwlV3Jskfjh6-gS5fDqQB-PuQAzfZhnTpb", "dev_IRwDAun4.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-3 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:EhXRpyLs-bj21cAOb8ZSBTgVkEDsNEmRQ1v3f8L8P95Nvtbdwg", "dev_F8g-ZdQl.", "removed", null], ["s1:utZYIoiUGaMLzezWQP8NiXQSzXENLIddo3NARtzorhSaYdxbC1g", "dev_y8AUL1IG.", "on", null], ["s1:io1DPd6tamkFBUCM58Efsug0xRC0J1PxJIVB_Soceq04BunvmTrO4rXcEce6kLt9PaUhvPqu", "dev_XaXEcaAP.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:EhXRpyLs-bj21cAOb8ZSBTgVkEDsNEmRQ1v3f8L8P95Nvtbdwg", "dev_F8g-ZdQl.", "removed", null], ["s1:utZYIoiUGaMLzezWQP8NiXQSzXENLIddo3NARtzorhSaYdxbC1g", "dev_y8AUL1IG.", "on", null], ["s1:io1DPd6tamkFBUCM58Efsug0xRC0J1PxJIVB_Soceq04BunvmTrO4rXcEce6kLt9PaUhvPqu", "dev_XaXEcaAP.", "removed", "dev_Uoq-lHroV8Og"], ["s1:io1DPd6tamkFBUCM58Efsug0xRC0J1PxJIVB_Soceq04BunvmTrO4rXcEce6kLt9PaUhvPqu", "dev_Uoq-lHro.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:EhXRpyLs-bj21cAOb8ZSBTgVkEDsNEmRQ1v3f8L8P95Nvtbdwg", "dev_F8g-ZdQl.", "removed", null], ["s1:utZYIoiUGaMLzezWQP8NiXQSzXENLIddo3NARtzorhSaYdxbC1g", "dev_y8AUL1IG.", "on", null], ["s1:io1DPd6tamkFBUCM58Efsug0xRC0J1PxJIVB_Soceq04BunvmTrO4rXcEce6kLt9PaUhvPqu", "dev_XaXEcaAP.", "removed", "dev_Uoq-lHroV8Og"], ["s1:io1DPd6tamkFBUCM58Efsug0xRC0J1PxJIVB_Soceq04BunvmTrO4rXcEce6kLt9PaUhvPqu", "dev_Uoq-lHro.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+0 problems
 ```
