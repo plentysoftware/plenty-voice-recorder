@@ -1,9 +1,9 @@
 # build-p3-recorder: success
 
-- commit: cf77150cca90ca4ed8341baed1c88fb48458330d
+- commit: 641f85c3a697d1775a13d996c89fbf33bd4a7078
 - ref: p3-recorder
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47654468798
-- time: 2026-12-06T15:44:25Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47661221366
+- time: 2026-12-06T16:23:47Z
 
 ## Errors
 ```
@@ -72,10 +72,11 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-a
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
+> Task :app:configureCMakeRelease[x86_64]
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 > Task :app:buildCMakeRelease[x86_64]
 > Task :app:mergeFossDebugJniLibFolders
@@ -85,7 +86,6 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-a
 > Task :app:writeFossDebugAppMetadata
 > Task :app:writeFossDebugSigningConfigVersions
 > Task :app:preFossDebugUnitTestBuild UP-TO-DATE
-> Task :app:processFossDebugResources
 > Task :app:javaPreCompileFossDebugUnitTest
 > Task :app:stripFossDebugDebugSymbols
 
@@ -110,14 +110,14 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
 > Task :app:packageFossDebug
-> Task :app:compileFossDebugUnitTestKotlin
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
+> Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:testFossDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796571579797.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796573850088.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 25s
+BUILD SUCCESSFUL in 5m 45s
 77 actionable tasks: 77 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
