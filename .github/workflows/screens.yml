@@ -1,8 +1,8 @@
 name: Screens
-# Opens the app on an Android emulator and goes through first open, every tab, and every settings page and
-# button, in light and dark, then the icon on the home screen. Screenshots and a report go to the ci-results
-# branch (folder "screens", or "screens-<branch>" from a work branch). Runs on every push to main and to the round's
-# work branches (p2-...), or start it by hand.
+# The shared screen check (plenty-apps/.github/workflows/screens.yml): first open, every tab, and every settings
+# page and button, in light and dark, with large text, on a small phone, a tablet, sideways and dark without true
+# black. Screenshots and reports go to the ci-results branch: "screens" and "screens-<variant>" for main,
+# "screens-<branch>" and "screens-<branch>-<variant>" for the round's work branches (p2-..., p3-...).
 on:
   workflow_dispatch:
   push:
@@ -14,68 +14,10 @@ permissions:
   contents: write
 jobs:
   screens:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    # The same check on a normal phone, then with the largest text, a small phone, a tablet and the phone turned
-    # sideways (a small phone is 360x640 dp, made 1080x1920 pixels: screens.py swipes at fixed pixels). Sideways is a screen wider than it is tall (the emulator doesn't keep a rotation lock): the app lays out as it would turned. Each goes to its own folder on ci-results (screens, screens-large-text, screens-small-phone...).
-    # Dark mode in each run is true black (the apps' default in dark mode).
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - variant: normal
-            folder: screens
-            setup: 'true'
-          - variant: large-text
-            folder: screens-large-text
-            setup: 'adb shell settings put system font_scale 2.0'
-          - variant: small-phone
-            folder: screens-small-phone
-            setup: 'adb shell wm size 1080x1920 && adb shell wm density 480 && sleep 30 && adb shell input keyevent KEYCODE_HOME'
-          - variant: tablet
-            folder: screens-tablet
-            setup: 'adb shell wm size 1600x2560 && adb shell wm density 320 && sleep 30 && adb shell input keyevent KEYCODE_HOME'
-          - variant: sideways
-            folder: screens-sideways
-            setup: 'adb shell wm size 2400x1080 && adb shell wm density 420 && sleep 30 && adb shell input keyevent KEYCODE_HOME'
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          submodules: recursive
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Build the app
-        run: |
-          set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossDebug 2>&1 | tee build.log
-          cp "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" screens.apk
-      - name: Let the emulator use KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Go through every screen
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: |
-            ${{ matrix.setup }}
-            sleep 3
-            python3 plenty-apps/tools/screens.py screens.apk out 2>&1 | tee -a build.log
-      - name: Save the screenshots and report
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          [ -f out/report.md ] && cp out/report.md report.md
-          folder='${{ matrix.folder }}'
-          if [ "${GITHUB_REF_NAME}" != "main" ]; then folder="$folder-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
-          bash plenty-apps/tools/publish_ci_result.sh "$folder" "${{ job.status }}" build.log report.md out/shots
+    uses: plentysoftware/plenty-apps/.github/workflows/screens.yml@main
+    with:
+      build: ':app:assembleFossDebug'
+      apk: 'app/build/outputs/apk/foss/debug'
+      dir: '.'
+      name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}
+      variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
