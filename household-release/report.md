@@ -2,8 +2,35 @@
 
 ## Problems
 
-None found.
-Screen: normal, 1080x2400
+- Nothing happened after tapping **Settings > Plenty Connect > Sync now, Synced**
+- Nothing happened after tapping **Settings > Your data > Move to a new phone > Save to a folder**
+- Nothing happened after tapping **Settings > Your data > Move to a new phone > Send to a phone nearby**
+- CRASH after tapping **Settings > Your data > Move to a new phone > About Send to a phone nearby**
+```
+FATAL EXCEPTION: main
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: Process: org.plentysoftware.recorder, PID: 4605
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 43335016 byte allocation with 22556408 free bytes and 21MB until OOM, target footprint 201326592, growth limit 201326592
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.reset(OpenSSLAeadCipher.java:140)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.doFinalInternal(OpenSSLAeadCipher.java:377)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLCipher.engineDoFinal(OpenSSLCipher.java:374)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at javax.crypto.Cipher.doFinal(Cipher.java:2056)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at zi0.K(r8-map-id-ec7a4fb879e073ca044793b911aff988865a04e0f33698a6fcaa88dea8723869:37)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at nv2.d(r8-map-id-ec7a4fb879e073ca044793b911aff988865a04e0f33698a6fcaa88dea8723869:68)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at dx2.invoke(r8-map-id-ec7a4fb879e073ca044793b911aff988865a04e0f33698a6fcaa88dea8723869:205)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at m.a(r8-map-id-ec7a4fb879e073ca044793b911aff988865a04e0f33698a6fcaa88dea8723869:361)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at ou2.i(r8-map-id-ec7a4fb879e073ca044793b911aff988865a04e0f33698a6fcaa88dea8723869:7)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at xy.run(r8-map-id-ec7a4fb879e073ca044793b911aff988865a04e0f33698a6fcaa88dea8723869:478)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-06 21:33:41.736  4605  4605 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+```
+Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
@@ -61,52 +88,174 @@ light: main screen: Play From your other phone (recording) > More (changed)
 ![light: tab Record](shots/014-light-tab-record.png)  
 light: tab Record
 
-![light: top bar Recording 7](shots/015-light-top-bar-recording-7.png)  
-light: top bar Recording 7
-
-![light: settings](shots/016-light-settings.png)  
+![light: settings](shots/015-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/017-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync now](shots/018-settings-plenty-connect-sync-now.png)  
-Settings > Plenty Connect > Sync now
+- Settings > Plenty Connect > Sync now: changed something on the page
 
-- Settings > Plenty Connect > Sync now: opened a new screen or dialog
+![Settings > Plenty Connect > Sync now (changed)](shots/017-settings-plenty-connect-sync-now-changed.png)  
+Settings > Plenty Connect > Sync now (changed)
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
+
+![Settings > Plenty Connect > About Sync in the background](shots/019-settings-plenty-connect-about-sync-in-the-background.png)  
+Settings > Plenty Connect > About Sync in the background
+
+- Settings > Plenty Connect > About Sync in the background: opened a dialog
+
+![Settings > Plenty Connect > About Encrypted link](shots/020-settings-plenty-connect-about-encrypted-link.png)  
+Settings > Plenty Connect > About Encrypted link
+
+- Settings > Plenty Connect > About Encrypted link: opened a dialog
+
+- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+
+- Settings > Plenty Connect > Voice recordings: changed something on the page
+
+![Settings > Plenty Connect > Voice recordings (changed)](shots/021-settings-plenty-connect-voice-recordings-changed.png)  
+Settings > Plenty Connect > Voice recordings (changed)
+
+![Settings > Other ways to sync](shots/022-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
+
+- Settings > Other ways to sync: opened a new screen
+
+![Settings > Other ways to sync > Sync with your other phone, Off](shots/023-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
+Settings > Other ways to sync > Sync with your other phone, Off
+
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+
+![Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone](shots/024-settings-other-ways-to-sync-sync-with-your-other-phone-off-p.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone
+
+- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
+
+![Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone](shots/025-settings-other-ways-to-sync-sync-with-your-other-phone-off-a.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone
+
+- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
+
+![Settings > Other ways to sync > About Sync with your other phone](shots/026-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
+Settings > Other ways to sync > About Sync with your other phone
+
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+
+![Settings > Other ways to sync > Sync through a folder, Off](shots/027-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
+
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
+
+![Settings > Other ways to sync > Sync through a folder, Off > About Choose folder](shots/028-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Choose folder
+
+- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
+
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password](shots/029-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password
+
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
+
+![Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files](shots/030-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files
+
+- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
+
+![Settings > Other ways to sync > About Sync through a folder](shots/031-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
+Settings > Other ways to sync > About Sync through a folder
+
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
+
+![Settings > Your data](shots/032-settings-your-data.png)  
+Settings > Your data
+
+- Settings > Your data: opened a new screen
+
+![Settings > Your data > Choose what to export](shots/033-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
+
+- Settings > Your data > Choose what to export: opened a dialog
+
+![Settings > Your data > About Choose what to export](shots/034-settings-your-data-about-choose-what-to-export.png)  
+Settings > Your data > About Choose what to export
+
+- Settings > Your data > About Choose what to export: opened a dialog
+
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > About Choose what to import](shots/035-settings-your-data-about-choose-what-to-import.png)  
+Settings > Your data > About Choose what to import
+
+- Settings > Your data > About Choose what to import: opened a dialog
+
+![Settings > Your data > Move to a new phone](shots/036-settings-your-data-move-to-a-new-phone.png)  
+Settings > Your data > Move to a new phone
+
+- Settings > Your data > Move to a new phone: opened a new screen
+
+- Settings > Your data > Move to a new phone > Save to a folder: **nothing happened**
+
+![Settings > Your data > Move to a new phone > About Save to a folder](shots/037-settings-your-data-move-to-a-new-phone-about-save-to-a-folde.png)  
+Settings > Your data > Move to a new phone > About Save to a folder
+
+- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
+
+- Settings > Your data > Move to a new phone > Share: changed something on the page
+
+![Settings > Your data > Move to a new phone > Share (changed)](shots/038-settings-your-data-move-to-a-new-phone-share-changed.png)  
+Settings > Your data > Move to a new phone > Share (changed)
+
+![Settings > Your data > Move to a new phone > About Share](shots/039-settings-your-data-move-to-a-new-phone-about-share.png)  
+Settings > Your data > Move to a new phone > About Share
+
+- Settings > Your data > Move to a new phone > About Share: opened a dialog
+
+- Settings > Your data > Move to a new phone > Send to a phone nearby: **nothing happened**
+
+- Settings > Your data > Move to a new phone > About Send to a phone nearby: **crashed**
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:cI_jYSsSIPofjxSUgcFmWHOcZi2v9DyWQiAxpoTlpcLMiiH4Tw", "dev_Zs41kdKa.", "removed", null], ["s1:XhgFjfk12MOya-E8F3ONbn24ySJoug9HESPIrA9BymaSI7C2frI", "dev_tvgms_04.", "on", null], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_Acqxpg1X.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:lwRq-9LjGKGZVlbyES5ZouvDooj1LsCnJiz54EIie8_iVKUYww", "dev_BCrHaLGP.", "removed", null], ["s1:awo4I7Ro6U8Tj_5_OH4Y0KNjZoQjL2X5XLgNaPcbZqadqu8cMZY", "dev_zUuVkwr6.", "on", null], ["s1:kE3-fowBJ6TVClvU_9ZTcttUh0iDpb6tLxUyIr09dQ1KJa9Nmoz0IMtrgUUHhHUN0PlJgZiv", "dev_2ye-iJ9o.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: first open 1](shots/019-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/040-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/020-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/041-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/021-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/042-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/022-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/043-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:cI_jYSsSIPofjxSUgcFmWHOcZi2v9DyWQiAxpoTlpcLMiiH4Tw", "dev_Zs41kdKa.", "removed", null], ["s1:XhgFjfk12MOya-E8F3ONbn24ySJoug9HESPIrA9BymaSI7C2frI", "dev_tvgms_04.", "on", null], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_Acqxpg1X.", "removed", "dev_3kwIsNbPY744"], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_3kwIsNbP.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:lwRq-9LjGKGZVlbyES5ZouvDooj1LsCnJiz54EIie8_iVKUYww", "dev_BCrHaLGP.", "removed", null], ["s1:awo4I7Ro6U8Tj_5_OH4Y0KNjZoQjL2X5XLgNaPcbZqadqu8cMZY", "dev_zUuVkwr6.", "on", null], ["s1:kE3-fowBJ6TVClvU_9ZTcttUh0iDpb6tLxUyIr09dQ1KJa9Nmoz0IMtrgUUHhHUN0PlJgZiv", "dev_2ye-iJ9o.", "removed", "dev_IXBrWgaS1Cfo"], ["s1:kE3-fowBJ6TVClvU_9ZTcttUh0iDpb6tLxUyIr09dQ1KJa9Nmoz0IMtrgUUHhHUN0PlJgZiv", "dev_IXBrWgaS.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: main screen](shots/023-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/044-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/024-plenty-connect-page.png)  
+![Plenty Connect page](shots/045-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/025-left-plenty-connect.png)  
+![left Plenty Connect](shots/046-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:cI_jYSsSIPofjxSUgcFmWHOcZi2v9DyWQiAxpoTlpcLMiiH4Tw", "dev_Zs41kdKa.", "removed", null], ["s1:XhgFjfk12MOya-E8F3ONbn24ySJoug9HESPIrA9BymaSI7C2frI", "dev_tvgms_04.", "on", null], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_Acqxpg1X.", "removed", "dev_3kwIsNbPY744"], ["s1:lIBWBqvHQp5lCaKGQt32DaT3D5QgHyPkcYsYmlY2KIyIldyp2OT6Z-yvrdz_wJyvRon3-GIs", "dev_3kwIsNbP.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+![join screen](shots/047-join-screen.png)  
+join screen
+
+- left and joined again: {"devices": [["s1:lwRq-9LjGKGZVlbyES5ZouvDooj1LsCnJiz54EIie8_iVKUYww", "dev_BCrHaLGP.", "removed", null], ["s1:awo4I7Ro6U8Tj_5_OH4Y0KNjZoQjL2X5XLgNaPcbZqadqu8cMZY", "dev_zUuVkwr6.", "on", null], ["s1:kE3-fowBJ6TVClvU_9ZTcttUh0iDpb6tLxUyIr09dQ1KJa9Nmoz0IMtrgUUHhHUN0PlJgZiv", "dev_2ye-iJ9o.", "removed", "dev_IXBrWgaS1Cfo"], ["s1:kE3-fowBJ6TVClvU_9ZTcttUh0iDpb6tLxUyIr09dQ1KJa9Nmoz0IMtrgUUHhHUN0PlJgZiv", "dev_IXBrWgaS.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -124,5 +273,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-ltPBAJ
+Plenty Connect 0.20.2 on port 8787, data in /tmp/household-K9OsyX
 ```
