@@ -62,6 +62,8 @@ object RecSync {
         // 1. audio first, so each record can name its file. One that won't go (the server's full, say) doesn't hold
         // up the others or the rest of the sync: it's tried again next time, and the first problem is shown.
         var problem: Exception? = null
+        // each recording the server didn't keep, in plain words with its name (see the end)
+        val refused = ArrayList<String>()
         store.allRaw().filter { it.dirty && !it.deleted && !it.local && it.owner.isEmpty() && it.hash.isEmpty() }.forEach { r ->
             val f = store.fileOf(r) ?: return@forEach
             if (f.length() > MAX_UPLOAD) return@forEach
@@ -115,10 +117,13 @@ object RecSync {
                         error == "taken" || error == "bad" -> store.rekey(r.id)
                         // too big to keep (a very long transcript), or your space on the server is full: said in plain
                         // words, and tried again next time
-                        error == "too-big" || error == "full" -> {
-                            if (problem == null) problem = IllegalStateException(
-                                context.getString(if (error == "too-big") R.string.rec_record_too_big else R.string.rec_server_full, r.name)
-                            )
+                        error == "too-big" || error == "full" ->
+                            refused += context.getString(if (error == "too-big") R.string.rec_record_too_big else R.string.rec_server_full, r.name)
+                        // anything else the server didn't keep (private only, say): its own words, or plain ones for its code
+                        error != null -> {
+                            val p = org.plentysoftware.connect.ConnectProblem.of(o, r.id, RECORDINGS, "")
+                            val why = p?.words ?: org.plentysoftware.connect.ConnectProblem.wordsFor(error)
+                            refused += if (r.name.isBlank()) why else context.getString(R.string.rec_sync_named, r.name, why)
                         }
                     }
                 }
@@ -137,6 +142,11 @@ object RecSync {
                 val owner = if (me == null || ch.owner == me) "" else ch.owner
                 store.fromServer(ch.id, ch.rev, ch.deleted, ch.data?.let { JSONObject(it.toString()) }, owner, ch.share)
             }
+        }
+        // the first recording the server didn't keep, by name, and how many more (after anything that stopped a file)
+        if (problem == null && refused.isNotEmpty()) {
+            val more = refused.size - 1
+            problem = IllegalStateException(refused[0] + if (more == 0) "" else " " + context.resources.getQuantityString(R.plurals.rec_sync_more, more, more))
         }
         problem?.let { throw it }
     }

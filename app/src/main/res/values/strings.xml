@@ -369,6 +369,12 @@
     <string name="rec_share_people_info">Who in your household can listen to it, and whether they can change it. Or keep it on this phone only.</string>
     <string name="rec_record_too_big">“%1$s” has too long a transcript for your server to keep (6 MB at most for one recording). Shorten its transcript and it will sync.</string>
     <string name="rec_server_full">Your space on the server is full, so “%1$s” wasn\'t saved there. Delete some recordings, or ask whoever runs the server for more room.</string>
+    <!-- one recording the server didn't keep: its name, then why (in plain words) -->
+    <string name="rec_sync_named">“%1$s”: %2$s</string>
+    <plurals name="rec_sync_more">
+        <item quantity="one">(%1$d more recording wasn\'t kept either.)</item>
+        <item quantity="other">(%1$d more recordings weren\'t kept either.)</item>
+    </plurals>
     <string name="rec_perm_microphone_why">To record when you tap Record, from the phone\'s microphone or one you plug in or pair. Nothing is recorded otherwise.</string>
     <string name="rec_perm_location_why">To save where each recording was made, only if you switch on Save where it was recorded (Settings, Recording). It goes nowhere but your own server and your other phone, and nobody else sees it.</string>
     <string name="rec_perm_notifications_why">To show that it\'s recording (with Mark and Stop), and how transcription is getting on when you leave the app.</string>
