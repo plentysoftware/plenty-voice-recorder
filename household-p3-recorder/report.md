@@ -198,7 +198,7 @@ Settings > Your data > About Save recordings to a folder
 
 - Settings > Your data > About Save recordings to a folder: opened a dialog
 
-- Settings > Your data > Add recordings from a folder: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Add recordings from a folder: opened another app (com.google.android.documentsui)
 
 ![Settings > Your data > About Add recordings from a folder](shots/040-settings-your-data-about-add-recordings-from-a-folder.png)  
 Settings > Your data > About Add recordings from a folder
@@ -845,7 +845,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:SxpHtOSo0QD6h8b9Laa2zqkSW0lnJn_XucBR_QvTqmzOix3fuQ", "dev_XrV44QGw.", "removed", null], ["s1:M5TfXewo_YxS24UYd2Otf69xtbgdr9LUXIlh5OUT1RFA9QPKcmY", "dev_FFSjvjgm.", "on", null], ["s1:JnRmLPIFvje3jMsMi45MbuEDA1Np8BYqqaUxZhJhehXdTQfB7ce-TnWWpGTZo2m1Wc1keDhB", "dev_O2rymSsI.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:C1KpXJNsZ0N97uTh4NcJ0Zf8bdX6QHoX6sKZWCEmluqF9rXrkQ", "dev_fZHaa4kw.", "removed", null], ["s1:yyO4Ajj22kYruqH6z7H-B3HPuRtDkkdd7SDuxWDmPHBBIF78sps", "dev_8T4CJaqX.", "on", null], ["s1:Pzrf-4paMKvmNURlB-maVWNKdzLmJmImQE63Ui9D5QArwArEaTcbOF4NSseu2KjDxrUkQeQ_", "dev_Ec4Da21P.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
 ![reinstalled: first open 1](shots/161-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -859,7 +859,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/164-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:SxpHtOSo0QD6h8b9Laa2zqkSW0lnJn_XucBR_QvTqmzOix3fuQ", "dev_XrV44QGw.", "removed", null], ["s1:M5TfXewo_YxS24UYd2Otf69xtbgdr9LUXIlh5OUT1RFA9QPKcmY", "dev_FFSjvjgm.", "on", null], ["s1:JnRmLPIFvje3jMsMi45MbuEDA1Np8BYqqaUxZhJhehXdTQfB7ce-TnWWpGTZo2m1Wc1keDhB", "dev_O2rymSsI.", "removed", "dev_pdEJm4gBP4PP"], ["s1:JnRmLPIFvje3jMsMi45MbuEDA1Np8BYqqaUxZhJhehXdTQfB7ce-TnWWpGTZo2m1Wc1keDhB", "dev_pdEJm4gB.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:C1KpXJNsZ0N97uTh4NcJ0Zf8bdX6QHoX6sKZWCEmluqF9rXrkQ", "dev_fZHaa4kw.", "removed", null], ["s1:yyO4Ajj22kYruqH6z7H-B3HPuRtDkkdd7SDuxWDmPHBBIF78sps", "dev_8T4CJaqX.", "on", null], ["s1:Pzrf-4paMKvmNURlB-maVWNKdzLmJmImQE63Ui9D5QArwArEaTcbOF4NSseu2KjDxrUkQeQ_", "dev_Ec4Da21P.", "removed", "dev_BLaZDS7FZ48C"], ["s1:Pzrf-4paMKvmNURlB-maVWNKdzLmJmImQE63Ui9D5QArwArEaTcbOF4NSseu2KjDxrUkQeQ_", "dev_BLaZDS7F.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
 ![reinstalled: main screen](shots/165-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -873,7 +873,7 @@ left Plenty Connect
 ![join screen](shots/168-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:SxpHtOSo0QD6h8b9Laa2zqkSW0lnJn_XucBR_QvTqmzOix3fuQ", "dev_XrV44QGw.", "removed", null], ["s1:M5TfXewo_YxS24UYd2Otf69xtbgdr9LUXIlh5OUT1RFA9QPKcmY", "dev_FFSjvjgm.", "on", null], ["s1:JnRmLPIFvje3jMsMi45MbuEDA1Np8BYqqaUxZhJhehXdTQfB7ce-TnWWpGTZo2m1Wc1keDhB", "dev_O2rymSsI.", "removed", "dev_pdEJm4gBP4PP"], ["s1:JnRmLPIFvje3jMsMi45MbuEDA1Np8BYqqaUxZhJhehXdTQfB7ce-TnWWpGTZo2m1Wc1keDhB", "dev_pdEJm4gB.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:C1KpXJNsZ0N97uTh4NcJ0Zf8bdX6QHoX6sKZWCEmluqF9rXrkQ", "dev_fZHaa4kw.", "removed", null], ["s1:yyO4Ajj22kYruqH6z7H-B3HPuRtDkkdd7SDuxWDmPHBBIF78sps", "dev_8T4CJaqX.", "on", null], ["s1:Pzrf-4paMKvmNURlB-maVWNKdzLmJmImQE63Ui9D5QArwArEaTcbOF4NSseu2KjDxrUkQeQ_", "dev_Ec4Da21P.", "removed", "dev_BLaZDS7FZ48C"], ["s1:Pzrf-4paMKvmNURlB-maVWNKdzLmJmImQE63Ui9D5QArwArEaTcbOF4NSseu2KjDxrUkQeQ_", "dev_BLaZDS7F.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -891,5 +891,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.2 on port 8787, data in /tmp/household-N5Oi6J
+Plenty Connect 0.20.2 on port 8787, data in /tmp/household-RTPWoJ
 ```
