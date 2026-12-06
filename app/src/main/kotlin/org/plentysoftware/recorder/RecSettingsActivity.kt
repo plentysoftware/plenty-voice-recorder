@@ -90,7 +90,6 @@ class RecSettingsActivity : RecBaseActivity() {
         RECORDING -> recording()
         TRANSCRIPTION -> transcription()
         DATA -> data()
-        ABOUT -> about()
         ConnectPage.ID -> ConnectPage.page(
             activity = this,
             kinds = listOf(RecSync.RECORDINGS to s(R.string.rec_sync_kind)),
@@ -108,16 +107,6 @@ class RecSettingsActivity : RecBaseActivity() {
         else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
-    private fun specLine() = prefs.spec.let { sp ->
-        if (sp.format.hasRate) sp.describe(s(R.string.rec_mono), s(R.string.rec_stereo)) else "${sp.format.label} · ${s(R.string.rec_3gp_fixed)}"
-    }
-
-    private fun transcriptionLine(): String = when {
-        !prefs.transcription -> s(R.string.rec_off)
-        Models.current(this) == null -> s(R.string.rec_transcribe_needs_model)
-        else -> s(R.string.rec_transcription_on_with, Models.current(this)!!.name)
-    }
-
     private fun main(): SettingsPage {
         SharedPages.issuesUrl = "$REPO/issues"
         return SharedPages.main(
@@ -127,15 +116,24 @@ class RecSettingsActivity : RecBaseActivity() {
             appSections = listOf(
                 SettingsSection(
                     s(R.string.rec_section), listOf(
-                        SettingsRow.Page(s(R.string.rec_recording_page), R.drawable.rec_ic_mic, RECORDING, summary = { specLine() }),
-                        SettingsRow.Page(s(R.string.rec_transcription), R.drawable.rec_ic_transcript, TRANSCRIPTION, summary = { transcriptionLine() }),
+                        SettingsRow.Page(s(R.string.rec_recording_page), R.drawable.rec_ic_mic, RECORDING),
+                        SettingsRow.Page(s(R.string.rec_transcription), R.drawable.rec_ic_transcript, TRANSCRIPTION),
                     )
                 ),
             ),
-            // this app's own Your data page: Move your data, then saving to and adding from a folder
+            // the shared Your data page, with this app's recordings as sound files in a folder
             dataPage = DATA,
-            helpUrl = "$REPO#readme",
-            aboutPage = ABOUT,
+            helpUrl = "$REPO#help",
+            about = SharedPages.AboutInfo(
+                sourceUrl = REPO,
+                credits = listOf(
+                    s(R.string.rec_credit_whisper) to "https://github.com/ggml-org/whisper.cpp",
+                    s(R.string.rec_credit_futo) to Models.FUTO_PAGE,
+                    s(R.string.rec_credit_lame) to "https://lame.sourceforge.io",
+                    s(R.string.rec_credit_media3) to "https://github.com/androidx/media",
+                ),
+                extra = listOf(SettingsRow.Note(s(R.string.rec_privacy))),
+            ),
         )
     }
 
@@ -199,28 +197,8 @@ class RecSettingsActivity : RecBaseActivity() {
                     )
                 ),
                 SettingsSection(
-                    s(R.string.rec_shortcuts), listOf(
-                        SettingsRow.Action(s(R.string.rec_shortcut_home), s(R.string.rec_shortcut_home_info), icon = R.drawable.rec_ic_home) { a -> Shortcuts.pinRecord(a) },
-                        SettingsRow.Action(s(R.string.rec_shortcut_tile), s(R.string.rec_shortcut_tile_info), icon = R.drawable.rec_ic_tile) { a -> Shortcuts.addTile(a) },
-                    )
-                ),
-                SettingsSection(
                     s(R.string.rec_playing), listOf(
                         SettingsRow.Toggle(s(R.string.rec_skip_silence), s(R.string.rec_skip_silence_info), get = { prefs.skipSilence }, set = { Player.setSkipSilence(this, it) }),
-                    )
-                ),
-                SettingsSection(
-                    s(R.string.rec_storage), listOf(
-                        SettingsRow.Action(s(R.string.rec_space_used), value = {
-                            Models.size(this, space().sumOf { it.second })
-                        }) { a ->
-                            // what takes the room, in plain words
-                            val parts = space().filter { it.second > 0 }
-                            val text = if (parts.isEmpty()) s(R.string.rec_space_nothing)
-                            else parts.joinToString("\n") { "${it.first}: ${Models.size(this, it.second)}" }
-                            PlentyDialogs.show(a, s(R.string.rec_space_used), text + "\n\n" + s(R.string.rec_storage_note), s(org.fossify.commons.R.string.ok), {})
-                        },
-                        SettingsRow.Note(s(R.string.rec_storage_note)),
                     )
                 ),
             )
@@ -271,7 +249,7 @@ class RecSettingsActivity : RecBaseActivity() {
         modelRows.add(SettingsRow.Action(s(R.string.rec_model_import), s(R.string.rec_model_import_info), icon = R.drawable.rec_ic_import) {
             pickModel.launch(arrayOf("application/octet-stream", "*/*"))
         })
-        modelRows.add(SettingsRow.Action(s(R.string.rec_model_futo), s(R.string.rec_model_futo_info), icon = R.drawable.rec_ic_link) { a -> open(a, Models.FUTO_PAGE) })
+        modelRows.add(SettingsRow.Action(s(R.string.rec_model_futo), s(R.string.rec_model_futo_info), icon = R.drawable.rec_ic_link) { a -> SharedPages.openLink(a, Models.FUTO_PAGE) })
         return SettingsPage(
             TRANSCRIPTION, s(R.string.rec_transcription), R.drawable.rec_ic_transcript, s(R.string.rec_transcription_desc), listOf(
                 SettingsSection(
@@ -361,7 +339,10 @@ class RecSettingsActivity : RecBaseActivity() {
 
     // ---------------------------------------------------------------- your data
 
-    /** Move your data (the same in every app), then this app's own: recordings as sound files in a folder. */
+    /**
+     * The shared Your data page (export and import, Move to a new phone, On this phone), with this app's own: recordings
+     * as ordinary sound files in a folder, and the room the app takes.
+     */
     private fun data() = SharedPages.yourData(this, listOf(
         SettingsSection(
             s(R.string.rec_folder_section), listOf(
@@ -375,44 +356,38 @@ class RecSettingsActivity : RecBaseActivity() {
                 },
             )
         ),
+        SettingsSection(
+            s(R.string.rec_storage), listOf(
+                SettingsRow.Action(s(R.string.rec_space_used), s(R.string.rec_storage_note), value = {
+                    Models.size(this, space().sumOf { it.second })
+                }) { a ->
+                    // what takes the room, in plain words
+                    val parts = space().filter { it.second > 0 }
+                    val text = if (parts.isEmpty()) s(R.string.rec_space_nothing)
+                    else parts.joinToString("\n") { "${it.first}: ${Models.size(this, it.second)}" }
+                    PlentyDialogs.show(a, s(R.string.rec_space_used), text + "\n\n" + s(R.string.rec_storage_note), s(org.fossify.commons.R.string.ok), {})
+                },
+            )
+        ),
     ), id = DATA)
-
-    // ---------------------------------------------------------------- about
-
-    private fun about() = SettingsPage(
-        ABOUT, s(R.string.rec_about), org.fossify.commons.R.drawable.plenty_ic_about, s(R.string.rec_about_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Action(s(R.string.rec_version), value = { BuildConfig.VERSION_NAME }) {},
-                    SettingsRow.Action(s(R.string.rec_made_by), value = { "Plenty Software" }) { open(it, "https://apps.plentysoftware.org") },
-                    SettingsRow.Action(s(R.string.rec_licence), value = { "GPL-3.0" }) { open(it, "$REPO/blob/main/LICENSE") },
-                    SettingsRow.Action(s(R.string.rec_source), value = { REPO.removePrefix("https://") }) { open(it, REPO) },
-                    SettingsRow.Action(s(R.string.rec_whats_new), value = { BuildConfig.VERSION_NAME }) { open(it, "$REPO/releases") },
-                )
-            ),
-            SettingsSection(s(R.string.rec_credits), listOf(
-                SettingsRow.Action("whisper.cpp", s(R.string.rec_credit_whisper), value = { "MIT" }) { open(it, "https://github.com/ggml-org/whisper.cpp") },
-                SettingsRow.Action(s(R.string.rec_credit_futo_title), s(R.string.rec_credit_futo), value = { "Apache-2.0" }) { open(it, Models.FUTO_PAGE) },
-                SettingsRow.Action("LAME", s(R.string.rec_credit_lame), value = { "LGPL-2.0" }) { open(it, "https://lame.sourceforge.io") },
-                SettingsRow.Action("Media3", s(R.string.rec_credit_media3), value = { "Apache-2.0" }) { open(it, "https://github.com/androidx/media") },
-                SettingsRow.Action("Fossify", s(R.string.rec_credit_fossify), value = { "GPL-3.0" }) { open(it, "https://github.com/FossifyOrg") },
-            )),
-            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.rec_privacy)))),
-        )
-    )
-
-    private fun open(activity: Activity, url: String) {
-        try {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        } catch (_: Exception) {
-        }
-    }
 
     companion object {
         const val RECORDING = "recording"
         const val TRANSCRIPTION = "transcription"
         const val DATA = "rec_data"
-        const val ABOUT = "about"
         private const val REPO = "https://github.com/plentysoftware/plenty-voice-recorder"
+
+        /**
+         * Recording in one tap, from the home screen or quick settings: under Make it yours with the rest of how the
+         * app looks on your phone (where every Plenty app keeps its widgets).
+         */
+        fun shortcutSections(c: android.content.Context) = listOf(
+            SettingsSection(
+                c.getString(R.string.rec_shortcuts), listOf(
+                    SettingsRow.Action(c.getString(R.string.rec_shortcut_home), c.getString(R.string.rec_shortcut_home_info), icon = R.drawable.rec_ic_home) { a -> Shortcuts.pinRecord(a) },
+                    SettingsRow.Action(c.getString(R.string.rec_shortcut_tile), c.getString(R.string.rec_shortcut_tile_info), icon = R.drawable.rec_ic_tile) { a -> Shortcuts.addTile(a) },
+                )
+            ),
+        )
     }
 }

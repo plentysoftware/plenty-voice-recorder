@@ -19,39 +19,55 @@ import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
 /**
- * Move your data: your recordings, with their names and details, in one .zip. Recordings only on your server are
- * fetched first, so nothing's left out. Ones shared with you stay theirs: they aren't in it.
- *
- * Everything at once goes through memory (the shared Move your data works that way), so a big library is saved to a
- * folder instead ([RecFolder]): Export says so rather than running out of memory or making a file too big to import.
+ * Your data: your recordings, with their names and details, in one .zip (Export, Move to a new phone). Recordings
+ * only on your server are fetched first, so nothing's left out. Ones shared with you stay theirs: they aren't in it.
+ * The file is made in storage a piece at a time and read back the same way, so a library of long WAV or FLAC
+ * recordings is fine (as long as there's room).
  */
 object RecData : PlentyDataSource {
     override val appName = "Plenty Voice Recorder"
     override val kind = "recordings"
 
-    /** The most Export everything puts in one file: Move your data reads at most 200 MB back in. */
-    const val EXPORT_LIMIT = 150L * 1024 * 1024
-
-    /** Recordings this phone can sensibly send nearby in one go (it's held in memory twice while it's sent). */
-    const val NEARBY_LIMIT = 100L * 1024 * 1024
-
     private const val ID = "^[A-Za-z0-9_-]{1,64}$"
+
+    private fun mine(context: Context) = RecStore.get(context).all().filter { it.owner.isEmpty() }
 
     override fun export(context: Context): PlentyExport {
         val store = RecStore.get(context)
-        val mine = withAudio(context, store.all().filter { it.owner.isEmpty() })
-        val total = mine.sumOf { store.fileOf(it)?.length() ?: 0L }
-        if (total > EXPORT_LIMIT) {
-            throw IllegalStateException(context.getString(R.string.rec_export_too_big, android.text.format.Formatter.formatShortFileSize(context, total)))
+        val list = withAudio(context, mine(context))
+        val file = org.plentysoftware.share.PlentyFiles.temp(context, ".zip")
+        try {
+            file.outputStream().buffered(256 * 1024).use { pack(store, list, copy = false, it) }
+        } catch (e: Exception) {
+            file.delete()
+            throw e
         }
-        return PlentyExport(
-            "plenty-voice-recorder-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip",
-            "application/zip", pack(store, mine, copy = false),
-        )
+        return PlentyExport("plenty-voice-recorder-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip", "application/zip", file)
     }
 
-    /** One recording, packed to send to a phone nearby (it arrives there as a new recording of theirs). */
-    fun packOne(context: Context, r: RecStore.Recording): ByteArray = pack(RecStore.get(context), listOf(r), copy = true)
+    /** "12 recordings, 340 MB": on Choose what to export's card. */
+    override fun partLine(context: Context, part: String): String {
+        val list = mine(context)
+        val n = context.resources.getQuantityString(R.plurals.rec_recordings, list.size, list.size)
+        return if (list.isEmpty()) n else "$n, " + android.text.format.Formatter.formatShortFileSize(context, list.sumOf { it.size })
+    }
+
+    override fun partSize(context: Context, part: String): Long = mine(context).sumOf { it.size }
+
+    /**
+     * One recording, packed in a file to send to someone nearby (it arrives there as a new recording of theirs, at full
+     * quality, with its description, transcript and markers). Where it was made stays here: that's yours alone.
+     */
+    fun packOne(context: Context, r: RecStore.Recording): File {
+        val file = org.plentysoftware.share.PlentyFiles.temp(context, ".zip")
+        try {
+            file.outputStream().buffered(256 * 1024).use { pack(RecStore.get(context), listOf(r), copy = true, it) }
+        } catch (e: Exception) {
+            file.delete()
+            throw e
+        }
+        return file
+    }
 
     /**
      * The recordings with their audio on the phone: ones only on your server are fetched now (joined only). Call
@@ -71,9 +87,10 @@ object RecData : PlentyDataSource {
         }
     }
 
-    private fun pack(store: RecStore, list: List<RecStore.Recording>, copy: Boolean): ByteArray {
-        val out = ByteArrayOutputStream()
+    private fun pack(store: RecStore, list: List<RecStore.Recording>, copy: Boolean, out: java.io.OutputStream) {
         ZipOutputStream(out).use { z ->
+            // sound barely squeezes: quick rather than small
+            z.setLevel(java.util.zip.Deflater.BEST_SPEED)
             val json = JSONArray()
             list.forEach { r ->
                 val f = store.fileOf(r) ?: return@forEach
@@ -81,14 +98,48 @@ object RecData : PlentyDataSource {
                 z.putNextEntry(ZipEntry(name))
                 f.inputStream().use { it.copyTo(z) }
                 z.closeEntry()
-                json.put(RecStore.data(r).put("id", r.id).put("audio", name))
+                json.put(RecStore.data(r).put("id", r.id).put("audio", name).also { if (copy) it.remove("place") })
             }
             // the list last: an import finds it in its first look through, then takes each sound in a second
             z.putNextEntry(ZipEntry("recordings.json"))
             z.write(JSONObject().put("app", "recorder").put("copy", copy).put("recordings", json).toString(2).toByteArray())
             z.closeEntry()
         }
-        return out.toByteArray()
+    }
+
+    /**
+     * The same as [import], from a file in storage (Move your data, Import, a phone nearby): each sound is copied
+     * straight out of the .zip, so it can be any size.
+     */
+    override fun importFile(context: Context, file: File, name: String?): String? {
+        val zip = try {
+            java.util.zip.ZipFile(file)
+        } catch (_: Exception) {
+            throw IllegalArgumentException(context.getString(R.string.rec_not_backup))
+        }
+        return zip.use { z ->
+            val top = try {
+                z.getEntry("recordings.json")?.let { e -> z.getInputStream(e).use { JSONObject(String(readAtMost(it, 8L * 1024 * 1024))) } }
+            } catch (_: Exception) {
+                null
+            } ?: throw IllegalArgumentException(context.getString(R.string.rec_not_backup))
+            val list = top.optJSONArray("recordings") ?: throw IllegalArgumentException(context.getString(R.string.rec_not_backup))
+            val dir = RecStore.get(context).dir
+            val incoming = ArrayList<Pair<JSONObject, File>>()
+            try {
+                for (i in 0 until list.length()) {
+                    val o = list.optJSONObject(i) ?: continue
+                    val entry = o.optString("audio").takeIf { it.startsWith("recordings/") && !it.contains("..") }?.let { z.getEntry(it) } ?: continue
+                    val tmp = File(dir, "import-${UUID.randomUUID()}.part")
+                    incoming.add(o to tmp)
+                    z.getInputStream(entry).use { input -> tmp.outputStream().use { copyAtMost(input, it, dir.usableSpace - Recorder.ROOM_TO_KEEP) } }
+                }
+                val n = add(context, incoming, copy = top.optBoolean("copy"))
+                context.getString(R.string.rec_imported, context.resources.getQuantityString(R.plurals.rec_recordings, n, n))
+            } finally {
+                incoming.forEach { it.second.delete() }
+            }
+        }
     }
 
     override fun import(context: Context, bytes: ByteArray, name: String?): String {
@@ -284,8 +335,25 @@ class RecApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.share.PlentyData.app = RecData
         // the recycle bin puts deleted recordings back, with their audio
         org.plentysoftware.bin.PlentyBin.restorers[RecStore.BIN] = { c, e -> RecStore.get(c).restoreFromBin(org.json.JSONObject(e.data)) }
+        // this app's own settings (how it records, transcription, playing) go in settings files, Export everything and
+        // Move with the shared ones. Not "plenty_recorder_models" (names of model files on this phone) or
+        // "plenty_recorder_sync" (this phone's own sync notes).
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recorder")
+        // what each permission is for, in this app's words (Settings, Permissions)
+        org.plentysoftware.settings.PlentyPermissions.why = mapOf(
+            org.plentysoftware.settings.PlentyPermissions.MICROPHONE to getString(R.string.rec_perm_microphone_why),
+            org.plentysoftware.settings.PlentyPermissions.LOCATION to getString(R.string.rec_perm_location_why),
+            org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to getString(R.string.rec_perm_notifications_why),
+            org.plentysoftware.settings.PlentyPermissions.CAMERA to getString(R.string.rec_perm_camera_why),
+        )
+        // the home screen's Record button and the quick settings tile live with the look (Settings, Make it yours)
+        org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c -> RecSettingsActivity.shortcutSections(c) }
+        // your other phone, and a folder (Settings, Plenty Connect, Other ways to sync)
+        org.plentysoftware.sync.PlentySync.register(this, RecPhoneSync)
         org.fossify.commons.helpers.ensureBackgroundThread {
             val store = RecStore.get(this)
+            // a change here: a short round with your other phone, if one's paired (nothing happens otherwise)
+            store.onChange { org.plentysoftware.sync.PlentySync.soon(this) }
             store.tidyBin()
             // a recording the app was closed in the middle of: kept if it plays
             if (store.tidyFiles() > 0) org.plentysoftware.connect.ConnectSync.soon(this)

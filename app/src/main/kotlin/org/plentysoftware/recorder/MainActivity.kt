@@ -12,11 +12,12 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.list
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
@@ -268,18 +269,18 @@ class MainActivity : RecBaseActivity() {
     private fun menu(r: RecStore.Recording) {
         val mine = r.owner.isEmpty()
         val edit = mine || org.plentysoftware.share.Sharing.canEdit(r.share, r.owner, org.plentysoftware.connect.Connect.client(this).personId)
-        val options = listOfNotNull(
-            getString(R.string.rec_open_details) to { DetailsActivity.open(this, r.id) },
-            if (edit) getString(R.string.rec_rename) to { RecActions.rename(this, r) } else null,
-            if (edit) getString(if (r.starred) R.string.rec_unstar else R.string.rec_star) to { store.put(r.copy(starred = !r.starred)) } else null,
-            if (edit) getString(R.string.rec_description) to { RecActions.describe(this, r) } else null,
-            getString(R.string.rec_share) to { RecActions.share(this, r) },
-            getString(R.string.rec_send_nearby) to { RecActions.sendNearby(this, r) },
-            if (mine) getString(R.string.rec_trim_cut) to { TrimActivity.open(this, r) } else null,
-            if (mine) getString(R.string.rec_where_kept) to { RecActions.where(this, r) } else null,
-            if (mine) getString(R.string.rec_delete) to { RecActions.delete(this, r) } else null,
-        )
-        AlertDialog.Builder(this).setTitle(r.name).setItems(options.map { it.first }.toTypedArray()) { _, i -> options[i].second() }.showPlenty(this)
+        PlentyDialogs.list(this, r.name, null, listOfNotNull(
+            PlentyListItem(getString(R.string.rec_open_details), icon = R.drawable.rec_ic_info) { DetailsActivity.open(this, r.id) },
+            if (edit) PlentyListItem(getString(R.string.rec_rename), icon = R.drawable.rec_ic_file) { RecActions.rename(this, r) } else null,
+            if (edit) PlentyListItem(getString(if (r.starred) R.string.rec_unstar else R.string.rec_star), icon = if (r.starred) R.drawable.rec_ic_star else R.drawable.rec_ic_star_outline) {
+                store.get(r.id)?.let { store.put(it.copy(starred = !it.starred)) }
+            } else null,
+            if (edit) PlentyListItem(getString(R.string.rec_description), icon = R.drawable.rec_ic_transcript) { RecActions.describe(this, r) } else null,
+            PlentyListItem(getString(R.string.rec_share_with), icon = R.drawable.rec_ic_share) { RecActions.shareWithSomeone(this, r) },
+            if (mine) PlentyListItem(getString(R.string.rec_trim_cut), icon = R.drawable.rec_ic_wave) { TrimActivity.open(this, r) } else null,
+            if (mine) PlentyListItem(getString(R.string.rec_where_kept), icon = org.fossify.commons.R.drawable.plenty_ic_person) { RecActions.where(this, r) } else null,
+            if (mine) PlentyListItem(getString(R.string.rec_delete), icon = R.drawable.rec_ic_bin, danger = true) { RecActions.delete(this, r) } else null,
+        ))
     }
 
     /** Under a recording: whose it is (shared with you), or that you've shared it, or that it's on this phone only. */
