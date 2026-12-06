@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-voice-recorder/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-voice-recorder?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-voice-recorder/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-voice-recorder?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -41,7 +41,7 @@
 
 Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the screen off, and can save every recording to your own Plenty Connect server.
 
-> **Testing.** Plenty Voice Recorder is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Voice Recorder is in beta (versions 0.x; the badge above shows the newest). It works, but expect the odd rough edge, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -55,14 +55,15 @@ Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the f
 - **Trim and cut**: keep just a part, or take a part out. Save it as a new recording, or replace the old one (which goes to the recycle bin for 30 days). The transcript and markers move with the sound.
 - **Never lost**: If the phone fills up or the app is closed, what it has so far is saved (WAV, FLAC and MP3 keep everything up to a few seconds before).
 - **Name and find**: Give recordings names and descriptions, star the ones that matter, and search them.
-- **Share**: Send a recording to another app, or by QR code to a phone nearby (same Wi-Fi, encrypted, no server).
+- **Share with someone**: send a recording at full quality to another app (Quick Share, Bluetooth, messages), or by QR code to a phone nearby (same Wi-Fi, encrypted, no server), or share it with people on Plenty Connect, each able to edit it or only listen.
+- **Sync with your other phone**: pair two phones once with a QR code and your recordings, transcripts and markers stay in step over Wi-Fi, encrypted, with no server. Or sync through a folder (**Settings › Plenty Connect › Other ways to sync**).
 - **Move them all**: Save every recording to a folder as ordinary sound files, or add recordings from one.
-- **Plenty Connect**: Every recording saved to your household server (long ones go up in pieces that carry on after a dropped connection), with its transcript and markers, shared with the household or just some people if you like, or kept on this phone only.
+- **Plenty Connect**: Every recording saved to your household server (long ones go up in pieces that carry on after a dropped connection), with its transcript and markers, shared with the household or just some people if you like, or kept on this phone only. Where a recording was made is yours alone: nobody you share it with sees it.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
+- **Your data**: export everything (or just what you tick) to a file, any size, or move it to a new phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
-- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
+- **For tinkerers**: export just your settings as a readable file, bring them into another phone, and see exactly what the app stores (**Settings › Your data**).
 
 ## Install
 
@@ -136,14 +137,21 @@ Inside the app. **Settings › Your data › Save recordings to a folder** saves
 <details>
 <summary><b>How do I send a recording to someone?</b></summary>
 
-Share it to any app, or send it by QR code to a phone nearby on the same Wi-Fi (encrypted, straight from your phone).
+Tap it and then **Share with someone** (or press and hold it in the list). **Send with another app** sends the recording itself at full quality (Quick Share, Bluetooth, messages, email). **Send to a phone nearby** shows a QR code: on the other phone open Plenty Voice Recorder, **Settings › Your data › Move to a new phone › Scan another phone's code** (same Wi-Fi, encrypted, straight from your phone, with its transcript and markers, any length). **People on Plenty Connect** shares it on your server, each person able to edit it or only listen. Where it was made never goes with it.
 
 </details>
 
 <details>
 <summary><b>Are recordings saved to my server?</b></summary>
 
-With Plenty Connect, every recording is saved to your household server with its description, transcript and markers, kept to yourself or shared with the household or some people. Long recordings (WAV and FLAC get big) go up in pieces and carry on after a dropped connection, up to 4 GB each. Recordings from your other phones take no room on this one until you play them.
+With Plenty Connect, every recording is saved to your household server with its description, transcript and markers, kept to yourself or shared with the household or some people. Long recordings (WAV and FLAC get big) go up in pieces and carry on after a dropped connection, up to 4 GB each. Recordings from your other phones take no room on this one until you play them. Update your server to 0.20.0 so a phone still on an older Voice Recorder can't wipe a transcript.
+
+</details>
+
+<details>
+<summary><b>Can my two phones keep the same recordings without a server?</b></summary>
+
+Yes. On one phone open **Settings › Plenty Connect › Other ways to sync › Sync with your other phone** and show the code; scan it on the other phone in the same place, and check both show the same six numbers. From then on, whenever both are on the same Wi-Fi, your recordings (with descriptions, transcripts, markers and the sound itself, at full quality) stay in step, encrypted, phone to phone. Long WAV or FLAC recordings can take a few rounds: they carry on where they stopped. Recordings kept on this phone only, and ones shared with you, stay where they are. **Sync through a folder** does the same through a folder both phones can reach (a cloud app's, say), locked with your backup password.
 
 </details>
 
@@ -182,9 +190,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -214,7 +222,7 @@ On your phone. It only leaves when you send it: to your own Plenty Connect serve
 <details>
 <summary><b>How do I back up?</b></summary>
 
-Open **Settings › Backups and moving**. **Export everything** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
+Open **Settings › Your data › Choose what to export**: one file with your data, settings and look (tick what goes in), locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick (**Settings › Backups**). With Plenty Connect, your things are on your server too, and the server backs itself up every night.
 
 </details>
 
@@ -223,7 +231,7 @@ Open **Settings › Backups and moving**. **Export everything** saves one file w
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Backups and moving › Move your data › Send to a phone nearby**. On the new phone, open the same app, then **Move your data › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone**, and follow the steps on both phones. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -304,14 +312,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Plenty Connect** (and Other ways to sync), **Your data**, **Backups** and **Recycle bin**, then the app's own settings, **Notifications**, **Permissions**, **Make it yours** (colours, dark mode, widgets), **Accessibility**, **Language and region**, **Format**, **Privacy and security**, and **Help**, **Send feedback** and **About**. Search settings is at the top of every page.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick only **Settings**, then bring the file in on the other phone (**Choose what to import**). It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -327,14 +335,14 @@ Some phones close apps in the background to save battery. In the app's settings,
 <details>
 <summary><b>The app closed unexpectedly</b></summary>
 
-Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Help and About › Send feedback**) and we'll fix it.
+Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into an email or a GitHub issue (**Settings › Send feedback**) and we'll fix it.
 
 </details>
 
 <details>
 <summary><b>How do I report a problem or suggest something?</b></summary>
 
-Open an issue on the app's GitHub page (**Issues › New issue**): say what you did, what you expected and what happened, with your app and Android versions. Or email [support@plentysoftware.org](mailto:support@plentysoftware.org). Security problems: please follow the app's **SECURITY.md** instead of a public issue.
+**Settings › Send feedback**: email Plenty Software (no account needed; tick the box to add the app and Android versions and the phone's model), or report it on GitHub (needs a GitHub account; everyone can see it). Or email [support@plentysoftware.org](mailto:support@plentysoftware.org) yourself. Security problems: please follow the app's **SECURITY.md** instead of a public issue.
 
 </details>
 
@@ -370,7 +378,7 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. Transcription happens on the phone: what you say is never sent anywhere. The only other thing the app ever downloads is a transcription model, from FUTO, when you tap one. Location is only saved with recordings if you switch it on, and is never sent anywhere but your own server.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and goes only where you send it: your own Plenty Connect server if you join one, your other phone or a folder if you set that up, or someone you share a recording with. Transcription happens on the phone: what you say is never sent anywhere. The only other thing the app ever downloads is a transcription model, from FUTO, when you tap one. Location is only saved with recordings if you switch it on, and is never sent anywhere but your own server.
 
 ## Part of Plenty Apps
 

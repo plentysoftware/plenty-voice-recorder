@@ -39,8 +39,7 @@
     <string name="rec_delete_title">Delete %s?</string>
     <string name="rec_send_nearby">Send to a phone nearby</string>
     <string name="rec_send_nearby_title">Send “%s”</string>
-    <string name="rec_nearby_hint">On the other phone, open Plenty Voice Recorder, go to Settings, Your data, then Scan another phone\'s code. Both phones need to be on the same Wi-Fi. Keep this open until it\'s done. Its description, transcript and markers go with it.</string>
-    <string name="rec_nearby_too_big">This recording\'s too big to send this way. Use Share instead (Quick Share or Bluetooth).</string>
+    <string name="rec_nearby_hint">On the other phone, open Plenty Voice Recorder, go to Settings, Your data, Move to a new phone, then Scan another phone\'s code. Both phones need to be on the same Wi-Fi. Keep this open until it\'s done. It goes at full quality, with its description, transcript and markers (not where it was made).</string>
     <string name="rec_save">Save</string>
 
     <!-- The player -->
@@ -92,21 +91,15 @@
     <string name="rec_quality_standard">Standard</string>
     <string name="rec_screen_on">Keep the screen on</string>
     <string name="rec_screen_on_info">While the recording screen is open.</string>
-    <string name="rec_storage">Storage</string>
+    <string name="rec_storage">On this phone</string>
     <string name="rec_space_used">Space used on this phone</string>
-    <string name="rec_storage_note">Recordings from your other phones take no room here until you play them.</string>
-    <string name="rec_about">About Plenty Voice Recorder</string>
-    <string name="rec_about_desc">Version, licence and source code.</string>
-    <string name="rec_version">Version</string>
-    <string name="rec_licence">Licence</string>
-    <string name="rec_source">Source code</string>
-    <string name="rec_privacy">Your recordings stay on this phone, and on your own Plenty Connect server if you join one. Transcription happens on this phone: what you say is never sent anywhere. No ads, no account, no tracking.</string>
+    <string name="rec_storage_note">What the recordings, the recycle bin and the transcription models take. Recordings from your other phones take no room here until you play them.</string>
+    <string name="rec_privacy">Your recordings stay on this phone, and go only where you send them: your own Plenty Connect server if you join one, your other phone or a folder if you set that up (Other ways to sync), or someone you share one with. Transcription happens on this phone: what you say is never sent anywhere. The only other thing the app fetches is a transcription model from FUTO, when you choose one. No ads, no account, no tracking.</string>
     <string name="rec_sync_kind">Voice recordings</string>
 
     <!-- Your data -->
     <string name="rec_not_backup">That isn\'t a Plenty Voice Recorder file.</string>
     <string name="rec_imported">Added %s.</string>
-    <string name="rec_export_too_big">Your recordings come to %s, too much for one file. Use Settings, Your data, Save recordings to a folder instead.</string>
     <string name="rec_folder_save">Save recordings to a folder</string>
     <string name="rec_folder_save_info">Every recording of yours as an ordinary sound file, with a list of their names, descriptions, transcripts, markers and stars. Pick a folder on the phone, an SD card, a USB stick or a cloud app.</string>
     <string name="rec_folder_add">Add recordings from a folder</string>
@@ -242,7 +235,6 @@
     <string name="rec_transcription_setting">Transcription</string>
     <string name="rec_transcription_info">Writes down what\'s said, as it\'s said, using a speech model on this phone (OpenAI\'s Whisper, fine-tuned by FUTO). Nothing leaves the phone. It needs a model first: download one below (English-74 is recommended) or import your own. It works best in a quiet room with one person speaking at a time, and uses more battery while it works.</string>
     <string name="rec_transcription_private">Transcription happens on this phone. What you say is never sent anywhere, and the models are only downloaded, from FUTO, when you tap one.</string>
-    <string name="rec_transcription_on_with">On · %s</string>
     <string name="rec_transcribe_on_start">Start transcribing when recording starts</string>
     <string name="rec_transcribe_on_start_info">On: every recording is transcribed from the start, and you can pause transcription on the recording screen. Off: tap Transcribe on the recording screen when you want it, for just the part you care about.</string>
     <string name="rec_models">Models</string>
@@ -365,13 +357,20 @@
     <string name="rec_space_waveforms">Waveforms</string>
     <string name="rec_space_nothing">Nothing yet.</string>
     <string name="rec_folder_section">Recordings as sound files</string>
-    <string name="rec_made_by">Made by</string>
-    <string name="rec_whats_new">What\'s new</string>
-    <string name="rec_credits">Built with</string>
-    <string name="rec_credit_whisper">Speech recognition that runs on the phone</string>
-    <string name="rec_credit_futo_title">FUTO\'s Whisper models</string>
-    <string name="rec_credit_futo">The transcription models, downloaded when you choose one</string>
-    <string name="rec_credit_lame">The MP3 encoder</string>
-    <string name="rec_credit_media3">Playing recordings, and skipping silence</string>
-    <string name="rec_credit_fossify">The open-source base of every Plenty app</string>
+    <string name="rec_credit_whisper">whisper.cpp (MIT): speech recognition that runs on the phone</string>
+    <string name="rec_credit_futo">FUTO\'s Whisper models (Apache-2.0): the transcription models, downloaded when you choose one</string>
+    <string name="rec_credit_lame">LAME (LGPL-2.0): the MP3 encoder</string>
+    <string name="rec_credit_media3">Media3 (Apache-2.0): playing recordings, and skipping silence</string>
+    <string name="rec_share_with">Share with someone</string>
+    <string name="rec_share_app">Send with another app</string>
+    <string name="rec_share_app_info">Quick Share, Bluetooth, messages or email. The recording itself, at full quality.</string>
+    <string name="rec_send_nearby_info">A QR code for a phone on the same Wi-Fi to scan in Plenty Voice Recorder. Encrypted, straight from this phone, with its transcript and markers.</string>
+    <string name="rec_share_people">People on Plenty Connect</string>
+    <string name="rec_share_people_info">Who in your household can listen to it, and whether they can change it. Or keep it on this phone only.</string>
+    <string name="rec_record_too_big">“%1$s” has too long a transcript for your server to keep (6 MB at most for one recording). Shorten its transcript and it will sync.</string>
+    <string name="rec_server_full">Your space on the server is full, so “%1$s” wasn\'t saved there. Delete some recordings, or ask whoever runs the server for more room.</string>
+    <string name="rec_perm_microphone_why">To record when you tap Record, from the phone\'s microphone or one you plug in or pair. Nothing is recorded otherwise.</string>
+    <string name="rec_perm_location_why">To save where each recording was made, only if you switch on Save where it was recorded (Settings, Recording). It goes nowhere but your own server and your other phone, and nobody else sees it.</string>
+    <string name="rec_perm_notifications_why">To show that it\'s recording (with Mark and Stop), and how transcription is getting on when you leave the app.</string>
+    <string name="rec_perm_camera_why">To scan QR codes: joining Plenty Connect, pairing with your other phone, and receiving a recording from another phone. Never for photos.</string>
 </resources>

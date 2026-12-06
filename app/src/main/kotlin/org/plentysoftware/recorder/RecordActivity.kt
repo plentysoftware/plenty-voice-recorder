@@ -336,6 +336,10 @@ class RecordActivity : RecBaseActivity() {
     private fun nameField() = EditText(this).apply {
         setText(Recorder.name ?: RecStore.get(this@RecordActivity).nextName(getString(R.string.rec_recording_word)))
         setSingleLine()
+        inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+        hint = getString(R.string.rec_name)
+        minHeight = dp(48)
         filters = arrayOf(android.text.InputFilter.LengthFilter(RecStore.MAX_NAME))
         contentDescription = getString(R.string.rec_name)
         addTextChangedListener(object : android.text.TextWatcher {
@@ -344,6 +348,7 @@ class RecordActivity : RecBaseActivity() {
             override fun afterTextChanged(s: android.text.Editable?) { Recorder.name = s?.toString() }
         })
         setTextColor(ink)
+        PlentyUi.readableHint(this, card)
         background = PlentyUi.rounded(this@RecordActivity, card, 16)
         setPadding(dp(16), 0, dp(16), 0)
     }

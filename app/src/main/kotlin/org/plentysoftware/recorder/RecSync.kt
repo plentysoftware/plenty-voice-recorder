@@ -27,8 +27,6 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object RecSync {
     const val RECORDINGS = "recordings"
-    /** Files up to this go up in one request; bigger ones in pieces that carry on after a dropped connection. */
-    const val ONE_GO = 40L * 1024 * 1024
     /** The most the server takes for one file (4 GB). */
     const val MAX_UPLOAD = 4L * 1024 * 1024 * 1024 - 1
     private const val EVERY = 60 * 1000L
@@ -68,13 +66,9 @@ object RecSync {
             val f = store.fileOf(r) ?: return@forEach
             if (f.length() > MAX_UPLOAD) return@forEach
             try {
-                val type = (r.kind ?: RecFormat.M4A).mime
-                val hash = if (f.length() <= ONE_GO) {
-                    val answer = client.upload("/api/v1/files", f.readBytes(), type).jsonObject
-                    answer["hash"]?.jsonPrimitive?.contentOrNull
-                } else {
-                    uploadBig(client, f, type)
-                }
+                // encrypted on the way, in 4 MB pieces once it's over 8 MB: a dropped connection loses at most one, and
+                // the next sync carries on from where the server got to
+                val hash = client.uploadFile(f, (r.kind ?: RecFormat.M4A).mime)
                 RecStore.safeHash(hash).takeIf { it.isNotEmpty() }?.let { store.setHash(r.id, it) }
             } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
                 if (e.code == "unreachable" || e.code == "not-joined") throw e // nothing else will go either
@@ -89,7 +83,7 @@ object RecSync {
         // ones kept on this phone only never go up (one that was up before is taken off the server)
         repeat(2) { pass ->
             batches(store.allRaw().filter { it.dirty && (it.deleted || it.hash.isNotEmpty() || (it.local && it.rev > 0)) && !(it.local && it.rev == 0L) }).forEach { batch ->
-                val sent = batch.map { r -> RecStore.data(r).toString() }
+                val sent = batch.map { r -> RecStore.forServer(r).toString() }
                 val body = buildJsonObject {
                     // the second pass sends what was merged: on top of the server's copy, so it goes
                     put("lastWins", pass == 1)
@@ -119,6 +113,13 @@ object RecSync {
                         // yours, but the server has that id as someone else's (you imported their export, or were
                         // sent it nearby): it goes up again as a new recording of your own
                         error == "taken" || error == "bad" -> store.rekey(r.id)
+                        // too big to keep (a very long transcript), or your space on the server is full: said in plain
+                        // words, and tried again next time
+                        error == "too-big" || error == "full" -> {
+                            if (problem == null) problem = IllegalStateException(
+                                context.getString(if (error == "too-big") R.string.rec_record_too_big else R.string.rec_server_full, r.name)
+                            )
+                        }
                     }
                 }
             }
@@ -196,87 +197,21 @@ object RecSync {
     }
 
     /**
-     * A big recording up in 4 MB pieces (Plenty Connect 0.12 and later): each piece is a request of its own, so a
-     * dropped connection loses at most one, and the next sync carries on from where the server got to.
-     */
-    private fun uploadBig(client: org.plentysoftware.connect.ConnectClient, f: File, type: String): String? {
-        val sha = sha256(f)
-        val start = client.call("POST", "/api/v1/uploads", buildJsonObject {
-            put("size", f.length())
-            put("sha", sha)
-            put("type", type)
-        }).jsonObject
-        if (start["done"]?.jsonPrimitive?.booleanOrNull == true) return start["hash"]?.jsonPrimitive?.contentOrNull
-        val id = start["id"]?.jsonPrimitive?.contentOrNull?.takeIf { Regex("^up_[A-Za-z0-9_-]{16}$").matches(it) } ?: return null
-        val piece = (start["piece"]?.jsonPrimitive?.longOrNull ?: (4L * 1024 * 1024)).coerceIn(64L * 1024, 8L * 1024 * 1024)
-        var offset = start["offset"]?.jsonPrimitive?.longOrNull ?: 0L
-        var tries = 0
-        java.io.RandomAccessFile(f, "r").use { raf ->
-            while (offset < f.length()) {
-                val len = minOf(piece, f.length() - offset).toInt()
-                val buf = ByteArray(len)
-                raf.seek(offset)
-                raf.readFully(buf)
-                try {
-                    val a = client.upload("/api/v1/uploads/$id?offset=$offset", buf, "application/octet-stream").jsonObject
-                    if (a["done"]?.jsonPrimitive?.booleanOrNull == true) return a["hash"]?.jsonPrimitive?.contentOrNull
-                    offset = a["offset"]?.jsonPrimitive?.longOrNull ?: (offset + len)
-                    tries = 0
-                } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
-                    if (e.code == "unreachable" || e.code == "not-joined" || ++tries > 3) throw e
-                    // the server may have more or less than this phone thought: ask where it got to
-                    offset = client.call("GET", "/api/v1/uploads/$id").jsonObject["offset"]?.jsonPrimitive?.longOrNull ?: offset
-                }
-            }
-        }
-        return null
-    }
-
-    private fun sha256(f: File): String {
-        val md = java.security.MessageDigest.getInstance("SHA-256")
-        f.inputStream().use { input ->
-            val buf = ByteArray(256 * 1024)
-            while (true) {
-                val n = input.read(buf)
-                if (n < 0) break
-                md.update(buf, 0, n)
-            }
-        }
-        return android.util.Base64.encodeToString(md.digest(), android.util.Base64.URL_SAFE or android.util.Base64.NO_PADDING or android.util.Base64.NO_WRAP)
-    }
-
-    /**
      * A recording that's only on the server: its audio, fetched now. Big ones come in parts, straight to a file.
      * Call away from the main thread.
      */
     fun fetchAudio(context: Context, r: RecStore.Recording): Boolean {
-        if (RecStore.safeHash(r.hash).isEmpty()) return false
+        // the server's name for it, or (one that came from your other phone, still on its way here) the name it'll have
+        val hash = RecStore.safeHash(r.hash).ifEmpty { RecStore.safeHash(r.sha) }
+        if (hash.isEmpty()) return false
         val client = Connect.client(context)
         val store = RecStore.get(context)
-        if (r.size <= ONE_GO) {
-            store.gotAudio(r.id, client.download("/api/v1/files/${r.hash}"))
-            return true
-        }
-        val tmp = File(store.dir, "fetch-${r.id.replace(Regex("[^A-Za-z0-9_-]"), "_").take(60)}.part")
-        try {
-            if (tmp.length() > r.size) tmp.delete()
-            val piece = 4L * 1024 * 1024
-            java.io.FileOutputStream(tmp, true).use { out ->
-                // carries on from what an earlier try got
-                var offset = tmp.length()
-                while (offset < r.size) {
-                    val bytes = client.download("/api/v1/files/${r.hash}?offset=$offset&length=$piece")
-                    if (bytes.isEmpty()) break
-                    out.write(bytes)
-                    offset += bytes.size
-                }
-            }
-            store.gotAudioFile(r.id, tmp)
-            return true
-        } finally {
-            // kept only if it's partway (the next try carries on)
-            if (tmp.exists() && tmp.length() >= r.size) tmp.delete()
-        }
+        // in parts for a big one, carrying on from what an earlier try got, and checked against its hash before it's used
+        val dest = File(store.dir, "fetch-${r.id.replace(Regex("[^A-Za-z0-9_-]"), "_").take(60)}")
+        client.downloadFile(hash, dest)
+        store.gotAudioFile(r.id, dest)
+        if (dest.exists()) dest.delete()
+        return true
     }
 
     fun forget(context: Context) {

@@ -16,7 +16,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -24,7 +23,9 @@ import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.choose
 
 /** Small pieces of screen the recorder's screens share, in the Plenty look. */
 object RecUi {
@@ -132,16 +133,10 @@ object RecUi {
         setOnClickListener { onClick() }
     }
 
-    /** Picks one of a few, with the current one ticked. */
+    /** Picks one of a few, with the current one ticked: the shared picker, the same as Settings'. */
     fun <T> pick(a: Activity, title: String, options: List<Pair<T, String>>, current: T, done: (T) -> Unit) {
         val i = options.indexOfFirst { it.first == current }
-        AlertDialog.Builder(a).setTitle(title)
-            .setSingleChoiceItems(options.map { it.second }.toTypedArray(), i) { d, which ->
-                d.dismiss()
-                done(options[which].first)
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .showPlenty(a)
+        PlentyDialogs.choose(a, title, null, options.map { (value, label) -> PlentyChoice(label) { done(value) } }, picked = i)
     }
 }
 

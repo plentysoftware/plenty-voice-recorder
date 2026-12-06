@@ -46,7 +46,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           touch build.log report.md
-          bash plenty-apps/tools/publish_ci_result.sh build "${{ job.status }}" build.log report.md
+          # main's result in "build"; a work branch's (p2-...) in its own folder, build-<branch>
+          kind=build
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: plenty-voice-recorder-debug

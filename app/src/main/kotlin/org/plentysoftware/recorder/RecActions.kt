@@ -7,13 +7,14 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.FileProvider
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.toast
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.choose
 import java.io.File
 
 /** What can be done with a recording, from the list or its details. */
@@ -24,16 +25,36 @@ object RecActions {
         val field = EditText(a).apply {
             setText(start)
             setSelection(start.length)
-            if (!multi) setSingleLine() else minLines = 3
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or
+                (if (multi) android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0)
+            if (!multi) {
+                setSingleLine()
+                imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            } else {
+                minLines = 3
+            }
             this.hint = hint
+            contentDescription = hint
+            minHeight = dp(a, 48)
             filters = arrayOf(android.text.InputFilter.LengthFilter(max))
             setTextColor(a.getProperTextColor())
-            setHintTextColor(RecUi.muted(a))
+            PlentyUi.readableHint(this)
         }
         val box = FrameLayout(a).apply { setPadding(dp(a, 20), dp(a, 8), dp(a, 20), 0); addView(field) }
-        AlertDialog.Builder(a).setTitle(title).setView(box)
+        val dialog = PlentyAlertBuilder(a).setTitle(title).setView(box)
             .setPositiveButton(R.string.rec_save) { _, _ -> done(field.text.toString().trim()) }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(a)
+            .setNegativeButton(android.R.string.cancel, null).create()
+        // the keyboard's Done saves a one-line name, as the Save button does
+        if (!multi) field.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                done(field.text.toString().trim())
+                dialog.dismiss()
+                true
+            } else false
+        }
+        // the keyboard pushes the dialog up rather than covering the field
+        dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        dialog.show()
     }
 
     fun rename(a: Activity, r: RecStore.Recording) = ask(a, a.getString(R.string.rec_rename), r.name, a.getString(R.string.rec_name), false, RecStore.MAX_NAME) {
@@ -69,6 +90,19 @@ object RecActions {
         }
     }
 
+    /**
+     * Share with someone: the recording itself at full quality (the file as it was recorded, nothing squeezed), sent
+     * with another app (Quick Share, Bluetooth, messages, email) or straight to a phone nearby, or (yours) shared with
+     * people on Plenty Connect, each able to edit it or only listen.
+     */
+    fun shareWithSomeone(a: Activity, r: RecStore.Recording) {
+        PlentyDialogs.choose(a, a.getString(R.string.rec_share_with), null, listOfNotNull(
+            PlentyChoice(a.getString(R.string.rec_share_app), a.getString(R.string.rec_share_app_info), false, R.drawable.rec_ic_share) { share(a, r) },
+            PlentyChoice(a.getString(R.string.rec_send_nearby), a.getString(R.string.rec_send_nearby_info), false, org.fossify.commons.R.drawable.plenty_ic_send) { sendNearby(a, r) },
+            if (r.owner.isEmpty()) PlentyChoice(a.getString(R.string.rec_share_people), a.getString(R.string.rec_share_people_info), false, org.fossify.commons.R.drawable.plenty_ic_person) { where(a, r) } else null,
+        ))
+    }
+
     /** Sends a copy to another app (messages, email, Bluetooth, Quick Share). Fetched from your server first if need be. */
     fun share(a: Activity, r: RecStore.Recording) {
         withFile(a, r) { f ->
@@ -91,18 +125,20 @@ object RecActions {
      * through any server. It arrives there as a new recording of theirs, with its transcript and markers.
      */
     fun sendNearby(a: Activity, r: RecStore.Recording) {
-        withFile(a, r) { f ->
-            if (f.length() > RecData.NEARBY_LIMIT) {
-                a.runOnUiThread { a.toast(R.string.rec_nearby_too_big, android.widget.Toast.LENGTH_LONG) }
-                return@withFile
-            }
-            val bytes = RecData.packOne(a, r)
+        withFile(a, r) { _ ->
+            // packed in a file and sent a piece at a time, encrypted: any length, at full quality
+            val packed = RecData.packOne(a, r)
             a.runOnUiThread {
-                if (a.isDestroyed) return@runOnUiThread
-                val sender = org.plentysoftware.share.PlentyLan.send(a.packageName, RecData.appName, bytes) {
+                if (a.isDestroyed) {
+                    packed.delete()
+                    return@runOnUiThread
+                }
+                val sender = org.plentysoftware.share.PlentyLan.send(a.packageName, RecData.appName,
+                    org.plentysoftware.share.PlentyExport(packed.name, "application/zip", packed)) {
                     a.runOnUiThread { a.toast(org.fossify.commons.R.string.plenty_move_nearby_done) }
                 }
                 if (sender == null) {
+                    packed.delete()
                     a.toast(org.fossify.commons.R.string.plenty_move_no_wifi, android.widget.Toast.LENGTH_LONG)
                     return@runOnUiThread
                 }
@@ -114,10 +150,13 @@ object RecActions {
                     contentDescription = a.getString(org.fossify.commons.R.string.plenty_move_nearby_qr)
                 })
                 box.addView(PlentyUi.text(a, a.getString(R.string.rec_nearby_hint), 0.9f).apply { setPadding(0, dp(a, 10), 0, 0) })
-                AlertDialog.Builder(a).setTitle(a.getString(R.string.rec_send_nearby_title, r.name)).setView(ScrollView(a).apply { addView(box) })
+                PlentyAlertBuilder(a).setTitle(a.getString(R.string.rec_send_nearby_title, r.name)).setView(ScrollView(a).apply { addView(box) })
                     .setPositiveButton(org.fossify.commons.R.string.plenty_done, null)
-                    .setOnDismissListener { sender.stop() }
-                    .showPlenty(a)
+                    .setOnDismissListener {
+                        sender.stop()
+                        packed.delete()
+                    }
+                    .show()
             }
         }
     }

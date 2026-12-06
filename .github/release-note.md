@@ -1,32 +1,32 @@
-**Transcription on the phone, every format, and a details screen for each recording.**
+**Sync with your other phone, share at full quality, and settings laid out like every Plenty app.**
 
-**Recording**
-- Five formats: M4A (as before), WAV, FLAC, MP3 and 3GP. Sample rates from 8 to 48 kHz, mono or stereo. Set your defaults in Settings, Recording, or change any of them for one recording on the new recording screen, just before you tap Record.
-- Pick the microphone: the phone's own, a wired or USB one, or a Bluetooth headset. Reduce background noise and keep the volume steady, if the phone has them.
-- Mark a moment while recording (on the screen or in the notification). Markers show on the waveform and in the recording's details.
-- Save where each recording was made (off unless you switch it on; found on the phone, never sent anywhere but your own server).
-- Record in one tap: a Record button for the home screen, a Record tile for quick settings, and Record when you press and hold the app's icon. These start straight away. There's also a setting to skip the choosing screen every time.
-- WAV, FLAC and MP3 recordings keep everything up to a few seconds before if the app is closed mid-recording.
+**Sync with your other phone (no server needed)**
+- Settings, Plenty Connect, Other ways to sync: pair two phones once with a QR code, and your recordings stay in step over Wi-Fi, encrypted, straight from phone to phone. Descriptions, transcripts, markers and the sound itself all go, at full quality.
+- Long WAV and FLAC recordings can be gigabytes: they come over a piece at a time and carry on where they stopped next time.
+- Or sync through a folder both phones can reach, locked with your backup password.
+- Recordings kept on this phone only, and ones someone shared with you, stay where they are. Deleting on one phone puts it in the other phone's recycle bin.
 
-**Transcription**
-- What's said is written down on the phone with whisper.cpp and FUTO's Whisper models. Nothing you say is sent anywhere.
-- The first time you record, it asks if you'd like it. Settings, Transcription downloads English-39, English-74 (recommended) or English-244 straight from FUTO in one tap, checked against the published file. Or import any whisper.cpp model, such as FUTO's other-language ones from their site.
-- Transcribe from the start of every recording (the default), or tap Transcribe on the recording screen for just the part you want, on and off as often as you like.
-- Any older recording can be transcribed from its details. If you leave the app, it carries on in the background with a notification.
+**Share with someone**
+- One place for it, from a recording's menu or its details: send it with another app (Quick Share, Bluetooth, messages, email), send it to a phone nearby by QR code, or share it with people on Plenty Connect, each able to edit it or only listen.
+- It always goes at full quality. Sending to a phone nearby now works for recordings of any length (it stopped at 100 MB before).
+- Where a recording was made is yours alone: it never goes with a recording you send someone, and nobody you share it with sees it.
 
-**Details** (tap a recording; the play button still plays straight away)
-- A waveform with your markers, back and forward 10 seconds, speed, and Skip silence.
-- A description (what used to be the note), and details: format, sample rate, channels, bit rate, length, size, when, who recorded it and on what phone, and where.
-- The transcript: tap a time to play from there, tap a line to fix or delete it, then copy it, share it (to Plenty Notes or any app), or save it as plain text, text with times, or subtitles (.srt, .vtt).
-- Trim (keep a part) or Cut (take a part out), as a new recording or replacing this one (the original goes to the recycle bin for 30 days). The transcript and markers move with the sound.
+**Settings**
+- The same order as every Plenty app: Plenty Connect first, then Your data, Backups and Recycle bin, then Recording and Transcription, Notifications, Permissions, Make it yours, Accessibility, Language and region, Format, Privacy and security, and Help, Send feedback and About.
+- Your data holds everything about moving things in and out: choose what to export or import (any size now), Move to a new phone, your recordings as ordinary sound files in a folder, and how much room the app takes.
+- Permissions has its own page, saying what each one is for (the microphone, location if you switch it on, notifications, the camera for QR codes).
+- The home screen Record button and the quick settings tile are under Make it yours.
+- Send feedback lets you email Plenty Software or report it on GitHub. Help opens the help page.
+- Your recording settings now go with Export everything, Move to a new phone and settings files.
 
 **Look**
-- All and Starred are in the top bar. The bottom bar is the app's colour, with a white record button.
-- Search finds words in descriptions and transcripts, and shows the line that matched.
-- Settings, Your data has Save recordings to a folder and Add recordings from a folder (they were under Backups and moving).
+- Menus, pickers and dialogs look and work the same as in every Plenty app.
+- Text boxes: hint words are easier to read, the keyboard's Done saves a name, and the keyboard no longer covers what you're typing.
 
 **Plenty Connect**
-- Transcripts, markers and details sync with each recording, and two phones changing different parts of one keep both changes.
-- Long recordings go up in 4 MB pieces that carry on after a dropped connection (up to 4 GB; it was 48 MB), and come down in parts.
+- Update your server to 0.20.0. A phone still on an older Voice Recorder can then no longer wipe a transcript or markers by renaming a recording, and taking a transcript off on one phone takes it off everywhere.
+- A recording with a very long transcript, or a server that's full, now says so in plain words instead of quietly trying again.
+- Recordings coming down from the server are checked against their fingerprint, and carry on where they stopped.
 
-**What it does to data already here:** nothing is deleted. Existing recordings keep their names, stars and notes (notes now show as the description). Recordings made by this version carry new details (transcript, markers, format, place) that 0.4 doesn't know about: update every phone that syncs your recordings, or a 0.4 phone that renames one of them would drop its transcript.
+**Safety**
+- No other app can start a recording through the Record shortcut any more.

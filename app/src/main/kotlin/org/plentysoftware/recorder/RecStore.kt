@@ -56,6 +56,11 @@ class RecStore private constructor(context: Context) {
         val device: String = "",
         /** Where it was recorded, "latitude,longitude" (only if you switched that on), or "". */
         val place: String = "",
+        /**
+         * The SHA-256 of its sound (base64url, as Plenty Connect names files), worked out once for syncing with your
+         * other phone, or the one another phone said it has while the sound is still on its way. "" until needed.
+         */
+        val sha: String = "",
     ) {
         /** Its format: as recorded, or from the file's type for older or added recordings. */
         val kind: RecFormat? get() = if (format.isNotEmpty()) RecFormat.of(format) else RecFormat.ofExt(ext)
@@ -151,7 +156,7 @@ class RecStore private constructor(context: Context) {
     fun merged(id: String, merged: JSONObject, rev: Long, base: String) {
         synchronized(this) {
             val r = items[id] ?: return
-            items[id] = withDetails(r, merged).copy(hash = safeHash(merged.optString("file")).ifEmpty { r.hash }, rev = rev, base = base, dirty = true)
+            items[id] = withDetails(r, merged).copy(hash = safeHash(str(merged, "file")).ifEmpty { r.hash }, rev = rev, base = base, dirty = true)
         }
         save()
     }
@@ -183,26 +188,15 @@ class RecStore private constructor(context: Context) {
                 // the server had it before, so the merge can tell which side changed what)
                 return@synchronized
             }
-            val hash = safeHash(data.optString("file"))
-            val keepFile = if (here != null && here.hash == hash) here.file else ""
+            val hash = safeHash(str(data, "file"))
+            val keepFile = if (here != null && (here.hash == hash || (here.sha == hash && hash.isNotEmpty()))) here.file else ""
             if (here != null && keepFile.isEmpty()) fileOf(here)?.delete()
             items[id] = withDetails(Recording(
-                id = id, name = "Recording", file = keepFile, ext = safeExt(data.optString("ext", "m4a")),
+                id = id, name = "Recording", file = keepFile, ext = safeExt(str(data, "ext")),
                 seconds = data.optInt("seconds"), made = data.optLong("made", System.currentTimeMillis()), size = data.optLong("size"),
-                hash = hash, rev = rev, dirty = false, owner = owner, share = share, base = data.toString(),
+                hash = hash, rev = rev, dirty = false, owner = owner, share = share, base = data.toString(), sha = hash,
             ), data)
         }
-        save()
-    }
-
-    /** The audio fetched from the server, saved here. */
-    fun gotAudio(id: String, bytes: ByteArray) {
-        val r = get(id) ?: return
-        val name = fileName(id, r.ext)
-        val tmp = File(dir, "$name.part")
-        tmp.writeBytes(bytes)
-        if (!tmp.renameTo(File(dir, name))) { tmp.delete(); return }
-        synchronized(this) { items[id]?.let { items[id] = it.copy(file = name) } }
         save()
     }
 
@@ -234,6 +228,86 @@ class RecStore private constructor(context: Context) {
         save(notify = false)
     }
 
+    // ---------------------------------------------------------------- your other phone (Other ways to sync)
+
+    /**
+     * The SHA-256 of a recording's sound, as Plenty Connect names files: the server's hash once it's there, otherwise
+     * worked out from the file here once and kept (a recording's sound never changes: trimming makes a new one).
+     * "" if its sound isn't on this phone and nobody has said what it is. Call away from the main thread.
+     */
+    fun shaOf(r: Recording): String {
+        safeHash(r.hash).takeIf { it.isNotEmpty() }?.let { return it }
+        safeHash(r.sha).takeIf { it.isNotEmpty() }?.let { return it }
+        val f = fileOf(r) ?: return ""
+        val sha = try {
+            f.inputStream().use { org.plentysoftware.sync.FileRef.hashOf(it) }
+        } catch (_: Exception) {
+            return ""
+        }
+        synchronized(this) { items[r.id]?.takeIf { it.file == r.file }?.let { items[r.id] = it.copy(sha = sha) } }
+        save(notify = false)
+        return sha
+    }
+
+    /** The sound file here whose SHA-256 is [sha], if any (only ones already worked out: see [shaOf]). */
+    fun fileWithSha(sha: String): File? {
+        if (safeHash(sha).isEmpty()) return null
+        return synchronized(this) { items.values.filter { !it.deleted && (it.sha == sha || it.hash == sha) } }.firstNotNullOfOrNull { fileOf(it) }
+    }
+
+    /**
+     * A recording from your other phone ([data] as [phoneData] makes it): a new one ([id] null) or a change. Its sound
+     * comes after it ([soundArrived]). Returns its id here, or null if it's not kept (someone else's recording here).
+     */
+    fun fromPhone(id: String?, data: JSONObject): String? {
+        val sha = safeHash(str(data, "file"))
+        // the same id as on the other phone (and on Plenty Connect), so a recording that reaches this phone both ways
+        // is one recording
+        val given = str(data, "id").takeIf { it.matches(Regex("^[A-Za-z0-9_-]{1,64}$")) }
+        val newId: String
+        synchronized(this) {
+            val here = (id ?: given)?.let { items[it] }
+            if (here != null && (here.owner.isNotEmpty() || here.local)) return null
+            newId = here?.id ?: given ?: UUID.randomUUID().toString()
+            val sameSound = here != null && sha.isNotEmpty() && (here.sha == sha || here.hash == sha)
+            val base = if (here != null && sameSound) here else Recording(
+                id = newId, name = "Recording", file = "", ext = safeExt(str(data, "ext")),
+                seconds = data.optInt("seconds"), made = data.optLong("made", System.currentTimeMillis()), size = data.optLong("size"),
+                // the server's copy of the old sound doesn't name this one
+                hash = "", sha = sha, rev = here?.rev ?: 0, share = here?.share ?: "private", base = here?.base ?: "",
+            )
+            if (here != null && !sameSound) fileOf(here)?.delete()
+            items[newId] = withDetails(base, data).copy(dirty = true, deleted = false)
+        }
+        save()
+        return newId
+    }
+
+    /**
+     * A sound came from your other phone, whole and checked against [sha]: it goes to every recording waiting for it.
+     * True if one took it.
+     */
+    fun soundArrived(sha: String, file: File): Boolean {
+        val waiting = synchronized(this) { items.values.filter { !it.deleted && it.owner.isEmpty() && it.sha == sha && fileOf(it) == null } }
+        if (waiting.isEmpty()) return false
+        var kept = false
+        waiting.forEachIndexed { i, r ->
+            val name = fileName(r.id, r.ext)
+            val dest = File(dir, name)
+            val ok = try {
+                if (i == waiting.lastIndex && file.renameTo(dest)) true else { file.copyTo(dest, overwrite = true); true }
+            } catch (_: Exception) {
+                false
+            }
+            if (ok) {
+                kept = true
+                synchronized(this) { items[r.id]?.let { items[r.id] = it.copy(file = name, size = dest.length()) } }
+            }
+        }
+        save()
+        return kept
+    }
+
     fun onChange(l: () -> Unit) = synchronized(listeners) { listeners.add(l) }
     fun removeListener(l: () -> Unit) = synchronized(listeners) { listeners.remove(l) }
 
@@ -242,7 +316,7 @@ class RecStore private constructor(context: Context) {
     fun toJson(meta: Boolean = true): JSONArray = JSONArray(synchronized(this) { items.values.filter { meta || !it.deleted }.toList() }.map { r ->
         data(r).put("id", r.id).put("localFile", r.file).also {
             it.put("share", r.share).put("local", r.local)
-            if (meta) it.put("rev", r.rev).put("dirty", r.dirty).put("deleted", r.deleted).put("hash", r.hash).put("owner", r.owner).put("base", r.base)
+            if (meta) it.put("rev", r.rev).put("dirty", r.dirty).put("deleted", r.deleted).put("hash", r.hash).put("owner", r.owner).put("base", r.base).put("sha", r.sha)
         }
     })
 
@@ -257,7 +331,7 @@ class RecStore private constructor(context: Context) {
                     seconds = o.optInt("seconds"), made = o.optLong("made"), size = o.optLong("size"),
                     hash = o.optString("hash"), rev = o.optLong("rev"), dirty = o.optBoolean("dirty", true),
                     deleted = o.optBoolean("deleted"), share = o.optString("share", "private"), local = o.optBoolean("local"),
-                    owner = o.optString("owner"), base = o.optString("base"),
+                    owner = o.optString("owner"), base = o.optString("base"), sha = safeHash(o.optString("sha")),
                 ), o).let { if (it.name.isEmpty()) it.copy(name = o.optString("name")) else it }
                 items[r.id] = r
             }
@@ -378,19 +452,33 @@ class RecStore private constructor(context: Context) {
 
         /** A recording's details (name, star, note, transcript, markers, how and where it was made) from [o]. */
         fun withDetails(r: Recording, o: JSONObject): Recording = r.copy(
-            name = cleanName(o.optString("name")).ifEmpty { r.name },
+            name = cleanName(str(o, "name")).ifEmpty { r.name },
             starred = o.optBoolean("starred"),
-            note = o.optString("note").take(MAX_NOTE),
+            note = str(o, "note").take(MAX_NOTE),
             transcript = lines(o.optJSONArray("transcript")),
             markers = markers(o.optJSONArray("markers")),
-            format = o.optString("format").takeIf { f -> RecFormat.entries.any { it.id == f } } ?: "",
+            format = str(o, "format").takeIf { f -> RecFormat.entries.any { it.id == f } } ?: "",
             rate = o.optInt("rate").coerceIn(0, 384_000),
             channels = o.optInt("channels").coerceIn(0, 8),
             bitrate = o.optInt("bitrate").coerceIn(0, 10_000_000),
-            author = cleanName(o.optString("author")),
-            device = cleanName(o.optString("device")),
-            place = safePlace(o.optString("place")),
+            author = cleanName(str(o, "author")),
+            device = cleanName(str(o, "device")),
+            place = safePlace(str(o, "place")),
         )
+
+        /** A text detail, or "" when it's missing or null (a removed detail comes from the server as null). */
+        fun str(o: JSONObject, key: String): String = if (o.isNull(key)) "" else o.optString(key)
+
+        /**
+         * What's sent to Plenty Connect: [data], with null for a transcript or markers that were taken off, so the
+         * server (0.20.0 keeps details a phone leaves out, for older phones) removes them too. Where it was made is only
+         * ever sent by its owner: the server never shows it to anyone else, so someone it's shared with never has it.
+         */
+        fun forServer(r: Recording): JSONObject = data(r).also { o ->
+            if (r.transcript.isEmpty()) o.put("transcript", JSONObject.NULL)
+            if (r.markers.isEmpty()) o.put("markers", JSONObject.NULL)
+            if (r.owner.isNotEmpty()) o.remove("place")
+        }
 
         /** A transcript from JSON: [[start, end, "text"], ...], in time order, within [Transcript.MAX_CHARS]. */
         fun lines(a: JSONArray?): List<Line> {

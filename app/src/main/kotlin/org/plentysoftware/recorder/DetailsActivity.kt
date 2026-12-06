@@ -18,7 +18,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -30,7 +29,10 @@ import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.choose
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
+import org.plentysoftware.ui.list
 import java.util.Date
 
 /**
@@ -154,21 +156,21 @@ class DetailsActivity : RecBaseActivity() {
         if (canEdit) top.addAction(if (rec.starred) R.drawable.rec_ic_star else R.drawable.rec_ic_star_outline, getString(if (rec.starred) R.string.rec_unstar else R.string.rec_star)) {
             store.put(rec.copy(starred = !rec.starred))
         }
-        top.addAction(R.drawable.rec_ic_share, getString(R.string.rec_share)) { RecActions.share(this, rec) }
-        top.addAction(R.drawable.rec_ic_more, getString(R.string.rec_more)) { more() }
+        top.addAction(R.drawable.rec_ic_share, getString(R.string.rec_share_with)) { RecActions.shareWithSomeone(this, rec) }
+        top.addAction(R.drawable.rec_ic_more, getString(R.string.rec_more)) { v -> more(v) }
         top.colour()
     }
 
-    private fun more() {
+    /** The ⋮ menu: the shared menu card, the same as every Plenty app's. */
+    private fun more(anchor: View) {
         val rec = r ?: return
-        val options = listOfNotNull(
-            if (canEdit) getString(R.string.rec_rename) to { RecActions.rename(this, rec) } else null,
-            if (mine) getString(R.string.rec_trim_cut) to { TrimActivity.open(this, rec) } else null,
-            getString(R.string.rec_send_nearby) to { RecActions.sendNearby(this, rec) },
-            if (mine) getString(R.string.rec_where_kept) to { RecActions.where(this, rec) } else null,
-            if (mine) getString(R.string.rec_delete) to { RecActions.delete(this, rec) { finish() } } else null,
-        )
-        AlertDialog.Builder(this).setTitle(rec.name).setItems(options.map { it.first }.toTypedArray()) { _, i -> options[i].second() }.showPlenty(this)
+        PlentyMenu.show(anchor, listOfNotNull(
+            if (canEdit) PlentyListItem(getString(R.string.rec_rename), icon = R.drawable.rec_ic_file) { RecActions.rename(this, rec) } else null,
+            if (mine) PlentyListItem(getString(R.string.rec_trim_cut), icon = R.drawable.rec_ic_wave) { TrimActivity.open(this, rec) } else null,
+            PlentyListItem(getString(R.string.rec_share_with), icon = R.drawable.rec_ic_share) { RecActions.shareWithSomeone(this, rec) },
+            if (mine) PlentyListItem(getString(R.string.rec_where_kept), icon = org.fossify.commons.R.drawable.plenty_ic_person) { RecActions.where(this, rec) } else null,
+            if (mine) PlentyListItem(getString(R.string.rec_delete), icon = R.drawable.rec_ic_bin, danger = true) { RecActions.delete(this, rec) { finish() } } else null,
+        ))
     }
 
     // ---------------------------------------------------------------- the player
@@ -423,11 +425,15 @@ class DetailsActivity : RecBaseActivity() {
         val field = EditText(this).apply {
             setText(l.text)
             setSelection(l.text.length)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
             minLines = 2
+            minHeight = dp(48)
+            contentDescription = getString(R.string.rec_line_title, Transcript.clock(l.start, false))
             setTextColor(ink)
+            PlentyUi.readableHint(this)
         }
         val box = FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
-        AlertDialog.Builder(this).setTitle(getString(R.string.rec_line_title, Transcript.clock(l.start, false)))
+        PlentyAlertBuilder(this).setTitle(getString(R.string.rec_line_title, Transcript.clock(l.start, false)))
             .setView(box)
             .setPositiveButton(R.string.rec_save) { _, _ ->
                 val t = field.text.toString().replace(Regex("\\s+"), " ").trim()
@@ -440,7 +446,7 @@ class DetailsActivity : RecBaseActivity() {
                 store.put(cur.copy(transcript = cur.transcript.filter { it != l }))
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .showPlenty(this)
+            .create().apply { window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }.show()
     }
 
     private fun copyTranscript(rec: RecStore.Recording) {
@@ -515,7 +521,8 @@ class DetailsActivity : RecBaseActivity() {
         }
         add(R.drawable.rec_ic_person, R.string.rec_author, author)
         add(R.drawable.rec_ic_phone, R.string.rec_recorded_on, rec.device)
-        if (rec.place.isNotEmpty()) add(R.drawable.rec_ic_place, R.string.rec_location, rec.place.replace(",", ", ")) { openMap(rec) }
+        // where it was made: its owner's alone (someone it's shared with never sees it)
+        if (rec.place.isNotEmpty() && rec.owner.isEmpty()) add(R.drawable.rec_ic_place, R.string.rec_location, rec.place.replace(",", ", ")) { openMap(rec) }
         if (rec.markers.isNotEmpty()) add(R.drawable.rec_ic_flag, R.string.rec_markers, rec.markers.joinToString("  ") { Transcript.clock(it, false) }) { markers(rec) }
         add(R.drawable.rec_ic_cloud_done, R.string.rec_kept, keptText(rec))
         infoBox.addView(box)
@@ -553,25 +560,28 @@ class DetailsActivity : RecBaseActivity() {
 
     /** The markers: jump to one, or take it off. */
     private fun markers(rec: RecStore.Recording) {
-        val items = rec.markers.map { getString(R.string.rec_marker_at, Transcript.clock(it, false)) }.toTypedArray()
-        AlertDialog.Builder(this).setTitle(R.string.rec_markers)
-            .setItems(items) { _, i -> Player.open(this, rec, rec.markers[i], true) { p -> toast(p) } }
-            .apply {
-                if (canEdit) setNeutralButton(R.string.rec_markers_remove) { _, _ ->
-                    val names = rec.markers.map { Transcript.clock(it, false) }.toTypedArray()
-                    val keep = BooleanArray(names.size) { true }
-                    AlertDialog.Builder(this@DetailsActivity).setTitle(R.string.rec_markers_remove)
-                        .setMultiChoiceItems(names, keep) { _, i, on -> keep[i] = on }
-                        .setPositiveButton(R.string.rec_save) { _, _ ->
-                            val cur = store.get(rec.id) ?: return@setPositiveButton
-                            store.put(cur.copy(markers = cur.markers.filterIndexed { i, _ -> keep.getOrElse(i) { true } }))
-                        }
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .showPlenty(this@DetailsActivity)
-                }
+        // each marker: play from there. Then (if you can change it) taking some off.
+        val items = rec.markers.map { at ->
+            PlentyListItem(getString(R.string.rec_marker_at, Transcript.clock(at, false)), icon = R.drawable.rec_ic_flag) {
+                Player.open(this, rec, at, true) { p -> toast(p) }
+            }
+        } + listOfNotNull(
+            if (canEdit) PlentyListItem(getString(R.string.rec_markers_remove), icon = R.drawable.rec_ic_bin, danger = true) { removeMarkers(rec) } else null,
+        )
+        PlentyDialogs.list(this, getString(R.string.rec_markers), null, items)
+    }
+
+    private fun removeMarkers(rec: RecStore.Recording) {
+        val names = rec.markers.map { Transcript.clock(it, false) }.toTypedArray()
+        val keep = BooleanArray(names.size) { true }
+        PlentyAlertBuilder(this).setTitle(R.string.rec_markers_remove)
+            .setMultiChoiceItems(names, keep) { _, i, on -> keep[i] = on }
+            .setPositiveButton(R.string.rec_save) { _, _ ->
+                val cur = store.get(rec.id) ?: return@setPositiveButton
+                store.put(cur.copy(markers = cur.markers.filterIndexed { i, _ -> keep.getOrElse(i) { true } }))
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .showPlenty(this)
+            .show()
     }
 
     companion object {

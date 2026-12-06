@@ -53,10 +53,11 @@
             android:exported="false"
             android:parentActivityName=".DetailsActivity" />
 
-        <!-- the Record shortcut (home screen, and the app icon's long-press menu) -->
+        <!-- the Record shortcut (home screen, and the app icon's long-press menu). Not exported: the launcher starts a
+             shortcut as this app, so it still works, but no other app can make this one start the microphone. -->
         <activity
             android:name=".RecordShortcutActivity"
-            android:exported="true"
+            android:exported="false"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
@@ -76,14 +77,22 @@
 
         <activity
             android:name=".RecSettingsActivity"
+            android:exported="false"
+            android:label="@string/rec_settings"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Android's "App settings" button (in the app's info page) opens Settings through this, at the main page:
+             only the app itself can open a page inside Settings -->
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/rec_settings"
-            android:parentActivityName=".MainActivity">
+            android:targetActivity=".RecSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <service
             android:name=".RecordService"
