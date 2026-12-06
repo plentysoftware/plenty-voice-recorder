@@ -1,18 +1,15 @@
 # build-p2-recorder: success
 
-- commit: 53829f889dc3b1923be3e795f0fc46f6e3ca61ce
+- commit: f6565ebd32caa357a37349d8fe6ccf679dbfafb4
 - ref: p2-recorder
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47598905344
-- time: 2026-12-06T03:00:50Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47602520647
+- time: 2026-12-06T03:23:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
@@ -57,9 +54,11 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-a
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:211:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:221:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:483:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:543:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
@@ -77,6 +76,8 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-a
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 > Task :app:mergeLibDexFossDebug
 > Task :app:configureCMakeRelease[armeabi-v7a]
+> Task :app:processFossDebugResources
+
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/kotlin/org/plentysoftware/recorder/AudioFiles.kt:422:23 Unnecessary non-null assertion (!!) on a non-null receiver of type 'SoundWriter'.
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/main/kotlin/org/plentysoftware/recorder/DetailsActivity.kt:449:96 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
@@ -94,6 +95,8 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:mergeProjectDexFossDebug
 > Task :app:configureCMakeRelease[x86_64]
 > Task :app:buildCMakeRelease[x86_64]
 > Task :app:mergeFossDebugJniLibFolders
@@ -102,22 +105,19 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/
 > Task :app:writeFossDebugAppMetadata
 > Task :app:writeFossDebugSigningConfigVersions
 > Task :app:preFossDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileFossDebugUnitTest
-> Task :app:stripFossDebugDebugSymbols
-> Task :app:processFossDebugResources
-> Task :app:dexBuilderFossDebug
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
-> Task :app:mergeProjectDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
+> Task :app:stripFossDebugDebugSymbols
+> Task :app:javaPreCompileFossDebugUnitTest
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:testFossDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796525632360.json
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796527111989.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m
+BUILD SUCCESSFUL in 5m 7s
 77 actionable tasks: 77 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
