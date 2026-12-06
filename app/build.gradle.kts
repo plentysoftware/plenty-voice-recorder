@@ -118,7 +118,7 @@ dependencies {
     implementation(libs.media3.exoplayer)
     testImplementation(libs.junit)
     // Android's org.json is only a stub in unit tests: the real one, to check what goes to the server
-    testImplementation(libs.json.for.tests)
+    testImplementation(libs.org.json)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
 }
