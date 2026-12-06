@@ -89,7 +89,7 @@ object RecUi {
         return LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            minimumHeight = dp(c, if (PlentyTheme.bigTouch(c)) 52 else 44)
+            minimumHeight = dp(c, if (PlentyTheme.bigTouch(c)) 56 else 48)
             setPadding(dp(c, 16), dp(c, 6), dp(c, 16), dp(c, 6))
             background = ripple(c, bg, 22)
             isClickable = true
@@ -118,7 +118,7 @@ object RecUi {
         setTextColor(if (on) PlentyTheme.onColor(bg) else PlentyTheme.readableAccent(accent(c), bg, true))
         background = ripple(c, bg, 20)
         gravity = Gravity.CENTER
-        minHeight = dp(c, 40)
+        minHeight = dp(c, 48)
         setPadding(dp(c, 16), 0, dp(c, 16), 0)
         isClickable = true
         isFocusable = true

@@ -214,7 +214,7 @@ class MainActivity : RecBaseActivity() {
             contentDescription = getString(if (current && Player.playing) R.string.rec_pause_named else R.string.rec_play_named, r.name)
             isClickable = true
             setOnClickListener { play(r) }
-        }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        }, LinearLayout.LayoutParams(dp(48), dp(48)))
         val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(8), 0) }
         words.addView(PlentyUi.text(this, r.name, 1f, bold = true).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
         val whenText = DateUtils.getRelativeTimeSpanString(r.made, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE)
@@ -364,8 +364,8 @@ class MainActivity : RecBaseActivity() {
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(on)
                 gravity = Gravity.CENTER
-                minWidth = dp(44)
-                minHeight = dp(44)
+                minWidth = dp(48)
+                minHeight = dp(48)
                 contentDescription = getString(R.string.rec_speed, speedText(prefs.speed))
                 isClickable = true
                 setOnClickListener {
@@ -400,7 +400,7 @@ class MainActivity : RecBaseActivity() {
         scaleType = ImageView.ScaleType.CENTER
         contentDescription = description
         background = RecUi.ripple(this@MainActivity, bg, 22)
-        layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
+        layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
         isClickable = true
         setOnClickListener { onClick() }
     }
