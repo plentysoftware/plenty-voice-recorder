@@ -1,6 +1,6 @@
 # What's in the debug APK
 
-- APK: 43037076 bytes
+- APK: 43052904 bytes
 
 ```
     10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
