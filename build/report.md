@@ -1,6 +1,6 @@
 # What's in the debug APK
 
-- APK: 42633159 bytes
+- APK: 43037076 bytes
 
 ```
     10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
@@ -29,6 +29,7 @@
 ```
 testsuite name="org.plentysoftware.recorder.AudioTest" tests="14" skipped="0" failures="0" errors="0"
 testsuite name="org.plentysoftware.recorder.RecMergeTest" tests="4" skipped="0" failures="0" errors="0"
+testsuite name="org.plentysoftware.recorder.RecServerDataTest" tests="5" skipped="0" failures="0" errors="0"
 testsuite name="org.plentysoftware.recorder.RecStoreTest" tests="5" skipped="0" failures="0" errors="0"
 testsuite name="org.plentysoftware.recorder.TranscriptTest" tests="9" skipped="0" failures="0" errors="0"
 ```
