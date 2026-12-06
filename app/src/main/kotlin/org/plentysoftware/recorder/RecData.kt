@@ -338,7 +338,21 @@ class RecApp : org.fossify.commons.FossifyApp() {
         // this app's own settings (how it records, transcription, playing) go in settings files, Export everything and
         // Move with the shared ones. Not "plenty_recorder_models" (names of model files on this phone) or
         // "plenty_recorder_sync" (this phone's own sync notes).
-        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recorder")
+        // Each with its default and kind, so they reach a new phone. Not "model" (which model file on this phone).
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_recorder", mapOf(
+            "quality" to "high", "format" to RecFormat.M4A.id, "rate" to RecFormat.DEFAULT_RATE, "channels" to 1,
+            "mic" to Mics.AUTO, "noise" to false, "agc" to false, "screen_on" to false, "start_now" to false,
+            "location" to false, "transcription" to false, "asked_transcription" to false, "transcribe_on_start" to true,
+            "skip_silence" to false, "speed" to 1f, "filter" to "all",
+        ))
+        // saving where recordings are made needs this phone's location permission: a file can switch it off, never on
+        org.plentysoftware.settings.PlentySettingsFile.protect("plenty_recorder", "location", false)
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules += mapOf(
+            "quality" to { v: String -> v in setOf("high", "standard") },
+            "format" to { v: String -> RecFormat.entries.any { it.id == v } },
+            "mic" to { v: String -> v in setOf(Mics.AUTO, "builtin", "wired", "usb", "bluetooth") },
+            "filter" to { v: String -> v in setOf("all", "starred") },
+        )
         // what each permission is for, in this app's words (Settings, Permissions)
         org.plentysoftware.settings.PlentyPermissions.why = mapOf(
             org.plentysoftware.settings.PlentyPermissions.MICROPHONE to getString(R.string.rec_perm_microphone_why),

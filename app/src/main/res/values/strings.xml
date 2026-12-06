@@ -82,7 +82,7 @@
 
     <!-- Settings -->
     <string name="rec_settings_desc">How recordings are made and transcribed, Plenty Connect, your data, and the look of the app.</string>
-    <string name="rec_section">Recording</string>
+    <string name="rec_section">Recording and transcription</string>
     <string name="rec_recording_page">Recording</string>
     <string name="rec_recording_desc">What new recordings are made as, which microphone they use, and shortcuts to record in one tap. Each of these can be changed for one recording, just before it starts.</string>
     <string name="rec_quality">Quality</string>
