@@ -1,18 +1,15 @@
 # screens-p3-voice-recorder-0203-sideways: success
 
-- commit: f496e27ad0da26b7af7931e95874edbbd61ff1a7
+- commit: 58bb6fe7c22ccb07a2d6bb21db47c149427b46d6
 - ref: p3-voice-recorder-0203
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47994291290
-- time: 2026-12-08T08:15:13Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48152060354
+- time: 2026-12-08T22:59:10Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Transcription > English-39, Download · 44 MB: opened a dialog
-- Settings > Transcription > About English-39: opened a dialog
-- Settings > Transcription > English-74 (recommended), Download · 82 MB: opened a dialog
 - Settings > Transcription > About English-74 (recommended): opened a dialog
 - Settings > Transcription > English-244, Download · 264 MB: opened a dialog
 - Settings > Transcription > About English-244: opened a dialog
@@ -54,6 +51,9 @@
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Add a Record button to the home screen: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > About Add a Record button to the home screen: opened a dialog
+- Settings > Make it yours > Add Record to quick settings: opened a dialog
+- Settings > Make it yours > About Add Record to quick settings: opened a dialog
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
 - Settings > Accessibility > About Bold text: opened a dialog
@@ -104,10 +104,10 @@
 - Settings > About > What's new: opened a web page in the browser
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
+- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened a web page in the browser
 - Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
 - Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened another app (com.android.chrome)
-- Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened a web page in the browser
+- Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened another app (com.android.chrome)
 
 ## dark (true black)
 
