@@ -107,7 +107,7 @@ Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-- Settings > Your data > Save recordings to a folder: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Save recordings to a folder: opened another app (com.google.android.documentsui)
 
 ![Settings > Your data > About Save recordings to a folder](shots/023-settings-your-data-about-save-recordings-to-a-folder.png)  
 Settings > Your data > About Save recordings to a folder
@@ -686,7 +686,7 @@ Settings > About > About Fossify
 
 - Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
 
-- Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
+- Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened a web page in the browser
 
 - Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened another app (com.android.chrome)
 
