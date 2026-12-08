@@ -1,9 +1,9 @@
 # screens-p3-voice-recorder-0203-tablet: success
 
-- commit: f496e27ad0da26b7af7931e95874edbbd61ff1a7
+- commit: 58bb6fe7c22ccb07a2d6bb21db47c149427b46d6
 - ref: p3-voice-recorder-0203
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47994291290
-- time: 2026-12-08T07:10:31Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48152060354
+- time: 2026-12-08T22:36:21Z
 
 ## Errors
 ```
