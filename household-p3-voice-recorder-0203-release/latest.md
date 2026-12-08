@@ -3,7 +3,7 @@
 - commit: f496e27ad0da26b7af7931e95874edbbd61ff1a7
 - ref: p3-voice-recorder-0203
 - run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47994291312
-- time: 2026-12-08T05:56:45Z
+- time: 2026-12-08T06:59:32Z
 
 ## Errors
 ```
@@ -51,8 +51,8 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -64,13 +64,13 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796708134215.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796711955123.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -80,7 +80,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 24s
+BUILD SUCCESSFUL in 3m 24s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ruJKkqDM4yu4Po9r741XbTCkSMccGnW7JgIfyOfFHq9YuRaD2w", "dev_wOkpCHd4.", "removed", null], ["s1:KeiTDlCrzSaA6CKc8JsQIEP59exmJOGXIgm9qTja8AbgdBDp5BU", "dev_uGf06WE4.", "on", null], ["s1:pCGapjOmlwT4QXCcakCGGbmZEtMtv3RfKh9jQkqq0pWDsvl7224i9WA3tL3LtCudRSSySRc_", "dev_jBaTZ4in.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- uninstalled and installed again: {"devices": [["s1:ruJKkqDM4yu4Po9r741XbTCkSMccGnW7JgIfyOfFHq9YuRaD2w", "dev_wOkpCHd4.", "removed", null], ["s1:KeiTDlCrzSaA6CKc8JsQIEP59exmJOGXIgm9qTja8AbgdBDp5BU", "dev_uGf06WE4.", "on", null], ["s1:pCGapjOmlwT4QXCcakCGGbmZEtMtv3RfKh9jQkqq0pWDsvl7224i9WA3tL3LtCudRSSySRc_", "dev_jBaTZ4in.", "removed", "dev_ygFLaIbk3uvz"], ["s1:pCGapjOmlwT4QXCcakCGGbmZEtMtv3RfKh9jQkqq0pWDsvl7224i9WA3tL3LtCudRSSySRc_", "dev_ygFLaIbk.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- left and joined again: {"devices": [["s1:ruJKkqDM4yu4Po9r741XbTCkSMccGnW7JgIfyOfFHq9YuRaD2w", "dev_wOkpCHd4.", "removed", null], ["s1:KeiTDlCrzSaA6CKc8JsQIEP59exmJOGXIgm9qTja8AbgdBDp5BU", "dev_uGf06WE4.", "on", null], ["s1:pCGapjOmlwT4QXCcakCGGbmZEtMtv3RfKh9jQkqq0pWDsvl7224i9WA3tL3LtCudRSSySRc_", "dev_jBaTZ4in.", "removed", "dev_ygFLaIbk3uvz"], ["s1:pCGapjOmlwT4QXCcakCGGbmZEtMtv3RfKh9jQkqq0pWDsvl7224i9WA3tL3LtCudRSSySRc_", "dev_ygFLaIbk.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "removed", "dev_xCujCiY2gJfl"], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_xCujCiY2.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "removed", "dev_xCujCiY2gJfl"], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_xCujCiY2.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 3 problems
 ```
