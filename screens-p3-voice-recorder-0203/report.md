@@ -114,7 +114,7 @@ Settings > Your data > About Save recordings to a folder
 
 - Settings > Your data > About Save recordings to a folder: opened a dialog
 
-- Settings > Your data > Add recordings from a folder: opened another app (com.google.android.documentsui)
+- Settings > Your data > Add recordings from a folder: opened another app (com.google.android.apps.nexuslauncher)
 
 ![Settings > Your data > About Add recordings from a folder](shots/024-settings-your-data-about-add-recordings-from-a-folder.png)  
 Settings > Your data > About Add recordings from a folder
@@ -677,7 +677,7 @@ Settings > About > About Version
 
 - Settings > About > What's new: opened another app (com.android.chrome)
 
-- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened a web page in the browser
 
 ![Settings > About > About Fossify](shots/131-settings-about-about-fossify.png)  
 Settings > About > About Fossify
