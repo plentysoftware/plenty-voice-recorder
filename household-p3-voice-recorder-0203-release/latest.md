@@ -1,9 +1,9 @@
 # household-p3-voice-recorder-0203-release: success
 
-- commit: f496e27ad0da26b7af7931e95874edbbd61ff1a7
+- commit: 58bb6fe7c22ccb07a2d6bb21db47c149427b46d6
 - ref: p3-voice-recorder-0203
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47994291312
-- time: 2026-12-08T06:59:32Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48152060842
+- time: 2026-12-08T22:07:42Z
 
 ## Errors
 ```
@@ -51,8 +51,8 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -64,13 +64,13 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.househo
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:compileFossReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796711955123.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796766463239.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -80,7 +80,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 24s
+BUILD SUCCESSFUL in 3m 6s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -121,13 +121,13 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
 - Settings > Your data > Move to a new phone > Share: opened a dialog
 - Settings > Your data > Move to a new phone > About Share: opened a dialog
-- Settings > Your data > Move to a new phone > Send to a phone nearby: **nothing happened**
-- Settings > Your data > Move to a new phone > Choose what to export: **crashed**
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+- Settings > Your data > Move to a new phone > Recording: **crashed**
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- uninstalled and installed again: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "removed", "dev_xCujCiY2gJfl"], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_xCujCiY2.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- left and joined again: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "removed", "dev_xCujCiY2gJfl"], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_xCujCiY2.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-3 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "removed", "dev_xTeZsXowuQak"], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_xTeZsXow.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "removed", "dev_xTeZsXowuQak"], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_xTeZsXow.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+2 problems
 ```

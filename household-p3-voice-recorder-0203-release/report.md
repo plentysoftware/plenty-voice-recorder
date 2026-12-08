@@ -3,30 +3,29 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Your data > Move to a new phone > Save to a folder**
-- Nothing happened after tapping **Settings > Your data > Move to a new phone > Send to a phone nearby**
-- CRASH after tapping **Settings > Your data > Move to a new phone > Choose what to export**
+- CRASH after tapping **Settings > Your data > Move to a new phone > Recording**
 ```
 FATAL EXCEPTION: main
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: Process: org.plentysoftware.recorder, PID: 4783
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 43335024 byte allocation with 22537928 free bytes and 21MB until OOM, target footprint 201326592, growth limit 201326592
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.reset(OpenSSLAeadCipher.java:140)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.doFinalInternal(OpenSSLAeadCipher.java:377)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLCipher.engineDoFinal(OpenSSLCipher.java:374)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at javax.crypto.Cipher.doFinal(Cipher.java:2056)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at zi0.K(r8-map-id-45e70eab4d5710641a65ab9ea791510c1f8c4d3b52ee2899fceaf78beabf98b8:37)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at nv2.d(r8-map-id-45e70eab4d5710641a65ab9ea791510c1f8c4d3b52ee2899fceaf78beabf98b8:68)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at dx2.invoke(r8-map-id-45e70eab4d5710641a65ab9ea791510c1f8c4d3b52ee2899fceaf78beabf98b8:205)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at m.a(r8-map-id-45e70eab4d5710641a65ab9ea791510c1f8c4d3b52ee2899fceaf78beabf98b8:361)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at ou2.i(r8-map-id-45e70eab4d5710641a65ab9ea791510c1f8c4d3b52ee2899fceaf78beabf98b8:7)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at xy.run(r8-map-id-45e70eab4d5710641a65ab9ea791510c1f8c4d3b52ee2899fceaf78beabf98b8:478)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-12-08 06:54:56.422  4783  4783 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: Process: org.plentysoftware.recorder, PID: 4874
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 43334992 byte allocation with 22572904 free bytes and 21MB until OOM, target footprint 201326592, growth limit 201326592
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.reset(OpenSSLAeadCipher.java:140)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.doFinalInternal(OpenSSLAeadCipher.java:377)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLCipher.engineDoFinal(OpenSSLCipher.java:374)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at javax.crypto.Cipher.doFinal(Cipher.java:2056)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at zi0.K(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:37)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at nv2.d(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:68)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at dx2.invoke(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:205)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at m.a(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:361)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at ou2.i(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:7)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at xy.run(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:478)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
 
 ```
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -218,43 +217,46 @@ Settings > Your data > Move to a new phone > About Share
 
 - Settings > Your data > Move to a new phone > About Share: opened a dialog
 
-- Settings > Your data > Move to a new phone > Send to a phone nearby: **nothing happened**
+![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/040-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
+Settings > Your data > Move to a new phone > Send to a phone nearby
 
-- Settings > Your data > Move to a new phone > Choose what to export: **crashed**
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+
+- Settings > Your data > Move to a new phone > Recording: **crashed**
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: first open 1](shots/040-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/041-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/041-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/042-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/042-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/043-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/043-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/044-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "removed", "dev_xCujCiY2gJfl"], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_xCujCiY2.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "removed", "dev_xTeZsXowuQak"], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_xTeZsXow.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: main screen](shots/044-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/045-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/045-plenty-connect-page.png)  
+![Plenty Connect page](shots/046-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/046-left-plenty-connect.png)  
+![left Plenty Connect](shots/047-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/047-join-screen.png)  
+![join screen](shots/048-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:NaJw6dCJruUClBdOoYjhqhpbnScEpur5ADzSUqj6m8-uzBGzSw", "dev_dOTJCL65.", "removed", null], ["s1:zkR0rApa51C_tMzZQ6YyoZjskJdqotdBPdCn4Oop6PwrvDieBBs", "dev_Egswi-Wk.", "on", null], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_9087u-pH.", "removed", "dev_xCujCiY2gJfl"], ["s1:GprLJWRiDHSPVc_bnRdVu3HqvHiNN1rsjCn2bBkpJu7vZGRQ23aqJATQ3uL5UA-YIRzT9te_", "dev_xCujCiY2.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "removed", "dev_xTeZsXowuQak"], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_xTeZsXow.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -272,5 +274,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.3 on port 8787, data in /tmp/household-lQVFO5
+Plenty Connect 0.20.3 on port 8787, data in /tmp/household-nRkdtz
 ```
