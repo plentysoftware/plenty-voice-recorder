@@ -28,6 +28,8 @@ object RecData : PlentyDataSource {
     override val appName = "Plenty Voice Recorder"
     override val kind = "recordings"
 
+    private val RAW = setOf("wav", "wave", "aif", "aiff", "pcm")
+
     private const val ID = "^[A-Za-z0-9_-]{1,64}$"
 
     private fun mine(context: Context) = RecStore.get(context).all().filter { it.owner.isEmpty() }
@@ -89,12 +91,13 @@ object RecData : PlentyDataSource {
 
     private fun pack(store: RecStore, list: List<RecStore.Recording>, copy: Boolean, out: java.io.OutputStream) {
         ZipOutputStream(out).use { z ->
-            // sound barely squeezes: quick rather than small
-            z.setLevel(java.util.zip.Deflater.BEST_SPEED)
             val json = JSONArray()
             list.forEach { r ->
                 val f = store.fileOf(r) ?: return@forEach
                 val name = "recordings/" + RecStore.fileName(r.id, r.ext)
+                // WAV is raw sound and squeezes a lot (a lecture can halve): small matters, because a locked export is
+                // held in memory. m4a, mp3, ogg, opus and FLAC are already squeezed: quick rather than small.
+                z.setLevel(if (r.ext.lowercase(Locale.US) in RAW) java.util.zip.Deflater.BEST_COMPRESSION else java.util.zip.Deflater.BEST_SPEED)
                 z.putNextEntry(ZipEntry(name))
                 f.inputStream().use { it.copyTo(z) }
                 z.closeEntry()
