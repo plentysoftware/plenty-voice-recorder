@@ -1,9 +1,9 @@
 # screens-p3-voice-recorder-0203-small-phone: success
 
-- commit: f496e27ad0da26b7af7931e95874edbbd61ff1a7
+- commit: 58bb6fe7c22ccb07a2d6bb21db47c149427b46d6
 - ref: p3-voice-recorder-0203
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47994291290
-- time: 2026-12-08T06:28:39Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48152060354
+- time: 2026-12-08T22:58:39Z
 
 ## Errors
 ```
@@ -102,11 +102,11 @@
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened a web page in the browser
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
 - Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
-- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened another app (com.android.chrome)
+- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened a web page in the browser
 - Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened another app (com.android.chrome)
 
 ## dark (true black)

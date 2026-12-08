@@ -677,7 +677,7 @@ Settings > About > About Version
 
 - Settings > About > What's new: opened another app (com.android.chrome)
 
-- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened a web page in the browser
 
 ![Settings > About > About Fossify](shots/131-settings-about-about-fossify.png)  
 Settings > About > About Fossify
@@ -688,7 +688,7 @@ Settings > About > About Fossify
 
 - Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
 
-- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened another app (com.android.chrome)
+- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened a web page in the browser
 
 - Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened another app (com.android.chrome)
 
