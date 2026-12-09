@@ -94,7 +94,6 @@
     <string name="rec_storage">On this phone</string>
     <string name="rec_space_used">Space used on this phone</string>
     <string name="rec_storage_note">What the recordings, the recycle bin and the transcription models take. Recordings from your other phones take no room here until you play them.</string>
-    <string name="rec_privacy">Your recordings stay on this phone, and go only where you send them: your own Plenty Connect server if you join one, your other phone or a folder if you set that up (Other ways to sync), or someone you share one with. Transcription happens on this phone: what you say is never sent anywhere. The only other thing the app fetches is a transcription model from FUTO, when you choose one. No ads, no account, no tracking.</string>
     <string name="rec_sync_kind">Voice recordings</string>
 
     <!-- Your data -->

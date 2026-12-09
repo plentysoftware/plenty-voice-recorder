@@ -113,6 +113,7 @@ class RecSettingsActivity : RecBaseActivity() {
             context = this,
             icon = R.drawable.rec_ic_mic,
             description = s(R.string.rec_settings_desc),
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             appSections = listOf(
                 SettingsSection(
                     s(R.string.rec_section), listOf(
@@ -132,7 +133,6 @@ class RecSettingsActivity : RecBaseActivity() {
                     s(R.string.rec_credit_lame) to "https://lame.sourceforge.io",
                     s(R.string.rec_credit_media3) to "https://github.com/androidx/media",
                 ),
-                extra = listOf(SettingsRow.Note(s(R.string.rec_privacy))),
             ),
         )
     }
