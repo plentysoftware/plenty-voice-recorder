@@ -1,18 +1,15 @@
 # screens-small-phone: success
 
-- commit: 641f85c3a697d1775a13d996c89fbf33bd4a7078
+- commit: 5dd8ea87612121bfc4d32f02c73ba749a340898f
 - ref: main
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47695939109
-- time: 2026-12-06T22:00:32Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48325200667
+- time: 2026-12-09T19:52:31Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Transcription > About English-74 (recommended): opened a dialog
-- Settings > Transcription > English-244, Download · 264 MB: opened a dialog
-- Settings > Transcription > About English-244: opened a dialog
 - Settings > Transcription > Import a model file: opened another app (com.google.android.documentsui)
 - Settings > Transcription > About Import a model file: opened a dialog
 - Settings > Transcription > More models on FUTO's site: opened another app (com.android.chrome)
@@ -85,7 +82,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -98,15 +95,17 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (11): changed something on the page
+- Settings > About > Version, 0.20.3 (12): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
 - Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
-- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened a web page in the browser
+- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened another app (com.android.chrome)
 - Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened another app (com.android.chrome)
 
 ## dark (true black)
@@ -114,6 +113,7 @@
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Recording: opened a new screen
 - Settings > Transcription: opened a new screen
