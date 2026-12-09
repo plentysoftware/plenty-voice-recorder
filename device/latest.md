@@ -1,18 +1,18 @@
 # device: success
 
-- commit: 641f85c3a697d1775a13d996c89fbf33bd4a7078
+- commit: 5dd8ea87612121bfc4d32f02c73ba749a340898f
 - ref: main
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/47695938881
-- time: 2026-12-06T21:29:06Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48325199397
+- time: 2026-12-09T15:22:32Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+> Task :app:mergeFossDebugResources UP-TO-DATE
 > Task :app:packageFossDebugResources UP-TO-DATE
 > Task :plenty-apps:commons:dataBindingGenBaseClassesDebug UP-TO-DATE
-> Task :plenty-apps:commons:generateDebugRFile UP-TO-DATE
 > Task :app:processFossDebugNavigationResources UP-TO-DATE
 > Task :app:parseFossDebugLocalResources UP-TO-DATE
 > Task :plenty-apps:commons:kspDebugKotlin UP-TO-DATE
@@ -42,18 +42,18 @@
 > Task :plenty-apps:commons:compileDebugJavaWithJavac UP-TO-DATE
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug UP-TO-DATE
 > Task :plenty-apps:commons:writeDebugAarMetadata UP-TO-DATE
-> Task :plenty-apps:commons:processDebugManifest UP-TO-DATE
 > Task :plenty-apps:commons:extractDeepLinksDebug UP-TO-DATE
+> Task :plenty-apps:commons:processDebugManifest UP-TO-DATE
 > Task :plenty-apps:commons:mapDebugSourceSetPaths UP-TO-DATE
 > Task :plenty-apps:commons:compileDebugLibraryResources UP-TO-DATE
 > Task :plenty-apps:commons:generateDebugAssets UP-TO-DATE
 > Task :plenty-apps:commons:mergeDebugAssets UP-TO-DATE
-> Task :app:checkFossDebugDuplicateClasses UP-TO-DATE
 > Task :plenty-apps:commons:compressDebugJavaRes UP-TO-DATE
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug UP-TO-DATE
 > Task :plenty-apps:commons:mergeDebugJniLibFolders UP-TO-DATE
 > Task :plenty-apps:commons:mergeDebugNativeLibs NO-SOURCE
 > Task :plenty-apps:commons:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:checkFossDebugDuplicateClasses UP-TO-DATE
 > Task :app:compileFossDebugKotlin UP-TO-DATE
 > Task :app:compileFossDebugJavaWithJavac UP-TO-DATE
 > Task :app:checkFossDebugAarMetadata UP-TO-DATE
@@ -117,7 +117,7 @@
 
 > Task :app:connectedFossDebugAndroidTest
 Running tests on devices: test(AVD) - 14
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1796592382626.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1796829563275.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 23s
+BUILD SUCCESSFUL in 2m 9s
 106 actionable tasks: 10 executed, 96 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
