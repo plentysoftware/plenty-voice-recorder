@@ -2,11 +2,7 @@
 
 ## Version
 
-0.20.3 (beta), December 2026. Shared code: plenty-apps a1d4cc4.
-
-## Held for the Plenty Connect chat
-
-- Shared sealing reads a whole export into memory below `PlentyFiles.BIG` (64 MB). A 43 MB locked export ran the phone out of memory in the release build. Asked: lower `BIG` to about 8 MB so `lockTo` streams anything bigger. The app now squeezes WAV harder as a stopgap.
+0.20.3 (beta), December 2026. Shared code: plenty-apps 3c7eaa8.
 
 ## What it does now
 
