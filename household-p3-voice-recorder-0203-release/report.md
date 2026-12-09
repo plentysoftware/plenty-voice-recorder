@@ -3,31 +3,7 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Your data > Move to a new phone > Save to a folder**
-- CRASH after tapping **Settings > Your data > Move to a new phone > Recording**
-```
-FATAL EXCEPTION: main
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: Process: org.plentysoftware.recorder, PID: 4874
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 43334992 byte allocation with 22572904 free bytes and 21MB until OOM, target footprint 201326592, growth limit 201326592
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.reset(OpenSSLAeadCipher.java:140)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLAeadCipher.doFinalInternal(OpenSSLAeadCipher.java:377)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.org.conscrypt.OpenSSLCipher.engineDoFinal(OpenSSLCipher.java:374)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at javax.crypto.Cipher.doFinal(Cipher.java:2056)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at zi0.K(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:37)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at nv2.d(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:68)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at dx2.invoke(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:205)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at m.a(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:361)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at ou2.i(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:7)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at xy.run(r8-map-id-427ecfae5ae399de17e4812cd58ec52f6cf8fa7ee9ce25420a83cf650d52834e:478)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
-12-08 22:02:57.674  4874  4874 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
-
-```
+- Nothing happened after tapping **Settings > Your data > Move to a new phone > Share**
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
@@ -207,56 +183,750 @@ Settings > Your data > Move to a new phone > About Save to a folder
 
 - Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
 
-![Settings > Your data > Move to a new phone > Share](shots/038-settings-your-data-move-to-a-new-phone-share.png)  
-Settings > Your data > Move to a new phone > Share
+- Settings > Your data > Move to a new phone > Share: **nothing happened**
 
-- Settings > Your data > Move to a new phone > Share: opened a dialog
+![Settings > Your data > About Move to a new phone](shots/038-settings-your-data-about-move-to-a-new-phone.png)  
+Settings > Your data > About Move to a new phone
 
-![Settings > Your data > Move to a new phone > About Share](shots/039-settings-your-data-move-to-a-new-phone-about-share.png)  
-Settings > Your data > Move to a new phone > About Share
+- Settings > Your data > About Move to a new phone: opened a dialog
 
-- Settings > Your data > Move to a new phone > About Share: opened a dialog
+- Settings > Your data > Save recordings to a folder: opened another app (com.google.android.documentsui)
 
-![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/040-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
-Settings > Your data > Move to a new phone > Send to a phone nearby
+![Settings > Your data > About Save recordings to a folder](shots/039-settings-your-data-about-save-recordings-to-a-folder.png)  
+Settings > Your data > About Save recordings to a folder
 
-- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+- Settings > Your data > About Save recordings to a folder: opened a dialog
 
-- Settings > Your data > Move to a new phone > Recording: **crashed**
+- Settings > Your data > Add recordings from a folder: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > About Add recordings from a folder](shots/040-settings-your-data-about-add-recordings-from-a-folder.png)  
+Settings > Your data > About Add recordings from a folder
+
+- Settings > Your data > About Add recordings from a folder: opened a dialog
+
+![Settings > Your data > Space used on this phone, 43 MB](shots/041-settings-your-data-space-used-on-this-phone-43-mb.png)  
+Settings > Your data > Space used on this phone, 43 MB
+
+- Settings > Your data > Space used on this phone, 43 MB: opened a dialog
+
+![Settings > Your data > About Space used on this phone](shots/042-settings-your-data-about-space-used-on-this-phone.png)  
+Settings > Your data > About Space used on this phone
+
+- Settings > Your data > About Space used on this phone: opened a dialog
+
+![Settings > Your data > What's stored](shots/043-settings-your-data-what-s-stored.png)  
+Settings > Your data > What's stored
+
+- Settings > Your data > What's stored: opened a dialog
+
+![Settings > Your data > About What's stored](shots/044-settings-your-data-about-what-s-stored.png)  
+Settings > Your data > About What's stored
+
+- Settings > Your data > About What's stored: opened a dialog
+
+![Settings > Backups](shots/045-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+![Settings > Backups > About Backup folder](shots/046-settings-backups-about-backup-folder.png)  
+Settings > Backups > About Backup folder
+
+- Settings > Backups > About Backup folder: opened a dialog
+
+![Settings > Backups > Back up, Off](shots/047-settings-backups-back-up-off.png)  
+Settings > Backups > Back up, Off
+
+- Settings > Backups > Back up, Off: opened a dialog
+
+![Settings > Backups > About Back up](shots/048-settings-backups-about-back-up.png)  
+Settings > Backups > About Back up
+
+- Settings > Backups > About Back up: opened a dialog
+
+![Settings > Backups > Password for backups](shots/049-settings-backups-password-for-backups.png)  
+Settings > Backups > Password for backups
+
+- Settings > Backups > Password for backups: opened a dialog
+
+![Settings > Backups > About Password for backups](shots/050-settings-backups-about-password-for-backups.png)  
+Settings > Backups > About Password for backups
+
+- Settings > Backups > About Password for backups: opened a dialog
+
+- Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
+
+![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/051-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
+Settings > Backups > Also keep a copy on Plenty Connect (changed)
+
+![Settings > Backups > About Also keep a copy on Plenty Connect](shots/052-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
+Settings > Backups > About Also keep a copy on Plenty Connect
+
+- Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
+
+- Settings > Backups > Back up now, Never: changed something on the page
+
+![Settings > Backups > Back up now, Never (changed)](shots/053-settings-backups-back-up-now-never-changed.png)  
+Settings > Backups > Back up now, Never (changed)
+
+![Settings > Backups > About Back up now](shots/054-settings-backups-about-back-up-now.png)  
+Settings > Backups > About Back up now
+
+- Settings > Backups > About Back up now: opened a dialog
+
+![Settings > Recycle bin](shots/055-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a new screen
+
+![Settings > Recording](shots/056-settings-recording.png)  
+Settings > Recording
+
+- Settings > Recording: opened a new screen
+
+![Settings > Recording > Format, M4A: small, plays everywhere](shots/057-settings-recording-format-m4a-small-plays-everywhere.png)  
+Settings > Recording > Format, M4A: small, plays everywhere
+
+- Settings > Recording > Format, M4A: small, plays everywhere: opened a dialog
+
+![Settings > Recording > About Format](shots/058-settings-recording-about-format.png)  
+Settings > Recording > About Format
+
+- Settings > Recording > About Format: opened a dialog
+
+![Settings > Recording > Quality, High](shots/059-settings-recording-quality-high.png)  
+Settings > Recording > Quality, High
+
+- Settings > Recording > Quality, High: opened a dialog
+
+![Settings > Recording > About Quality](shots/060-settings-recording-about-quality.png)  
+Settings > Recording > About Quality
+
+- Settings > Recording > About Quality: opened a dialog
+
+![Settings > Recording > Channels, Mono (one channel)](shots/061-settings-recording-channels-mono-one-channel.png)  
+Settings > Recording > Channels, Mono (one channel)
+
+- Settings > Recording > Channels, Mono (one channel): opened a dialog
+
+![Settings > Recording > About Channels](shots/062-settings-recording-about-channels.png)  
+Settings > Recording > About Channels
+
+- Settings > Recording > About Channels: opened a dialog
+
+![Settings > Recording > Microphone, Automatic](shots/063-settings-recording-microphone-automatic.png)  
+Settings > Recording > Microphone, Automatic
+
+- Settings > Recording > Microphone, Automatic: opened a dialog
+
+![Settings > Recording > About Microphone](shots/064-settings-recording-about-microphone.png)  
+Settings > Recording > About Microphone
+
+- Settings > Recording > About Microphone: opened a dialog
+
+- Settings > Recording > Keep the screen on: changed something on the page
+
+![Settings > Recording > Keep the screen on (changed)](shots/065-settings-recording-keep-the-screen-on-changed.png)  
+Settings > Recording > Keep the screen on (changed)
+
+![Settings > Recording > About Keep the screen on](shots/066-settings-recording-about-keep-the-screen-on.png)  
+Settings > Recording > About Keep the screen on
+
+- Settings > Recording > About Keep the screen on: opened a dialog
+
+- Settings > Recording > Start recording straight away: changed something on the page
+
+![Settings > Recording > Start recording straight away (changed)](shots/067-settings-recording-start-recording-straight-away-changed.png)  
+Settings > Recording > Start recording straight away (changed)
+
+![Settings > Recording > About Start recording straight away](shots/068-settings-recording-about-start-recording-straight-away.png)  
+Settings > Recording > About Start recording straight away
+
+- Settings > Recording > About Start recording straight away: opened a dialog
+
+- Settings > Recording > Save where each recording was made: changed something on the page
+
+![Settings > Recording > Save where each recording was made (changed)](shots/069-settings-recording-save-where-each-recording-was-made-change.png)  
+Settings > Recording > Save where each recording was made (changed)
+
+![Settings > Recording > About Save where each recording was made](shots/070-settings-recording-about-save-where-each-recording-was-made.png)  
+Settings > Recording > About Save where each recording was made
+
+- Settings > Recording > About Save where each recording was made: opened a dialog
+
+- Settings > Recording > Skip silence: changed something on the page
+
+![Settings > Recording > Skip silence (changed)](shots/071-settings-recording-skip-silence-changed.png)  
+Settings > Recording > Skip silence (changed)
+
+![Settings > Recording > About Skip silence](shots/072-settings-recording-about-skip-silence.png)  
+Settings > Recording > About Skip silence
+
+- Settings > Recording > About Skip silence: opened a dialog
+
+![Settings > Transcription](shots/073-settings-transcription.png)  
+Settings > Transcription
+
+- Settings > Transcription: opened a new screen
+
+![Settings > Transcription > About Transcription](shots/074-settings-transcription-about-transcription.png)  
+Settings > Transcription > About Transcription
+
+- Settings > Transcription > About Transcription: opened a dialog
+
+![Settings > Transcription > English-39, Download · 44 MB](shots/075-settings-transcription-english-39-download-44-mb.png)  
+Settings > Transcription > English-39, Download · 44 MB
+
+- Settings > Transcription > English-39, Download · 44 MB: opened a dialog
+
+![Settings > Transcription > About English-39](shots/076-settings-transcription-about-english-39.png)  
+Settings > Transcription > About English-39
+
+- Settings > Transcription > About English-39: opened a dialog
+
+![Settings > Transcription > English-74 (recommended), Download · 82 MB](shots/077-settings-transcription-english-74-recommended-download-82-mb.png)  
+Settings > Transcription > English-74 (recommended), Download · 82 MB
+
+- Settings > Transcription > English-74 (recommended), Download · 82 MB: opened a dialog
+
+![Settings > Transcription > About English-74 (recommended)](shots/078-settings-transcription-about-english-74-recommended.png)  
+Settings > Transcription > About English-74 (recommended)
+
+- Settings > Transcription > About English-74 (recommended): opened a dialog
+
+![Settings > Transcription > English-244, Download · 264 MB](shots/079-settings-transcription-english-244-download-264-mb.png)  
+Settings > Transcription > English-244, Download · 264 MB
+
+- Settings > Transcription > English-244, Download · 264 MB: opened a dialog
+
+![Settings > Transcription > About English-244](shots/080-settings-transcription-about-english-244.png)  
+Settings > Transcription > About English-244
+
+- Settings > Transcription > About English-244: opened a dialog
+
+- Settings > Transcription > Import a model file: opened another app (com.google.android.documentsui)
+
+![Settings > Transcription > About Import a model file](shots/081-settings-transcription-about-import-a-model-file.png)  
+Settings > Transcription > About Import a model file
+
+- Settings > Transcription > About Import a model file: opened a dialog
+
+- Settings > Transcription > More models on FUTO's site: opened another app (com.android.chrome)
+
+![Settings > Transcription > About More models on FUTO's site](shots/082-settings-transcription-about-more-models-on-futo-s-site.png)  
+Settings > Transcription > About More models on FUTO's site
+
+- Settings > Transcription > About More models on FUTO's site: opened a dialog
+
+![Settings > Notifications](shots/083-settings-notifications.png)  
+Settings > Notifications
+
+- Settings > Notifications: opened a new screen
+
+- Settings > Notifications > Notification settings: opened another app (com.android.settings)
+
+![Settings > Notifications > About Notification settings](shots/084-settings-notifications-about-notification-settings.png)  
+Settings > Notifications > About Notification settings
+
+- Settings > Notifications > About Notification settings: opened a dialog
+
+![Settings > Permissions](shots/085-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen
+
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Notifications](shots/086-settings-permissions-about-notifications.png)  
+Settings > Permissions > About Notifications
+
+- Settings > Permissions > About Notifications: opened a dialog
+
+- Settings > Permissions > Microphone, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Microphone](shots/087-settings-permissions-about-microphone.png)  
+Settings > Permissions > About Microphone
+
+- Settings > Permissions > About Microphone: opened a dialog
+
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Camera](shots/088-settings-permissions-about-camera.png)  
+Settings > Permissions > About Camera
+
+- Settings > Permissions > About Camera: opened a dialog
+
+- Settings > Permissions > Location, Allowed: opened another app (com.android.settings)
+
+![Settings > Permissions > About Location](shots/089-settings-permissions-about-location.png)  
+Settings > Permissions > About Location
+
+- Settings > Permissions > About Location: opened a dialog
+
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+
+![Settings > Permissions > About App permissions](shots/090-settings-permissions-about-app-permissions.png)  
+Settings > Permissions > About App permissions
+
+- Settings > Permissions > About App permissions: opened a dialog
+
+![Settings > Make it yours](shots/091-settings-make-it-yours.png)  
+Settings > Make it yours
+
+- Settings > Make it yours: opened a new screen
+
+![Settings > Make it yours > Light or dark, Follow phone](shots/092-settings-make-it-yours-light-or-dark-follow-phone.png)  
+Settings > Make it yours > Light or dark, Follow phone
+
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+
+![Settings > Make it yours > About Light or dark](shots/093-settings-make-it-yours-about-light-or-dark.png)  
+Settings > Make it yours > About Light or dark
+
+- Settings > Make it yours > About Light or dark: opened a dialog
+
+![Settings > Make it yours > Style, Plenty](shots/094-settings-make-it-yours-style-plenty.png)  
+Settings > Make it yours > Style, Plenty
+
+- Settings > Make it yours > Style, Plenty: opened a dialog
+
+![Settings > Make it yours > About Style](shots/095-settings-make-it-yours-about-style.png)  
+Settings > Make it yours > About Style
+
+- Settings > Make it yours > About Style: opened a dialog
+
+- Settings > Make it yours > True black in dark mode: changed something on the page
+
+![Settings > Make it yours > True black in dark mode (changed)](shots/096-settings-make-it-yours-true-black-in-dark-mode-changed.png)  
+Settings > Make it yours > True black in dark mode (changed)
+
+![Settings > Make it yours > About True black in dark mode](shots/097-settings-make-it-yours-about-true-black-in-dark-mode.png)  
+Settings > Make it yours > About True black in dark mode
+
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+
+![Settings > Make it yours > Use the Plenty Apps colours (changed)](shots/098-settings-make-it-yours-use-the-plenty-apps-colours-changed.png)  
+Settings > Make it yours > Use the Plenty Apps colours (changed)
+
+![Settings > Make it yours > About Use the Plenty Apps colours](shots/099-settings-make-it-yours-about-use-the-plenty-apps-colours.png)  
+Settings > Make it yours > About Use the Plenty Apps colours
+
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+
+![Settings > Make it yours > Accent colour, Red #FF5A4E](shots/100-settings-make-it-yours-accent-colour-red-ff5a4e.png)  
+Settings > Make it yours > Accent colour, Red #FF5A4E
+
+- Settings > Make it yours > Accent colour, Red #FF5A4E: opened a dialog
+
+![Settings > Make it yours > About Accent colour](shots/101-settings-make-it-yours-about-accent-colour.png)  
+Settings > Make it yours > About Accent colour
+
+- Settings > Make it yours > About Accent colour: opened a dialog
+
+![Settings > Make it yours > Theme colour, Red #8C1D2C](shots/102-settings-make-it-yours-theme-colour-red-8c1d2c.png)  
+Settings > Make it yours > Theme colour, Red #8C1D2C
+
+- Settings > Make it yours > Theme colour, Red #8C1D2C: opened a dialog
+
+![Settings > Make it yours > About Theme colour](shots/103-settings-make-it-yours-about-theme-colour.png)  
+Settings > Make it yours > About Theme colour
+
+- Settings > Make it yours > About Theme colour: opened a dialog
+
+![Settings > Make it yours > Corners, Round](shots/104-settings-make-it-yours-corners-round.png)  
+Settings > Make it yours > Corners, Round
+
+- Settings > Make it yours > Corners, Round: opened a dialog
+
+![Settings > Make it yours > About Corners](shots/105-settings-make-it-yours-about-corners.png)  
+Settings > Make it yours > About Corners
+
+- Settings > Make it yours > About Corners: opened a dialog
+
+![Settings > Make it yours > Spacing, Normal](shots/106-settings-make-it-yours-spacing-normal.png)  
+Settings > Make it yours > Spacing, Normal
+
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+
+![Settings > Make it yours > About Spacing](shots/107-settings-make-it-yours-about-spacing.png)  
+Settings > Make it yours > About Spacing
+
+- Settings > Make it yours > About Spacing: opened a dialog
+
+![Settings > Make it yours > Names under the tabs, Always](shots/108-settings-make-it-yours-names-under-the-tabs-always.png)  
+Settings > Make it yours > Names under the tabs, Always
+
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+
+![Settings > Make it yours > About Names under the tabs](shots/109-settings-make-it-yours-about-names-under-the-tabs.png)  
+Settings > Make it yours > About Names under the tabs
+
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+
+- Settings > Make it yours > Add a Record button to the home screen: opened another app (com.google.android.apps.nexuslauncher)
+
+![Settings > Make it yours > About Add a Record button to the home screen](shots/110-settings-make-it-yours-about-add-a-record-button-to-the-home.png)  
+Settings > Make it yours > About Add a Record button to the home screen
+
+- Settings > Make it yours > About Add a Record button to the home screen: opened a dialog
+
+![Settings > Make it yours > Add Record to quick settings](shots/111-settings-make-it-yours-add-record-to-quick-settings.png)  
+Settings > Make it yours > Add Record to quick settings
+
+- Settings > Make it yours > Add Record to quick settings: opened a dialog
+
+![Settings > Make it yours > About Add Record to quick settings](shots/112-settings-make-it-yours-about-add-record-to-quick-settings.png)  
+Settings > Make it yours > About Add Record to quick settings
+
+- Settings > Make it yours > About Add Record to quick settings: opened a dialog
+
+![Settings > Accessibility](shots/113-settings-accessibility.png)  
+Settings > Accessibility
+
+- Settings > Accessibility: opened a new screen
+
+- Settings > Accessibility > Bold text: changed something on the page
+
+![Settings > Accessibility > Bold text (changed)](shots/114-settings-accessibility-bold-text-changed.png)  
+Settings > Accessibility > Bold text (changed)
+
+![Settings > Accessibility > About Bold text](shots/115-settings-accessibility-about-bold-text.png)  
+Settings > Accessibility > About Bold text
+
+- Settings > Accessibility > About Bold text: opened a dialog
+
+- Settings > Accessibility > High contrast: changed something on the page
+
+![Settings > Accessibility > High contrast (changed)](shots/116-settings-accessibility-high-contrast-changed.png)  
+Settings > Accessibility > High contrast (changed)
+
+![Settings > Accessibility > About High contrast](shots/117-settings-accessibility-about-high-contrast.png)  
+Settings > Accessibility > About High contrast
+
+- Settings > Accessibility > About High contrast: opened a dialog
+
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+
+![Settings > Accessibility > Easier reading spacing (changed)](shots/118-settings-accessibility-easier-reading-spacing-changed.png)  
+Settings > Accessibility > Easier reading spacing (changed)
+
+![Settings > Accessibility > About Easier reading spacing](shots/119-settings-accessibility-about-easier-reading-spacing.png)  
+Settings > Accessibility > About Easier reading spacing
+
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+
+![Settings > Accessibility > Show ticks on switches (changed)](shots/120-settings-accessibility-show-ticks-on-switches-changed.png)  
+Settings > Accessibility > Show ticks on switches (changed)
+
+![Settings > Accessibility > About Show ticks on switches](shots/121-settings-accessibility-about-show-ticks-on-switches.png)  
+Settings > Accessibility > About Show ticks on switches
+
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+
+- Settings > Accessibility > Bigger buttons: changed something on the page
+
+![Settings > Accessibility > Bigger buttons (changed)](shots/122-settings-accessibility-bigger-buttons-changed.png)  
+Settings > Accessibility > Bigger buttons (changed)
+
+![Settings > Accessibility > About Bigger buttons](shots/123-settings-accessibility-about-bigger-buttons.png)  
+Settings > Accessibility > About Bigger buttons
+
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+
+- Settings > Accessibility > No swiping: changed something on the page
+
+![Settings > Accessibility > No swiping (changed)](shots/124-settings-accessibility-no-swiping-changed.png)  
+Settings > Accessibility > No swiping (changed)
+
+![Settings > Accessibility > About No swiping](shots/125-settings-accessibility-about-no-swiping.png)  
+Settings > Accessibility > About No swiping
+
+- Settings > Accessibility > About No swiping: opened a dialog
+
+- Settings > Accessibility > Less motion: changed something on the page
+
+![Settings > Accessibility > Less motion (changed)](shots/126-settings-accessibility-less-motion-changed.png)  
+Settings > Accessibility > Less motion (changed)
+
+![Settings > Accessibility > About Less motion](shots/127-settings-accessibility-about-less-motion.png)  
+Settings > Accessibility > About Less motion
+
+- Settings > Accessibility > About Less motion: opened a dialog
+
+- Settings > Accessibility > Messages stay longer: changed something on the page
+
+![Settings > Accessibility > Messages stay longer (changed)](shots/128-settings-accessibility-messages-stay-longer-changed.png)  
+Settings > Accessibility > Messages stay longer (changed)
+
+![Settings > Accessibility > About Messages stay longer](shots/129-settings-accessibility-about-messages-stay-longer.png)  
+Settings > Accessibility > About Messages stay longer
+
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+
+![Settings > Language and region](shots/130-settings-language-and-region.png)  
+Settings > Language and region
+
+- Settings > Language and region: opened a new screen
+
+![Settings > Language and region > Language, English](shots/131-settings-language-and-region-language-english.png)  
+Settings > Language and region > Language, English
+
+- Settings > Language and region > Language, English: opened a dialog
+
+![Settings > Language and region > About Language](shots/132-settings-language-and-region-about-language.png)  
+Settings > Language and region > About Language
+
+- Settings > Language and region > About Language: opened a dialog
+
+![Settings > Language and region > Region, As the phone: United States](shots/133-settings-language-and-region-region-as-the-phone-united-stat.png)  
+Settings > Language and region > Region, As the phone: United States
+
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+
+![Settings > Language and region > About Region](shots/134-settings-language-and-region-about-region.png)  
+Settings > Language and region > About Region
+
+- Settings > Language and region > About Region: opened a dialog
+
+![Settings > Language and region > Format](shots/135-settings-language-and-region-format.png)  
+Settings > Language and region > Format
+
+- Settings > Language and region > Format: opened a new screen
+
+![Settings > Language and region > Format > Units, Region default: Imperial](shots/136-settings-language-and-region-format-units-region-default-imp.png)  
+Settings > Language and region > Format > Units, Region default: Imperial
+
+- Settings > Language and region > Format > Units, Region default: Imperial: opened a dialog
+
+![Settings > Language and region > Format > About Units](shots/137-settings-language-and-region-format-about-units.png)  
+Settings > Language and region > Format > About Units
+
+- Settings > Language and region > Format > About Units: opened a dialog
+
+![Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F)](shots/138-settings-language-and-region-format-temperature-region-defau.png)  
+Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F)
+
+- Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+
+![Settings > Language and region > Format > About Temperature](shots/139-settings-language-and-region-format-about-temperature.png)  
+Settings > Language and region > Format > About Temperature
+
+- Settings > Language and region > Format > About Temperature: opened a dialog
+
+![Settings > Language and region > Format > Currency, Region default: US Dollar (USD)](shots/140-settings-language-and-region-format-currency-region-default-.png)  
+Settings > Language and region > Format > Currency, Region default: US Dollar (USD)
+
+- Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
+
+![Settings > Language and region > Format > About Currency](shots/141-settings-language-and-region-format-about-currency.png)  
+Settings > Language and region > Format > About Currency
+
+- Settings > Language and region > Format > About Currency: opened a dialog
+
+![Settings > Language and region > Format > Date format, Region default: 12/09/2026](shots/142-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/09/2026
+
+- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
+
+![Settings > Language and region > Format > About Date format](shots/143-settings-language-and-region-format-about-date-format.png)  
+Settings > Language and region > Format > About Date format
+
+- Settings > Language and region > Format > About Date format: opened a dialog
+
+![Settings > Language and region > Format > Time format, Region default: 12-hour](shots/144-settings-language-and-region-format-time-format-region-defau.png)  
+Settings > Language and region > Format > Time format, Region default: 12-hour
+
+- Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
+
+![Settings > Language and region > Format > About Time format](shots/145-settings-language-and-region-format-about-time-format.png)  
+Settings > Language and region > Format > About Time format
+
+- Settings > Language and region > Format > About Time format: opened a dialog
+
+![Settings > Language and region > Format > First day of the week, Region default: Sunday](shots/146-settings-language-and-region-format-first-day-of-the-week-re.png)  
+Settings > Language and region > Format > First day of the week, Region default: Sunday
+
+- Settings > Language and region > Format > First day of the week, Region default: Sunday: opened a dialog
+
+![Settings > Language and region > Format > About First day of the week](shots/147-settings-language-and-region-format-about-first-day-of-the-w.png)  
+Settings > Language and region > Format > About First day of the week
+
+- Settings > Language and region > Format > About First day of the week: opened a dialog
+
+![Settings > Format](shots/148-settings-format.png)  
+Settings > Format
+
+- Settings > Format: opened a new screen
+
+![Settings > Format > Units, Region default: Imperial](shots/149-settings-format-units-region-default-imperial.png)  
+Settings > Format > Units, Region default: Imperial
+
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+
+![Settings > Format > About Units](shots/150-settings-format-about-units.png)  
+Settings > Format > About Units
+
+- Settings > Format > About Units: opened a dialog
+
+![Settings > Format > Temperature, Region default: Fahrenheit (°F)](shots/151-settings-format-temperature-region-default-fahrenheit-f.png)  
+Settings > Format > Temperature, Region default: Fahrenheit (°F)
+
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+
+![Settings > Format > About Temperature](shots/152-settings-format-about-temperature.png)  
+Settings > Format > About Temperature
+
+- Settings > Format > About Temperature: opened a dialog
+
+![Settings > Format > Currency, Region default: US Dollar (USD)](shots/153-settings-format-currency-region-default-us-dollar-usd.png)  
+Settings > Format > Currency, Region default: US Dollar (USD)
+
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+
+![Settings > Format > About Currency](shots/154-settings-format-about-currency.png)  
+Settings > Format > About Currency
+
+- Settings > Format > About Currency: opened a dialog
+
+![Settings > Format > Date format, Region default: 12/09/2026](shots/155-settings-format-date-format-region-default-12-09-2026.png)  
+Settings > Format > Date format, Region default: 12/09/2026
+
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+
+![Settings > Format > About Date format](shots/156-settings-format-about-date-format.png)  
+Settings > Format > About Date format
+
+- Settings > Format > About Date format: opened a dialog
+
+![Settings > Format > Time format, Region default: 12-hour](shots/157-settings-format-time-format-region-default-12-hour.png)  
+Settings > Format > Time format, Region default: 12-hour
+
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+
+![Settings > Format > About Time format](shots/158-settings-format-about-time-format.png)  
+Settings > Format > About Time format
+
+- Settings > Format > About Time format: opened a dialog
+
+![Settings > Format > First day of the week, Region default: Sunday](shots/159-settings-format-first-day-of-the-week-region-default-sunday.png)  
+Settings > Format > First day of the week, Region default: Sunday
+
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+
+![Settings > Format > About First day of the week](shots/160-settings-format-about-first-day-of-the-week.png)  
+Settings > Format > About First day of the week
+
+- Settings > Format > About First day of the week: opened a dialog
+
+![Settings > Privacy and security](shots/161-settings-privacy-and-security.png)  
+Settings > Privacy and security
+
+- Settings > Privacy and security: opened a new screen
+
+![Settings > Privacy and security > App lock, Off](shots/162-settings-privacy-and-security-app-lock-off.png)  
+Settings > Privacy and security > App lock, Off
+
+- Settings > Privacy and security > App lock, Off: opened a dialog
+
+![Settings > Privacy and security > About App lock](shots/163-settings-privacy-and-security-about-app-lock.png)  
+Settings > Privacy and security > About App lock
+
+- Settings > Privacy and security > About App lock: opened a dialog
+
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+
+![Settings > Privacy and security > Hide from screenshots (changed)](shots/164-settings-privacy-and-security-hide-from-screenshots-changed.png)  
+Settings > Privacy and security > Hide from screenshots (changed)
+
+![Settings > Privacy and security > About Hide from screenshots](shots/165-settings-privacy-and-security-about-hide-from-screenshots.png)  
+Settings > Privacy and security > About Hide from screenshots
+
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+
+- Settings > Help: opened another app (com.android.chrome)
+
+![Settings > About](shots/166-settings-about.png)  
+Settings > About
+
+- Settings > About: opened a new screen
+
+- Settings > About > Version, 0.20.3 (12): changed something on the page
+
+![Settings > About > Version, 0.20.3 (12) (changed)](shots/167-settings-about-version-0-20-3-12-changed.png)  
+Settings > About > Version, 0.20.3 (12) (changed)
+
+![Settings > About > About Version](shots/168-settings-about-about-version.png)  
+Settings > About > About Version
+
+- Settings > About > About Version: opened a dialog
+
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+
+- Settings > About > Privacy: opened another app (com.android.chrome)
+
+![Settings > About > About Privacy](shots/169-settings-about-about-privacy.png)  
+Settings > About > About Privacy
+
+- Settings > About > About Privacy: opened a dialog
+
+- Settings > About > What's new: opened another app (com.android.chrome)
+
+- Settings > About > Fossify: opened another app (com.android.chrome)
+
+![Settings > About > About Fossify](shots/170-settings-about-about-fossify.png)  
+Settings > About > About Fossify
+
+- Settings > About > About Fossify: opened a dialog
+
+- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
+
+- Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
+
+- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened another app (com.android.chrome)
+
+- Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened another app (com.android.chrome)
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:fD1DELJQx7FrbPyda3jJ9viAsOTOy9FLi4X86mLi3dd3oMzSTg", "dev_Gmyc3OGD.", "removed", null], ["s1:ysiLUp2DgCURtKgKtrZS2jqImHZopVQqdfs-tTc3jTjpjWYOx3Q", "dev_9Tneh9Ao.", "on", null], ["s1:lsY6Wk13gYFrPn5qGa3udOIfp_cpfx0MGQFYPVkXvqTKiSzrdP5fzg9ygOMbb0zLPnX6RTdb", "dev_Ja-Dbmc1.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: first open 1](shots/041-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/171-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/042-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/172-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/043-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/173-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/044-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/174-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "removed", "dev_xTeZsXowuQak"], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_xTeZsXow.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:fD1DELJQx7FrbPyda3jJ9viAsOTOy9FLi4X86mLi3dd3oMzSTg", "dev_Gmyc3OGD.", "removed", null], ["s1:ysiLUp2DgCURtKgKtrZS2jqImHZopVQqdfs-tTc3jTjpjWYOx3Q", "dev_9Tneh9Ao.", "on", null], ["s1:lsY6Wk13gYFrPn5qGa3udOIfp_cpfx0MGQFYPVkXvqTKiSzrdP5fzg9ygOMbb0zLPnX6RTdb", "dev_Ja-Dbmc1.", "removed", "dev_nLqEq2wcv9Yp"], ["s1:lsY6Wk13gYFrPn5qGa3udOIfp_cpfx0MGQFYPVkXvqTKiSzrdP5fzg9ygOMbb0zLPnX6RTdb", "dev_nLqEq2wc.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
-![reinstalled: main screen](shots/045-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/175-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/046-plenty-connect-page.png)  
+![Plenty Connect page](shots/176-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/047-left-plenty-connect.png)  
+![left Plenty Connect](shots/177-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/048-join-screen.png)  
+![join screen](shots/178-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:XrAfHW5Yk79B18HfkHmEcq0-vUmC98cWqhprmIO2Em3Qx6XO4g", "dev_mRyYL20X.", "removed", null], ["s1:-nMqwRLBq6qMk_fYTq8k56TT0eHKiBqZP7usP1K0dS-bOww1KL8", "dev_l6UtVduM.", "on", null], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_-K608S3L.", "removed", "dev_xTeZsXowuQak"], ["s1:84aC8I9X6IvfACazrqwGl4KMOku4qzqq6Mkyls-ESTbGQn54kTKDguuG5gU0ZoANmTPPWX6M", "dev_xTeZsXow.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:fD1DELJQx7FrbPyda3jJ9viAsOTOy9FLi4X86mLi3dd3oMzSTg", "dev_Gmyc3OGD.", "removed", null], ["s1:ysiLUp2DgCURtKgKtrZS2jqImHZopVQqdfs-tTc3jTjpjWYOx3Q", "dev_9Tneh9Ao.", "on", null], ["s1:lsY6Wk13gYFrPn5qGa3udOIfp_cpfx0MGQFYPVkXvqTKiSzrdP5fzg9ygOMbb0zLPnX6RTdb", "dev_Ja-Dbmc1.", "removed", "dev_nLqEq2wcv9Yp"], ["s1:lsY6Wk13gYFrPn5qGa3udOIfp_cpfx0MGQFYPVkXvqTKiSzrdP5fzg9ygOMbb0zLPnX6RTdb", "dev_nLqEq2wc.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -274,5 +944,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.3 on port 8787, data in /tmp/household-nRkdtz
+Plenty Connect 0.21.3 on port 8787, data in /tmp/household-OlfHN0
 ```
