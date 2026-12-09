@@ -1,15 +1,24 @@
 # screens-p3-voice-recorder-0203-small-phone: success
 
-- commit: 58bb6fe7c22ccb07a2d6bb21db47c149427b46d6
+- commit: 5dd8ea87612121bfc4d32f02c73ba749a340898f
 - ref: p3-voice-recorder-0203
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48152060354
-- time: 2026-12-08T22:58:39Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48278686478
+- time: 2026-12-09T13:36:58Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Recording > Save where each recording was made: changed something on the page
+- Settings > Recording > About Save where each recording was made: opened a dialog
+- Settings > Recording > Skip silence: changed something on the page
+- Settings > Recording > About Skip silence: opened a dialog
+- Settings > Transcription: opened a new screen
+- Settings > Transcription > About Transcription: opened a dialog
+- Settings > Transcription > English-39, Download · 44 MB: opened a dialog
+- Settings > Transcription > About English-39: opened a dialog
+- Settings > Transcription > English-74 (recommended), Download · 82 MB: opened a dialog
 - Settings > Transcription > About English-74 (recommended): opened a dialog
 - Settings > Transcription > English-244, Download · 264 MB: opened a dialog
 - Settings > Transcription > About English-244: opened a dialog
@@ -84,36 +93,27 @@
 - Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
-- Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
-- Settings > Format > About Date format: opened a dialog
-- Settings > Format > Time format, Region default: 12-hour: opened a dialog
-- Settings > Format > About Time format: opened a dialog
-- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
-- Settings > Format > About First day of the week: opened a dialog
-- Settings > Privacy and security: opened a new screen
-- Settings > Privacy and security > App lock, Off: opened a dialog
-- Settings > Privacy and security > About App lock: opened a dialog
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (12): changed something on the page
-- Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened a web page in the browser
-- Settings > About > About Fossify: opened a dialog
-- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
-- Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
-- Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened a web page in the browser
-- Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened another app (com.android.chrome)
+- Settings > Format > Canadian Dollar (CAD): opened a dialog
+- Settings > Format > British Pound (GBP): opened a dialog
+- Settings > Format > Euro (EUR): opened a dialog
+- Settings > Format > Japanese Yen (JPY): opened a dialog
+- Settings > Format > Chinese Yuan (CNY): opened a dialog
+- Settings > Format > Indian Rupee (INR): opened a dialog
+- Settings > Format > Singapore Dollar (SGD): opened a dialog
+- Settings > Format > Hong Kong Dollar (HKD): opened a dialog
+- Settings > Format > Cancel: opened a dialog
+- Settings > Units, Region default: Imperial: opened a dialog
+- Settings > About Units: opened a dialog
+- Settings > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > About Temperature: opened a dialog
+- Settings > Currency, Region default: US Dollar (USD): opened a dialog
 
 ## dark (true black)
 
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Recording: opened a new screen
 - Settings > Transcription: opened a new screen
