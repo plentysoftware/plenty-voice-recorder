@@ -1,18 +1,15 @@
 # screens-p3-voice-recorder-0203-tablet: success
 
-- commit: 58bb6fe7c22ccb07a2d6bb21db47c149427b46d6
+- commit: 5dd8ea87612121bfc4d32f02c73ba749a340898f
 - ref: p3-voice-recorder-0203
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48152060354
-- time: 2026-12-08T22:36:21Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48278686478
+- time: 2026-12-09T12:25:40Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Transcription > About English-74 (recommended): opened a dialog
-- Settings > Transcription > English-244, Download · 264 MB: opened a dialog
-- Settings > Transcription > About English-244: opened a dialog
 - Settings > Transcription > Import a model file: opened another app (com.google.android.documentsui)
 - Settings > Transcription > About Import a model file: opened a dialog
 - Settings > Transcription > More models on FUTO's site: opened another app (com.android.chrome)
@@ -85,7 +82,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -101,6 +98,8 @@
 - Settings > About > Version, 0.20.3 (12): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
@@ -114,6 +113,7 @@
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Recording: opened a new screen
 - Settings > Transcription: opened a new screen
