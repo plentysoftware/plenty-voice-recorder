@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 5dd8ea87612121bfc4d32f02c73ba749a340898f
+- commit: 3167a7a76f467fe62df33222e3f79799b660aba3
 - ref: main
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48325199982
-- time: 2026-12-09T16:50:03Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49176098676
+- time: 2026-12-14T00:53:35Z
 
 ## Errors
 ```
@@ -85,7 +85,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -98,7 +98,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -119,15 +119,15 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
+- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened a web page in the browser
 - Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
 - Settings > About > LAME (LGPL-2.0): the MP3 encoder: opened another app (com.android.chrome)
 - Settings > About > Media3 (Apache-2.0): playing recordings, and skipping silence: opened another app (com.android.chrome)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Yiv1cQbbbQFuRTNNUJqLX3h5VZ8DrcJ1_o2jA_yT0YjaJ4c-mQ", "dev_kkp_GWAN.", "removed", null], ["s1:NqKqbsom1uDZtskrOVuuX4LOxRjpZxPnfjEQP0nuptrG573Bo04", "dev_tOOJyVqS.", "on", null], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_Yx8dVwnk.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- uninstalled and installed again: {"devices": [["s1:Yiv1cQbbbQFuRTNNUJqLX3h5VZ8DrcJ1_o2jA_yT0YjaJ4c-mQ", "dev_kkp_GWAN.", "removed", null], ["s1:NqKqbsom1uDZtskrOVuuX4LOxRjpZxPnfjEQP0nuptrG573Bo04", "dev_tOOJyVqS.", "on", null], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_Yx8dVwnk.", "removed", "dev_ey3xd4JgOmMc"], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_ey3xd4Jg.", "on", null]], "records": {"recordings": {"(other)": 5}}}
-- left and joined again: {"devices": [["s1:Yiv1cQbbbQFuRTNNUJqLX3h5VZ8DrcJ1_o2jA_yT0YjaJ4c-mQ", "dev_kkp_GWAN.", "removed", null], ["s1:NqKqbsom1uDZtskrOVuuX4LOxRjpZxPnfjEQP0nuptrG573Bo04", "dev_tOOJyVqS.", "on", null], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_Yx8dVwnk.", "removed", "dev_ey3xd4JgOmMc"], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_ey3xd4Jg.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:SEp8JEdh81AlarMdRB4xL2gOA8YN5d8m7R-a77hoV0UX8AbnCw", "dev_sgbivXa2.", "removed", null], ["s1:ZmfA9gzMP9ZGnX7f3sfmen49SK0-nIa2iPT-kFvJ-a3eHDCgdLE", "dev_ga3O3ASh.", "on", null], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_WXzVprCS.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:SEp8JEdh81AlarMdRB4xL2gOA8YN5d8m7R-a77hoV0UX8AbnCw", "dev_sgbivXa2.", "removed", null], ["s1:ZmfA9gzMP9ZGnX7f3sfmen49SK0-nIa2iPT-kFvJ-a3eHDCgdLE", "dev_ga3O3ASh.", "on", null], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_WXzVprCS.", "removed", "dev_S9ebCOO0fNTG"], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_S9ebCOO0.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:SEp8JEdh81AlarMdRB4xL2gOA8YN5d8m7R-a77hoV0UX8AbnCw", "dev_sgbivXa2.", "removed", null], ["s1:ZmfA9gzMP9ZGnX7f3sfmen49SK0-nIa2iPT-kFvJ-a3eHDCgdLE", "dev_ga3O3ASh.", "on", null], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_WXzVprCS.", "removed", "dev_S9ebCOO0fNTG"], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_S9ebCOO0.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 1 problems
 ```

@@ -765,10 +765,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/09/2026](shots/149-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/09/2026
+![Settings > Language and region > Format > Date format, Region default: 12/14/2026](shots/149-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/14/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/150-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -830,10 +830,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/162-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/162-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/163-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -920,7 +920,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened another app (com.android.chrome)
+- Settings > About > whisper.cpp (MIT): speech recognition that runs on the phone: opened a web page in the browser
 
 - Settings > About > FUTO's Whisper models (Apache-2.0): the transcription models, downloaded when you choose one: opened another app (com.android.chrome)
 
@@ -932,7 +932,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Yiv1cQbbbQFuRTNNUJqLX3h5VZ8DrcJ1_o2jA_yT0YjaJ4c-mQ", "dev_kkp_GWAN.", "removed", null], ["s1:NqKqbsom1uDZtskrOVuuX4LOxRjpZxPnfjEQP0nuptrG573Bo04", "dev_tOOJyVqS.", "on", null], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_Yx8dVwnk.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:SEp8JEdh81AlarMdRB4xL2gOA8YN5d8m7R-a77hoV0UX8AbnCw", "dev_sgbivXa2.", "removed", null], ["s1:ZmfA9gzMP9ZGnX7f3sfmen49SK0-nIa2iPT-kFvJ-a3eHDCgdLE", "dev_ga3O3ASh.", "on", null], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_WXzVprCS.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
 ![reinstalled: first open 1](shots/178-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -946,7 +946,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/181-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:Yiv1cQbbbQFuRTNNUJqLX3h5VZ8DrcJ1_o2jA_yT0YjaJ4c-mQ", "dev_kkp_GWAN.", "removed", null], ["s1:NqKqbsom1uDZtskrOVuuX4LOxRjpZxPnfjEQP0nuptrG573Bo04", "dev_tOOJyVqS.", "on", null], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_Yx8dVwnk.", "removed", "dev_ey3xd4JgOmMc"], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_ey3xd4Jg.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- uninstalled and installed again: {"devices": [["s1:SEp8JEdh81AlarMdRB4xL2gOA8YN5d8m7R-a77hoV0UX8AbnCw", "dev_sgbivXa2.", "removed", null], ["s1:ZmfA9gzMP9ZGnX7f3sfmen49SK0-nIa2iPT-kFvJ-a3eHDCgdLE", "dev_ga3O3ASh.", "on", null], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_WXzVprCS.", "removed", "dev_S9ebCOO0fNTG"], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_S9ebCOO0.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 
 ![reinstalled: main screen](shots/182-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -960,7 +960,7 @@ left Plenty Connect
 ![join screen](shots/185-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:Yiv1cQbbbQFuRTNNUJqLX3h5VZ8DrcJ1_o2jA_yT0YjaJ4c-mQ", "dev_kkp_GWAN.", "removed", null], ["s1:NqKqbsom1uDZtskrOVuuX4LOxRjpZxPnfjEQP0nuptrG573Bo04", "dev_tOOJyVqS.", "on", null], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_Yx8dVwnk.", "removed", "dev_ey3xd4JgOmMc"], ["s1:QsweELWfzDqgDUOeEzorIzymIqdVmCNJ3YIzCOjHjvTpowUpuOs7iqpiD_GfSFNE94U1MCaE", "dev_ey3xd4Jg.", "on", null]], "records": {"recordings": {"(other)": 5}}}
+- left and joined again: {"devices": [["s1:SEp8JEdh81AlarMdRB4xL2gOA8YN5d8m7R-a77hoV0UX8AbnCw", "dev_sgbivXa2.", "removed", null], ["s1:ZmfA9gzMP9ZGnX7f3sfmen49SK0-nIa2iPT-kFvJ-a3eHDCgdLE", "dev_ga3O3ASh.", "on", null], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_WXzVprCS.", "removed", "dev_S9ebCOO0fNTG"], ["s1:CiaEX5a-rZzyfTm2c-6W0CnuwrH1Ubc8h8o66rdoAUb_94yHHBfZzlmT-LBRkE4iI5735H-F", "dev_S9ebCOO0.", "on", null]], "records": {"recordings": {"(other)": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -978,5 +978,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.22.0 on port 8787, data in /tmp/household-8R2TcH
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-omZp9K
 ```
