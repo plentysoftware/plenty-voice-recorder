@@ -1,9 +1,9 @@
 # screens-dim-dark: success
 
-- commit: 5dd8ea87612121bfc4d32f02c73ba749a340898f
+- commit: 3167a7a76f467fe62df33222e3f79799b660aba3
 - ref: main
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/48325200667
-- time: 2026-12-09T19:03:11Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49176098917
+- time: 2026-12-14T03:28:53Z
 
 ## Errors
 ```
@@ -93,7 +93,7 @@ w: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/app/src/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796834309402.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797208404378.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/build/reports/problems/problems-report.html
 
@@ -103,7 +103,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 51s
+BUILD SUCCESSFUL in 4m 24s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -124,7 +124,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 - Settings > About: opened a new screen
 
 ## The icon on the home screen
