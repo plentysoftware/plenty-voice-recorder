@@ -225,23 +225,21 @@ pub fn partial(files: &Path, id: &str) -> u64 {
 }
 
 /// Whether this phone's processor can run the transcription build (arm64 phones need ARMv8.2's dot product and
-/// half-precision maths: the oldest 64-bit phones, Cortex-A53 only, can't; 32-bit phones have no whisper.cpp in their
-/// build). `cpuinfo` is `/proc/cpuinfo`'s text and
+/// half-precision maths: the oldest 64-bit phones, Cortex-A53 only, can't; 32-bit phones need NEON, which whisper.cpp
+/// is built with there, as 0.20.3 was). `cpuinfo` is `/proc/cpuinfo`'s text and
 /// `arch` the app's processor (`aarch64`, `arm`, `x86_64`).
 pub fn phone_can_transcribe(arch: &str, cpuinfo: &str) -> bool {
-    if arch == "arm" {
-        // 32-bit phones: whisper.cpp isn't in their build (its bindings can't yet be made for 32-bit ARM)
-        return false;
-    }
-    if arch != "aarch64" {
-        return true;
-    }
+    let needs: &[&str] = match arch {
+        "aarch64" => &["asimddp", "asimdhp"],
+        "arm" => &["neon"],
+        _ => return true,
+    };
     cpuinfo
         .lines()
         .filter(|l| l.trim_start().starts_with("Features"))
         .any(|l| {
             let f: Vec<&str> = l.split_whitespace().collect();
-            f.contains(&"asimddp") && f.contains(&"asimdhp")
+            needs.iter().all(|n| f.contains(n))
         })
 }
 
@@ -287,10 +285,15 @@ mod tests {
         let pixel = "Features\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\n";
         assert!(!phone_can_transcribe("aarch64", a53));
         assert!(phone_can_transcribe("aarch64", pixel));
+        let v7 = "Processor\t: ARMv7 Processor rev 4 (v7l)\nFeatures\t: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt lpae evtstrm\n";
         assert!(
-            !phone_can_transcribe("arm", a53),
-            "32-bit phones have no whisper.cpp"
+            phone_can_transcribe("arm", v7),
+            "32-bit phones with NEON transcribe"
         );
+        assert!(!phone_can_transcribe(
+            "arm",
+            "Features\t: half thumb fastmult vfp edsp vfpv3 tls\n"
+        ));
         assert!(phone_can_transcribe("x86_64", ""));
         assert!(!phone_can_transcribe("aarch64", ""));
     }

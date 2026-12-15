@@ -274,7 +274,6 @@ impl Sound for Android {
             let _ = plenty_shell::widget::refresh(self.0, p);
         }
     }
-    #[cfg(target_pointer_width = "64")]
     fn engine(&self) -> Box<dyn plenty_transcribe::runner::Engine + Send> {
         Box::new(plenty_transcribe::whisper::Whisper::default())
     }
