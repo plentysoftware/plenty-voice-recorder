@@ -357,24 +357,28 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-voice-reco
 
 ## Build
 
+Plenty Voice Recorder is Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (included as a submodule), with Slint screens and a small Android shell.
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-voice-recorder
 cd plenty-voice-recorder
-./gradlew :app:assembleFossDebug
+cargo test --workspace                 # the engine and the app logic
+cd crates/app
+GGML_NATIVE=OFF GGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16 \
+  cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release
+cd ../.. && ./gradlew -p android assembleDebug
 ```
 
-The native code (whisper.cpp for transcription, LAME for MP3, in `app/src/main/cpp`) builds with the Android NDK and CMake, which Android Studio installs for you. The **Native** check builds it on a computer and transcribes a test recording with each of FUTO's models.
+whisper.cpp (for transcription) and LAME (for MP3) are built from source by `cargo ndk` with the Android NDK, CMake and clang. arm64 is built for ARMv8.2 (dot product and half-precision maths); a phone whose processor is older (Cortex-A53 only) says "Transcription needs a newer phone", and records and plays as usual. The **Build** check on GitHub does all of this and makes the APKs.
 
 ## Credits
 
-Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
-
-- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT): transcription on the phone.
+- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0).
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 (MIT), through [whisper-rs](https://codeberg.org/tazz4843/whisper-rs) (Unlicense): transcription on the phone.
 - [FUTO's Whisper models](https://keyboard.futo.tech/voice-input-models) (Apache-2.0, fine-tuned from OpenAI's Whisper): downloaded from FUTO only when you choose one. None comes with the app.
-- [LAME](https://lame.sourceforge.io) 3.100 (LGPL-2.0): MP3 recording. Its source is in `app/src/main/cpp/lame`.
-- [Media3](https://github.com/androidx/media) (Apache-2.0): playing recordings, speed and skip silence.
-
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
+- [LAME](https://lame.sourceforge.io) (LGPL), through mp3lame-encoder (LGPL-3.0): MP3 recording.
+- [symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading sound files.
+- ndk, jiff, serde_json, zip, flate2, sha2, ureq and rustls (MIT or Apache-2.0), and zxing-android-embedded (Apache-2.0) for scanning codes.
 
 ## Privacy
 
