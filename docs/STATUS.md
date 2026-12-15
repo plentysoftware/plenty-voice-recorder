@@ -44,7 +44,12 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
 - **Transcription on the oldest 64-bit phones:** built as suggested: arm64's whisper.cpp for ARMv8.2 (dot product,
   half precision), and phones with only Cortex-A53 cores (no `asimddp`/`asimdhp` in `/proc/cpuinfo`) say
   "Transcription needs a newer phone" (Settings › Transcription, New recording, Transcribe); recording and playing
-  are untouched. 32-bit phones and the emulator get the plain build. Go, or keep the plain build everywhere.
+  are untouched. The emulator gets the plain build. Go, or keep the plain build everywhere.
+- **Transcription on 32-bit phones (new, part A):** whisper-rs's bindings can't be made for 32-bit ARM under
+  cargo-ndk yet (bindgen asks the NDK for an unversioned target and falls back to 64-bit bindings), so the 32-bit APK
+  has no whisper.cpp and says "Transcription needs a newer phone"; 0.20.3 transcribed there. Suggested: fix it in
+  Plenty Core's `plenty-transcribe` (bindings made with the versioned target, `armv7a-linux-androideabi26`) before
+  the release, checked by Check's native job for armeabi-v7a.
 
 ## For the Plenty Core chat
 
