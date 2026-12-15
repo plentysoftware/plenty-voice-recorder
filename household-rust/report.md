@@ -20,8 +20,8 @@ None.
   - Encrypted link, On: did nothing on screen
 - `008.png` normal: Settings › Plenty Connect › Voice recordings (switched)
   - Voice recordings: switched on, then back
-- `009.png` normal: Settings › Plenty Connect › plenty_sync_settings (switched)
-  - plenty_sync_settings: switched on, then back
+- `009.png` normal: Settings › Plenty Connect › Settings (switched)
+  - Settings: switched on, then back
 - `010.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
 - `011.png` normal: Settings › Other ways to sync › Sync with another device, Off
@@ -110,7 +110,7 @@ None.
 - `044.png` normal: Settings › Transcription › English-244, Download · 264 MB (over the page)
   - English-244, Download · 264 MB: opened a dialog
   - Import a model file: opened another app or Android's own screen
-  - More models on FUTO's site: opened another app or Android's own screen
+  - More models on FUTO's site: did nothing on screen
 - `045.png` normal: Settings › Notifications
   - Notifications: opened Notifications
 - `046.png` normal: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
