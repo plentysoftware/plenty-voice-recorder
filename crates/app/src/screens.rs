@@ -745,6 +745,19 @@ fn author(phone: &dyn AppPhone) -> String {
         .unwrap_or_default()
 }
 
+/// The recording ended while its screen was open (Save from the notification or a widget, the phone stopping it):
+/// the screen goes back to where it came from, showing what was kept.
+pub(crate) fn live_over(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    phone.keep_screen_on(false);
+    let back = st.s.back_to;
+    if back == 10 && !st.s.open.is_empty() {
+        win.set_screen(10);
+    } else {
+        go_tab(win, st, phone, win.get_tab());
+    }
+    phone.widgets_changed();
+}
+
 fn saved(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let Some(s) = sound(phone) else { return };
     let (words, id, unnamed) = audio::save(s.as_ref(), &st.rec, &author(phone));
@@ -1413,6 +1426,7 @@ fn open_trim(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone) {
     }
     win.set_t_start(0.0);
     win.set_t_end(1.0);
+    win.set_t_at(waveform::fraction(audio::play_view().at, st.s.of));
     show_trim(win, st);
     win.set_screen(13);
 }

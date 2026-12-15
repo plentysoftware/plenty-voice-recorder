@@ -1456,7 +1456,8 @@ pub(crate) fn refresh(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone) {
         0 => screens::show_main(win, st, phone),
         1 => show_settings(win, st, phone),
         10 => screens::show_recording(win, st, phone),
-        12 => screens::show_live(win, st, phone),
+        12 if audio::live().on => screens::show_live(win, st, phone),
+        12 => screens::live_over(win, st, phone),
         _ => {}
     }
 }
