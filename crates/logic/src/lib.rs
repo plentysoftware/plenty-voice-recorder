@@ -14,10 +14,15 @@
     )
 )]
 
+pub mod bin;
 pub mod files;
 pub mod kept;
+pub mod models;
+pub mod player;
 pub mod session;
+pub mod state;
 pub mod takeover;
+pub mod transcribe;
 
 use std::path::Path;
 

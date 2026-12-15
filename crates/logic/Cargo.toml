@@ -1,15 +1,25 @@
 [package]
 name = "recorder-logic"
-description = "Plenty Voice Recorder's logic: what's kept (Plenty Core's store), the takeover of 0.20.3's folder into it, the sound files' moves, and the recording session (format, writer, marks, pauses, transcription's pieces, saving and discarding), tested on the computer through a Phone trait with a fake"
+description = "Plenty Voice Recorder's logic without screens: what's kept (Plenty Core's store), the takeover of 0.20.3's folder, the changes people make (with the bin and Undo), the recording session, the player (speed with the pitch kept, skip silence), transcription's runner on the queue, the model downloads, Plenty Connect's round with audio in pieces, other-device and folder sync, Your data and Backups, all tested on the computer through traits with fakes"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+default = ["mp3"]
+# LAME (C) for MP3: on for the app; the computer's quick checks can leave it out (--no-default-features)
+mp3 = ["plenty-audio/mp3"]
+
 [dependencies]
 recorder = { path = "../recorder" }
 serde_json = { version = "1", features = ["preserve_order"] }
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
-plenty-audio = { path = "../../plenty-core/crates/plenty-audio", features = ["mp3"] }
+plenty-audio = { path = "../../plenty-core/crates/plenty-audio" }
+plenty-transcribe = { path = "../../plenty-core/crates/plenty-transcribe" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
 
 [dev-dependencies]
 tempfile = "3"

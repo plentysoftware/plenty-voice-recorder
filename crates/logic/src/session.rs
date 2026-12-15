@@ -9,6 +9,7 @@ use std::fs::File;
 use std::path::PathBuf;
 
 use plenty_audio::flac::FlacWriter;
+#[cfg(feature = "mp3")]
 use plenty_audio::mp3::Mp3Writer;
 use plenty_audio::peaks::Peaks;
 use plenty_audio::resample::Resampler;
@@ -57,7 +58,7 @@ pub struct Session {
     pub mic: String,
 }
 
-fn writer(
+pub(crate) fn writer(
     phone: &dyn Phone,
     path: &std::path::Path,
     spec: Spec,
@@ -67,9 +68,12 @@ fn writer(
     Ok(match spec.format {
         Format::Wav => Box::new(WavWriter::new(file()?, spec.rate, spec.channels).map_err(e)?),
         Format::Flac => Box::new(FlacWriter::new(file()?, spec.rate, spec.channels).map_err(e)?),
+        #[cfg(feature = "mp3")]
         Format::Mp3 => {
             Box::new(Mp3Writer::new(file()?, spec.rate, spec.channels, spec.bitrate()).map_err(e)?)
         }
+        #[cfg(not(feature = "mp3"))]
+        Format::Mp3 => return Err("MP3 isn't in this build".into()),
         Format::M4a | Format::ThreeGp => {
             phone.platform_writer(path, spec.format, spec.rate, spec.channels, spec.bitrate())?
         }
@@ -322,7 +326,11 @@ mod tests {
 
     #[test]
     fn record_mark_pause_save_in_each_format() {
-        for format in [Format::Wav, Format::Flac, Format::Mp3, Format::M4a] {
+        let mut formats = vec![Format::Wav, Format::Flac, Format::M4a];
+        if cfg!(feature = "mp3") {
+            formats.push(Format::Mp3);
+        }
+        for format in formats {
             let d = tempfile::tempdir().unwrap();
             let folders = Folders::new(d.path()).unwrap();
             let phone = Fake {
