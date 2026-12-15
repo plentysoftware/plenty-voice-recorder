@@ -199,6 +199,53 @@ impl SyncStore for RecordsForDevices<'_> {
     }
 }
 
+/// Voice Recorder's side of one sync with your other devices and the folder (Plenty Core's runner), away from the
+/// screen. Gives back what the runner did and the recordings another device deleted.
+#[allow(clippy::too_many_arguments)]
+pub fn run<'f>(
+    rec: &Mutex<Rec>,
+    now: i64,
+    new_id: &(dyn Fn() -> String + Send + Sync),
+    keep: &plenty_sync::phone::keep::Keep,
+    nearby: &dyn plenty_sync::phone::runner::Nearby,
+    open_folder: &dyn Fn(&str) -> Option<Box<dyn plenty_sync::phone::folder::Folder + 'f>>,
+    backup_password: &dyn Fn() -> Option<String>,
+    name: &str,
+    listen_ms: i64,
+    manual: bool,
+) -> (plenty_sync::phone::runner::Ran, bool, Vec<String>) {
+    use plenty_sync::phone::runner::{self, App};
+    let store = RecordsForDevices::new(rec, now, new_id);
+    let app = App {
+        app: APP,
+        name,
+        collections: vec![COLLECTION.to_string()],
+        store: &store,
+        phone: true,
+        folder: true,
+        files: true,
+    };
+    let clock = || {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| i64::try_from(d.as_millis()).unwrap_or(now))
+            .unwrap_or(now)
+    };
+    let ran = runner::run(
+        keep,
+        &app,
+        nearby,
+        open_folder,
+        backup_password,
+        listen_ms,
+        manual,
+        &clock,
+    );
+    let changed = ran.changed > 0 || store.did_change();
+    let deleted = std::mem::take(&mut *store.deleted.lock().unwrap_or_else(|e| e.into_inner()));
+    (ran, changed, deleted)
+}
+
 /// A sound that's here under one recording, copied for the others waiting for it.
 fn place_sound(rec: &mut Rec, sha: &str, src: &str) {
     let Some(from) = rec.folders.sound(src) else {

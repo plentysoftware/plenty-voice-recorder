@@ -24,8 +24,8 @@ pub enum Done {
     NoModel,
     /// The model wouldn't load: its words.
     WontLoad(String),
-    /// A piece of this recording was written down (its lines are in the library).
-    Wrote(String),
+    /// A piece of this recording was written down: its lines, for [`apply`].
+    Wrote(String, Vec<Line>),
     /// A piece was dropped (its recording is gone) or stopped part of the way.
     Nothing,
 }
@@ -33,7 +33,7 @@ pub enum Done {
 /// The worker.
 pub struct Transcriber<E: Engine> {
     /// The queue on disk.
-    pub queue: Queue,
+    pub queue: std::sync::Arc<Queue>,
     runner: Runner<E>,
 }
 
@@ -49,7 +49,7 @@ impl<E: Engine> Transcriber<E> {
     /// The worker over the queue in `files/transcribe`, with `threads` for the model (cores − 1, 1 to 4).
     pub fn new(files: &Path, engine: E, threads: usize) -> std::io::Result<Transcriber<E>> {
         Ok(Transcriber {
-            queue: Queue::new(&files.join(plenty_transcribe::queue::DIR))?,
+            queue: std::sync::Arc::new(Queue::new(&files.join(plenty_transcribe::queue::DIR))?),
             runner: Runner::new(engine, i32::try_from(threads).unwrap_or(1)),
         })
     }
@@ -116,32 +116,41 @@ impl<E: Engine> Transcriber<E> {
         self.runner.model_changed();
     }
 
-    /// Does the next piece; its lines go into `lib` (cleaned, in the recording's time).
-    pub fn step(&mut self, lib: &mut Library, model: Option<&ModelChoice>) -> Done {
-        let known = |qid: &str| recording_of(lib, qid).is_some();
-        match self.runner.step(&self.queue, model, &known) {
+    /// Does the next piece (`known` says whether a recording is still there, by its id). The library isn't held
+    /// while the model reads: the lines come back for [`apply`].
+    pub fn step(&mut self, known: &dyn Fn(&str) -> Option<String>, model: Option<&ModelChoice>) -> Done {
+        let k = |qid: &str| known(qid).is_some();
+        match self.runner.step(&self.queue, model, &k) {
             Step::Idle => Done::Idle,
             Step::NoModel => Done::NoModel,
             Step::WontLoad(e) => Done::WontLoad(e),
             Step::Dropped(_) | Step::Stopped => Done::Nothing,
             Step::Lines(qid, segments) => {
-                let Some(id) = recording_of(lib, &qid).map(str::to_string) else {
+                let Some(id) = known(&qid) else {
                     return Done::Nothing;
                 };
                 let lines: Vec<Line> = segments
                     .into_iter()
                     .filter_map(|s| {
                         let text = clean(&s.text);
-                        (!text.is_empty())
-                            .then(|| Line::new(s.start_ms as i64, s.end_ms as i64, &text))
+                        (!text.is_empty()).then(|| Line::new(s.start_ms as i64, s.end_ms as i64, &text))
                     })
                     .collect();
-                if !lines.is_empty() {
-                    lib.add_lines(&id, &lines);
-                }
-                Done::Wrote(id)
+                Done::Wrote(id, lines)
             }
         }
+    }
+}
+
+/// The recording a queue id is, in `lib`.
+pub fn known_in(lib: &Library, qid: &str) -> Option<String> {
+    recording_of(lib, qid).map(str::to_string)
+}
+
+/// Puts a piece's lines into its recording's transcript.
+pub fn apply(lib: &mut Library, id: &str, lines: &[Line]) {
+    if !lines.is_empty() {
+        lib.add_lines(id, lines);
     }
 }
 
@@ -201,16 +210,17 @@ mod tests {
         let n = t.queue_recording(&mut src, "a-1", 1).unwrap();
         assert!(n >= 2, "{n} pieces");
         assert_eq!(t.pending("a-1"), n);
-        assert_eq!(t.step(&mut lib, None), Done::NoModel);
+        assert_eq!(t.step(&|q| known_in(&lib, q), None), Done::NoModel);
         let model = ModelChoice {
             file: d.path().join("english-74.bin"),
             quick: true,
         };
         let mut wrote = 0;
         loop {
-            match t.step(&mut lib, Some(&model)) {
-                Done::Wrote(id) => {
+            match t.step(&|q| known_in(&lib, q), Some(&model)) {
+                Done::Wrote(id, lines) => {
                     assert_eq!(id, "a-1");
+                    apply(&mut lib, &id, &lines);
                     wrote += 1;
                 }
                 Done::Idle => break,
@@ -241,7 +251,7 @@ mod tests {
             quick: false,
         };
         assert_eq!(
-            t.step(&mut lib, Some(&model)),
+            t.step(&|q| known_in(&lib, q), Some(&model)),
             Done::Nothing,
             "its recording isn't there"
         );
@@ -255,6 +265,6 @@ mod tests {
         lib.put(Recording::new("b", "B", "b.wav", "wav", 30, 9, 10));
         let mut src = MemorySource::new(44_100, 1, talk(30));
         t.queue_recording(&mut src, "b", 5).unwrap();
-        assert_eq!(t.step(&mut lib, Some(&bad)), Done::WontLoad("won't".into()));
+        assert_eq!(t.step(&|q| known_in(&lib, q), Some(&bad)), Done::WontLoad("won't".into()));
     }
 }
