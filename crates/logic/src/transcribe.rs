@@ -118,7 +118,11 @@ impl<E: Engine> Transcriber<E> {
 
     /// Does the next piece (`known` says whether a recording is still there, by its id). The library isn't held
     /// while the model reads: the lines come back for [`apply`].
-    pub fn step(&mut self, known: &dyn Fn(&str) -> Option<String>, model: Option<&ModelChoice>) -> Done {
+    pub fn step(
+        &mut self,
+        known: &dyn Fn(&str) -> Option<String>,
+        model: Option<&ModelChoice>,
+    ) -> Done {
         let k = |qid: &str| known(qid).is_some();
         match self.runner.step(&self.queue, model, &k) {
             Step::Idle => Done::Idle,
@@ -133,7 +137,8 @@ impl<E: Engine> Transcriber<E> {
                     .into_iter()
                     .filter_map(|s| {
                         let text = clean(&s.text);
-                        (!text.is_empty()).then(|| Line::new(s.start_ms as i64, s.end_ms as i64, &text))
+                        (!text.is_empty())
+                            .then(|| Line::new(s.start_ms as i64, s.end_ms as i64, &text))
                     })
                     .collect();
                 Done::Wrote(id, lines)
@@ -265,6 +270,9 @@ mod tests {
         lib.put(Recording::new("b", "B", "b.wav", "wav", 30, 9, 10));
         let mut src = MemorySource::new(44_100, 1, talk(30));
         t.queue_recording(&mut src, "b", 5).unwrap();
-        assert_eq!(t.step(&|q| known_in(&lib, q), Some(&bad)), Done::WontLoad("won't".into()));
+        assert_eq!(
+            t.step(&|q| known_in(&lib, q), Some(&bad)),
+            Done::WontLoad("won't".into())
+        );
     }
 }
