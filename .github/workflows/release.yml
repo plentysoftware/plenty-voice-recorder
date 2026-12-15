@@ -69,14 +69,14 @@ jobs:
         run: |
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release
-      - name: The app's library for 32-bit phones and the emulator (whisper.cpp's plain build on the emulator; none on 32-bit phones)
+      - name: The app's library for 32-bit phones and the emulator (whisper.cpp's plain build, NEON on 32-bit phones)
         working-directory: crates/app
         env:
           GGML_NATIVE: "OFF"
         run: |
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          # 32-bit phones are built without whisper.cpp (its bindings can't yet be made for 32-bit ARM here)
-          cargo ndk --platform 26 -t armeabi-v7a -t x86_64 -o jniLibs build --release
+          # 32-bit ARM through Plenty Core's android-bindgen.sh: whisper-rs's bindings made for it (the versioned target)
+          ../../plenty-core/tools/android-bindgen.sh cargo ndk --platform 26 -t armeabi-v7a -t x86_64 -o jniLibs build --release
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - name: Signing key
         env:

@@ -30,10 +30,7 @@ slint = { path = "/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/
 recorder-logic = { path = "../logic", features = ["mp3"] }
 plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
 rustix = { version = "1", default-features = false, features = ["std", "fs"] }
-
-# whisper.cpp on 64-bit phones (and the emulator): its bindings can't yet be made for 32-bit ARM under cargo-ndk
-# (STATUS: 32-bit phones say "Transcription needs a newer phone")
-[target.'cfg(all(target_os = "android", target_pointer_width = "64"))'.dependencies]
+# whisper.cpp on every phone and the emulator (32-bit ARM built through plenty-core/tools/android-bindgen.sh)
 plenty-transcribe = { path = "../../plenty-core/crates/plenty-transcribe", features = ["whisper"] }
 
 [build-dependencies]
