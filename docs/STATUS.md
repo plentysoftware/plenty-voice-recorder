@@ -16,9 +16,92 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
   Range, Plenty Connect's round with the sound in pieces, other-device and folder sync, Your data, the backup);
   `crates/app` (every screen of the handover, Settings' own pages, the three widgets, the tile, the shortcuts);
   `android/` with 0.20.3's names; Build (three debug APKs, whisper.cpp and LAME built on GitHub) and Release.
-- **Part B (the Pixel) checks first:** speed with the pitch kept (0.75×, 1.25×, 1.5×, 2×) and skip silence by ear;
-  transcription speed with English-39 and English-74 (ARMv8.2 build); recording with the screen off for five minutes,
-  a call, the app swiped away; every format at 16 and 44.1 kHz; the takeover over a 0.20.3 folder; the widgets.
+- **Part B (16 Dec, the Pixel 9a, done; debug APK 0.21.0 from Build 49586885543):** below.
+
+### Part B: checked on the Pixel 9a (arm64 debug build, installed fresh each time)
+
+- **Screens and Settings (1):** every screen drew (Recordings, Starred, Sort, search, selecting, New recording, the
+  recording, a recording, Trim or cut, the bin) and all 17 Settings pages (Plenty Connect, Other ways to sync, Your
+  data, Backups, Recycle bin, Recording, Transcription, Notifications, Permissions, Make it yours, Accessibility,
+  Language and region, Format, Privacy and security, Help, Send feedback, About). Back (system and the arrow) goes
+  one step everywhere, tabs included. Help opens the repo page (in Declan's GitHub app), Send feedback the mail
+  chooser, Plenty Software the website. About: **App version 0.21.0, Core version 0.20.0**.
+- **Live recording (2), 3 to 17 seconds each, deleted at once (the bin emptied too):** FLAC (48 kHz mono, 17.4 s, clean
+  decode), M4A (AAC 128 kb/s, 3.3 s), WAV (48 kHz, 4.04 s), MP3 (128 kb/s, 4.08 s), 3GP (AMR-WB 16 kHz, 3.1 s): each
+  saved, showed in the list with its length, decoded clean with ffmpeg. The live waveform draws and the time counts;
+  a saved recording's waveform draws with its mark. Nothing was played back or transcribed.
+- **Playback (3), test audio (a 15 s tone with two 3 s silences; 24.75 s of espeak and flite speech with two 3 s
+  silences):** the sound ran for 20.02 s at 0.75x (expected 20.0), 15.05 s at 1x (15.0), 12.03 s at 1.25x (12.0),
+  10.05 s at 1.5x (10.0), 7.56 s at 2x (7.5). The place on the card tracks the real time times the speed within
+  about 0.3 s (1.5x: 0:01, 0:03, 0:05, 0:07, 0:09, 0:11 at +1.7, 2.9, 4.1, 5.3, 6.4, 7.7 s; 2x: 0:02 to 0:14 over
+  7.7 s). Skip silence at 1x: the tone played in 9.26 s (6 s of silence skipped, 0.26 s of it kept), the place jumps
+  over each silence and ends at 0:15; after 7.5 s it was at 0:13 and Back 10 seconds went to 0:03; plain Back 10
+  seconds from 0:12 went to 0:02. Tapping the waveform seeks (0:07 for a tap at 7 s). **Pitch and the sound itself
+  can't be heard from here: a listen by ear (pitch kept at 0.75x and 2x, skip silence not clipping words) is
+  still Declan's.** The decoded output can't be captured off the phone, so it wasn't compared with the input.
+- **Transcription (4), English-39 (44 MB, SHA-256 4b5480aa... matches the pinned one, downloaded in under 4 s):**
+  24.75 s of speech (two sentences by espeak, one by flite, with 3 s silences) transcribed in about 3.2 s with the
+  model already loaded (3 to 5 s with the first load), about 7 times faster than real time. Words: "Plenty of
+  people like to record their voice." exact (twice); flite's sentence 12 of 16 words right ("Four score and ... brought
+  forth" came out "For Skoram ... wrote forth"); espeak's fox sentence is mangled (the tiny model on a robot voice).
+  All four formats (WAV, MP3, M4A, 3GP) and FLAC import and decode (24 s and 15 s as made).
+- **Markers, trim and cut (5):** Mark at 0:07 adds a marker; cutting 5.9 to 8.9 from the 15 s tone left 12.01 s
+  (WAV 1,059,326 bytes) and the markers moved (4.0 stayed, 10.0 became 7.0); cutting 2.3 to 11.4 from the speech
+  took out the second transcript line and ended the first at the cut; Trim and Replace made a 5.14 s file and put the
+  original in the bin with its sound. 
+- **Takeover (6):** a 0.20.3-shaped folder (recordings.json with two recordings, a marker pair and a transcript; two
+  WAVs; plenty_recycle_bin.json with a recording and its mp3; shared_prefs with FLAC, 48 kHz, 1.5x) placed before first
+  open: two recordings with their marks, transcript and star, the bin entry (29 days left), FLAC and 48 kHz and the 1.5x
+  speed kept; Bring it back returned the recording with its sound; the old files (recordings.json, the bin file,
+  the sounds, the settings XML) are byte for byte the same afterwards (SHA-256). A bin entry older than 30 days is
+  purged on open, as it should be. No imported model was in the test folder (the model-names takeover is covered by
+  part A's tests only).
+- **Notification buttons (7):** the three buttons are broadcasts to the app's own receiver, so they were sent as the
+  app (`run-as ... am broadcast`) while a 3 to 27 s recording ran: Mark (the button showed Mark (1), the mark is in
+  the saved file), Pause ("Paused", the time stopped at 0:13 for 3 s), Carry on, Save (saved, 27.5 s, the service and
+  the microphone stopped, the notification went). Not pressed by finger in the shade: the shade wasn't opened.
+
+### Fixed in part B (Plenty Core `recorder-core` 70044142, Check green; the app on `rust`)
+
+1. **The microphone's sound never reached Rust: every recording was empty** (`UnsatisfiedLinkError` on
+   `PlentyRecorder.pcm`: NativeActivity's load of the library isn't seen by the class loader). Plenty Core:
+   `PlentyRecorder` loads the library (`PlentyRust.load`) in `startMic` and `onStartCommand`. Affects all ABIs.
+2. **Play did nothing after a speed change at the end of a recording** (the player was "at the end but not ended").
+   Play at the end (or within 0.1 s of it) now starts from the start.
+3. **The list's player card froze** (place and button never moved while playing): its Play didn't show playing, so the
+   250 ms tick never started.
+4. **A long transcript line ran off the screen and over the times** (it didn't wrap): wraps now.
+5. **Saving from the notification (or a widget) left the recording screen showing a recording**: it now goes back to
+   the list when the recording has ended.
+6. **Trim or cut: a tap on the waveform grabbed the nearest handle**, so "Tap the waveform to move where it plays from,
+   then Start here / End here" couldn't work, and the playhead wasn't drawn. A press at a handle (28 px) still takes
+   it; anywhere else seeks, and the playhead is drawn (Plenty Core `Waveform`).
+7. **Transcript lines ended at whisper's 30 s window** (8.05 s to 38.05 s in a 24 s recording): a line now ends with
+   its piece (Plenty Core `plenty-transcribe`).
+
+### Not checked, and why
+
+- **Recording with the screen off, with a call, with the app swiped away, or on Bluetooth:** the microphone is private,
+  the screen mustn't be turned off, and no call can be made or received from here. Part A's tests and the foreground
+  service type are all there is. Still Declan's.
+- **Live transcription while recording** (private; also needs a speech model), recording at 16 and 44.1 kHz and stereo
+  (48 kHz mono only), the other two models (English-74 and -244; only English-39 was tried), the ARMv8.2 build on an
+  older phone (the Pixel 9a has the instructions, so the plain/old-phone path can't be reached).
+- **The three widgets and the Quick Settings tile** (not on the list, and they need the home screen and Quick Settings,
+  which mustn't be touched), Plenty Connect, other-device and folder sync, backups, export and import (no server or
+  second device).
+- **Listening** (speed with the pitch kept, skip silence by ear, sound quality of MP3/M4A) is Declan's by ear.
+
+### Things the next helpers should know
+
+- The 32-bit APK still has no transcription (held item above); the recording fix in Core covers its microphone too
+  (same Java class). The 32-bit APK wasn't installed (the Pixel is 64-bit).
+- For the tablet layout: a `Text` with `wrap` directly inside a `Rectangle` doesn't get the Rectangle's width (it
+  ran off the screen in the transcript); put it in a layout. `Lines` in `recorder.slint` is the fixed example. The
+  list footer counts all recordings even on Starred or in a search ("2 recordings" with one shown): 0.20.3's rule,
+  left as is. uiautomator's text for the player card ("At 0:15 of 0:15") doesn't update while playing (AccessKit
+  label); worth a look in the accessibility pass.
+- Old workflows (`screens.yml`, `household.yml`): untouched.
 
 ## Decisions made for Declan
 
@@ -39,6 +122,11 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
 - 15 Dec (part A): backups are the app's zip (with the sound) written whole, then locked with the backup password as
   it's copied into the backup folder; the copy on Plenty Connect isn't offered (with sound it's rarely under 8 MB).
 
+- 16 Dec (part B, people may notice): **Trim or cut's waveform: a tap seeks, a press at a handle drags it** (the
+  handover's hint said so; before, any tap moved a handle). **A transcript line starts at its piece's start** (0.20.3's
+  rule: up to about 2 s before the first word after a long pause; the first line is right) and ends with it.
+- 16 Dec (part B): the **footer count stays 0.20.3's** (all recordings, also on Starred).
+
 ## Held (waiting for Declan's go)
 
 - **Transcription on the oldest 64-bit phones:** built as suggested: arm64's whisper.cpp for ARMv8.2 (dot product,
@@ -56,6 +144,10 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
 - `recorder-core` (not merged, not released): part 1's sound pieces and part A's screen pieces (UI-CHANGES.md);
   0.20.0 (Plants) merged in; sample screens 25–26 Plants, 27 Voice Recorder (Camera takes the next free). Release
   with Voice Recorder after part B.
+- **Part B (16 Dec): `recorder-core` is now at 7004414 (Check green)**, three commits on 3f2ea36: `PlentyRecorder` loads the
+  app's Rust library before the microphone starts (951c853: without it no sound reached Rust, in any app that uses the
+  recorder service); `Waveform` in handles mode seeks on a tap away from a handle and draws the playhead; and
+  `plenty-transcribe`'s lines end with their piece. Not merged, not released.
 
 ## For the Plenty Connect chat
 

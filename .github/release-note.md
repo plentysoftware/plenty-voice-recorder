@@ -12,3 +12,5 @@ New:
 - Save just the recordings you pick to a folder.
 - Deleting goes straight to the recycle bin with Undo.
 - The family's Settings, recycle bin, Make it yours, Notifications (each kind can be turned off) and About.
+- Trim or cut: tap the waveform to choose where it plays from, then Start here or End here; the transcript and markers move with the sound.
+- Transcribing is quick: about 25 seconds of speech in about 3 seconds on a Pixel 9a with the smallest English model.
