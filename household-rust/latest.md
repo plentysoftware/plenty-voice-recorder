@@ -1,133 +1,140 @@
-# household-rust: success
+# household-rust: failure
 
-- commit: be28efe7cfbd14688b8107e0f4ab312fd568035f
+- commit: fcb83c4f3bd8df26bf237cbabeec8dfe436767bf
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49622581467
-- time: 2026-12-15T19:32:41Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49630312175
+- time: 2026-12-15T19:46:47Z
 
 ## Errors
 ```
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'plenty-voice-recorder'.
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.4.10.
+     Required by:
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 1m 21s
-     Copying libraries to /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :app:parseDebugLocalResources
-> Task :app:javaPreCompileDebug
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
+         > Could not resolve com.google.code.gson:gson:2.11.0.
+            > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
+               > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom'.
+                  > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.ow2.asm:asm:9.9.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:gradle-api:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.lint:lint-typedef-remover:32.5.1
+      > Could not resolve org.ow2.asm:asm:9.9.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdklib:32.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:crash:32.5.1
+      > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve commons-io:commons-io:2.16.1.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > androidx.databinding:databinding-compiler-common:9.5.1
+      > Could not resolve commons-io:commons-io:2.16.1.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.ow2.asm:asm-analysis:9.9.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+      > Could not resolve org.ow2.asm:asm-analysis:9.9.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.ow2.asm:asm-commons:9.9.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1
+      > Could not resolve org.ow2.asm:asm-commons:9.9.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.ow2.asm:asm-util:9.9.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+      > Could not resolve org.ow2.asm:asm-util:9.9.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.glassfish.jaxb:jaxb-runtime:2.3.2.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdk-common:32.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdklib:32.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:repository:32.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > androidx.databinding:databinding-compiler-common:9.5.1
+      > Could not resolve org.glassfish.jaxb:jaxb-runtime:2.3.2.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+      > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+      > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.ddms:ddmlib:32.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdk-common:32.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:aaptcompiler:9.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:builder:9.5.1 > com.android.tools.analytics-library:tracker:32.5.1
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:aapt2-proto:9.5.1-16666295
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:shared:32.5.1 > com.android.tools.analytics-library:protos:32.5.1
+      > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+      > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve com.google.crypto.tink:tink:1.7.0.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+      > Could not resolve com.google.crypto.tink:tink:1.7.0.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+               > Received status code 429 from server: Too Many Requests
+   > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
+     Required by:
+         buildscript of root project 'plenty-voice-recorder' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
+      > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.2.0.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom'.
+               > Received status code 429 from server: Too Many Requests
+> There are 34 more failures with identical causes.
 
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeLibDexDebug
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugResources
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugJniLibFolders
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :app:processDebugManifestForPackage
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeDebugNativeLibs
-> Task :app:mergeExtDexDebug
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_voice_recorder.so. Run with --info option to learn more.
-
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797361663417.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 55s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-79 screenshots, 0 problems: out/report.md
+BUILD FAILED in 11s
 ```
