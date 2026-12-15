@@ -566,11 +566,7 @@ pub fn online() -> Vec<Row> {
 pub fn kinds(send_recordings: bool, send_settings: bool) -> Vec<(String, String, bool)> {
     vec![
         ("recordings".into(), w("rec_sync_kind"), send_recordings),
-        (
-            "settings".into(),
-            w("rec_sync_settings"),
-            send_settings,
-        ),
+        ("settings".into(), w("rec_sync_settings"), send_settings),
     ]
 }
 
