@@ -16,16 +16,22 @@ failed=0
 while read -r bin; do
   [ -n "$bin" ] || continue
   name=$(basename "$bin")
-  adb push "$bin" "$d/$name" > /dev/null || { echo "- $name: couldn't be copied" >> device-tests.log; failed=1; continue; }
+  adb push "$bin" "$d/$name" > /dev/null < /dev/null || { echo "- $name: couldn't be copied" >> device-tests.log; failed=1; continue; }
   {
     echo "### $name"
     echo '```'
   } >> device-tests.log
-  adb shell "cd $d && chmod 755 ./$name && TMPDIR=$d/tmp LD_LIBRARY_PATH=$d PLENTY_WHISPER_MODEL=$d/english-39.bin PLENTY_WHISPER_CLIP=$d/jfk.wav ./$name --test-threads=1 --nocapture; echo \"exit \$?\"" > out.txt 2>&1
+  # adb reads standard input: without </dev/null it would eat the rest of the list. Tried twice: a just-started
+  # emulator sometimes can't start the shell ("fork failed")
+  for try in 1 2; do
+    adb shell "cd $d && chmod 755 ./$name && TMPDIR=$d/tmp LD_LIBRARY_PATH=$d PLENTY_WHISPER_MODEL=$d/english-39.bin PLENTY_WHISPER_CLIP=$d/jfk.wav ./$name --test-threads=1 --nocapture; echo \"exit \$?\"" > out.txt 2>&1 < /dev/null
+    grep -q "fork failed" out.txt || break
+    sleep 10
+  done
   cat out.txt >> device-tests.log
   echo '```' >> device-tests.log
   # adb shell doesn't pass the program's exit status on every Android: the program says it
   grep -q "^exit 0" out.txt || { echo "- FAILED: $name" >> device-tests.log; failed=1; }
-  adb shell "rm -f $d/$name"
+  adb shell "rm -f $d/$name" < /dev/null
 done < "$list"
 exit $failed
