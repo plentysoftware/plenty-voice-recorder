@@ -1,16 +1,17 @@
-# household-rust: success
+# household-rust: cancelled
 
-- commit: 6dbf0889bbf9030c77f74f92d7d752f4dad36785
+- commit: 69948321659052fca0ad38ccbbfed356030bcfa3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49605453010
-- time: 2026-12-15T18:08:17Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49612341273
+- time: 2026-12-15T18:18:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 1m 30s
+   Compiling plenty-backup v0.20.0 (/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-core/crates/plenty-backup)
+    Finished `release` profile [optimized] target(s) in 1m 01s
      Copying libraries to /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -25,10 +26,10 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :app:javaPreCompileDebug
 > Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :shell:parseDebugLocalResources
 > Task :shell:mergeDebugAssets
 > Task :app:parseDebugLocalResources
@@ -52,22 +53,22 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
+> Task :shell:writeDebugAarMetadata
 > Task :app:compileDebugNavigationResources
+> Task :app:checkDebugAarMetadata
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
 > Task :app:mergeLibDexDebug
 > Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
+> Task :app:mergeDebugResources
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
-> Task :app:mergeDebugResources
+> Task :shell:compileDebugLibraryResources
 > Task :app:mergeDebugJniLibFolders
 
 > Task :app:processDebugMainManifest
@@ -85,7 +86,6 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:processDebugManifestForPackage
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeExtDexDebug
-> Task :app:mergeDebugNativeLibs
 > Task :app:processDebugResources
 > Task :app:validateSigningDebug
 > Task :app:dexBuilderDebug
@@ -94,16 +94,8 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:writeDebugSigningConfigVersions
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:checkDebugAarMetadata
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_voice_recorder.so. Run with --info option to learn more.
-
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
+> Task :app:mergeDebugNativeLibs
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
@@ -111,12 +103,21 @@ There are no .so files available to package in the APK for armeabi-v7a.
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 > Task :shell:syncDebugLibJars
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_voice_recorder.so. Run with --info option to learn more.
+
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797356613483.json
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797358577537.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/build/reports/problems/problems-report.html
 
@@ -126,8 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 11s
+BUILD SUCCESSFUL in 52s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-79 screenshots, 0 problems: out/report.md
 ```
