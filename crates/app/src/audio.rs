@@ -22,8 +22,8 @@ use recorder_logic::transcribe::{apply, known_in, Done, Transcriber};
 use crate::kept::{lock, refresh_ui};
 use crate::{fill, w};
 
-/// The speaker.
-pub trait Speaker: Send {
+/// The speaker (made and used on the player's own thread).
+pub trait Speaker {
     /// Writes sound (blocks up to `wait`); how many samples went.
     fn write(&self, pcm: &[i16], wait: Duration) -> Result<usize, String>;
     /// Starts it.
@@ -208,6 +208,8 @@ struct Live {
     since: i64,
     paused_at: i64,
     bluetooth: Option<i32>,
+    /// Lines written down while it's still being made (it isn't in the library until it's saved).
+    lines: Vec<recorder::transcript::Line>,
 }
 
 static LIVE: Mutex<Option<Live>> = Mutex::new(None);
@@ -236,6 +238,8 @@ pub struct LiveView {
     pub since: i64,
     /// The name typed.
     pub name: String,
+    /// The transcript so far.
+    pub lines: Vec<recorder::transcript::Line>,
 }
 
 /// The recording now.
@@ -257,6 +261,7 @@ pub fn live() -> LiveView {
                 x.since
             },
             name: x.session.name.clone(),
+            lines: x.lines.clone(),
         },
         None => LiveView::default(),
     }
@@ -349,6 +354,7 @@ pub fn start(
         since: now,
         paused_at: 0,
         bluetooth: mic.1.then_some(mic.0),
+        lines: Vec::new(),
     });
     let q = queue(&files);
     let s2 = sound.clone();
@@ -485,6 +491,7 @@ pub fn save(sound: &dyn Sound, rec: &Mutex<Rec>, author: &str) -> (String, Optio
         return (String::new(), None, false);
     };
     let typed = !l.session.name.trim().is_empty();
+    let early = l.lines.clone();
     let phone = LogicPhone(sound);
     let mut r = lock(rec);
     let word = w("rec_recording_word");
@@ -492,6 +499,7 @@ pub fn save(sound: &dyn Sound, rec: &Mutex<Rec>, author: &str) -> (String, Optio
     let now = sound.now();
     match saved {
         Ok(Some((recording, last))) => {
+            apply(&mut r.lib, &recording.id, &early);
             let _ = r.save(now);
             if let (Some(p), Some(q)) = (last, queue(&r.files)) {
                 let _ = q.add(now_us(sound), &recording.id, p.start_ms, &p.samples);
@@ -666,7 +674,14 @@ pub fn start_worker(sound: Arc<dyn Sound>, rec: Arc<Mutex<Rec>>, can_transcribe:
                 )
             };
             let rec2 = rec.clone();
-            let known = move |q: &str| known_in(&lock(&rec2).lib, q);
+            let known = move |q: &str| {
+                known_in(&lock(&rec2).lib, q).or_else(|| {
+                    lock(&LIVE)
+                        .as_ref()
+                        .map(|x| x.session.id.clone())
+                        .filter(|id| plenty_transcribe::queue::safe_id(id) == q)
+                })
+            };
             let left = t.waiting();
             if left > 0 && on && !recording() {
                 sound.transcribing(Some(left));
@@ -675,6 +690,15 @@ pub fn start_worker(sound: Arc<dyn Sound>, rec: Arc<Mutex<Rec>>, can_transcribe:
             let done = t.step(&known, model.as_ref());
             match &done {
                 Done::Wrote(id, lines) => {
+                    {
+                        let mut l = lock(&LIVE);
+                        if let Some(x) = l.as_mut().filter(|x| x.session.id == *id) {
+                            x.lines = recorder::transcript::append(&x.lines, lines);
+                            drop(l);
+                            refresh_ui();
+                            continue;
+                        }
+                    }
                     let mut r = lock(&rec);
                     apply(&mut r.lib, id, lines);
                     let now = sound.now();
