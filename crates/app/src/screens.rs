@@ -1668,6 +1668,10 @@ pub(crate) fn wire(win: &RecorderWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn Ap
         if let Some(s) = phone.sound() {
             audio::toggle(&s);
         }
+        // shows it playing, which also starts the tick that moves the place (the card froze without this)
+        if let Ok(s) = st.try_borrow() {
+            show_player_card(&win, &s);
+        }
     });
     on!(win, st, phone, on_pl_speed_tapped, || {
         let s = st_mut!(st);
