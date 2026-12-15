@@ -1,8 +1,11 @@
 name: Device
-# The app's own checks on an Android emulator (app/src/androidTest): every format it records is written and read back
-# by Android, trimming and cutting, the native code, and transcription from start to finish with FUTO's English-39
-# model (downloaded here and put in the test's assets, never in the app). Runs on every push to main, or by hand.
-# The report goes to ci-results (folder "device").
+# The Rust app's own checks on an Android emulator (x86_64, Android 14): the engine's and the app logic's tests
+# (crates/recorder, crates/logic, LAME included) and Plenty Core's sound pieces' tests (plenty-audio with LAME,
+# plenty-transcribe with whisper.cpp), built for Android and run on the emulator; whisper.cpp writes down whisper.cpp's
+# JFK sample with FUTO's English-39 (pinned by SHA-256, downloaded here, never in the app), with the full window and
+# FUTO's quick one, as 0.20.3's Device check did. (Recording with the phone's microphone and M4A and 3GP through
+# Android's encoder need the app itself: the Pixel check covers those.) Runs on main, v* and checks-* branches, or by
+# hand. The report goes to ci-results (folder "device").
 on:
   workflow_dispatch:
   push:
@@ -18,40 +21,55 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@v4
+      # the engine, the logic and Plenty Core; no whisper.cpp submodule (whisper-rs brings its own)
+      - name: Plenty Core and plenty-apps
+        run: git submodule update --init --depth 1 plenty-core plenty-apps
+      - uses: Swatinem/rust-cache@v2
         with:
-          submodules: recursive
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: The model and a test recording, for the test only
+          key: device
+          workspaces: |
+            . -> target
+            plenty-core -> target
+      - name: Rust for Android, CMake and clang for whisper.cpp
         run: |
-          mkdir -p app/src/androidTest/assets
-          curl -fsSL --retry 3 -o app/src/androidTest/assets/english-39.bin https://keyboard.futo.org/voice-input-english-39.bin
-          cp app/src/main/cpp/whisper.cpp/samples/jfk.wav app/src/androidTest/assets/jfk.wav
-      - name: Build the app and its checks
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-linux-android
+          cargo install cargo-ndk --locked
+          sudo apt-get install -y -q cmake libclang-dev jq > /dev/null
+      - name: FUTO's English-39 (pinned by SHA-256) and the JFK sample, for the test only
+        run: |
+          mkdir -p "$RUNNER_TEMP/m"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/m/english-39.bin" https://keyboard.futo.org/voice-input-english-39.bin
+          echo "4b5480aa1b14a7efc5b578ef176510970a898049671c3cd237285b3e3f6bfbfc  $RUNNER_TEMP/m/english-39.bin" | sha256sum -c -
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/m/jfk.wav" https://raw.githubusercontent.com/ggml-org/whisper.cpp/96ec4d9823e9d0211944172da35f9f29134af990/samples/jfk.wav
+      - name: The tests, built for Android (x86_64, Android 8)
+        env:
+          GGML_NATIVE: "OFF"
         run: |
           set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossDebug :app:assembleFossDebugAndroidTest 2>&1 | tee build.log
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          json='select(.reason == "compiler-artifact" and .profile.test == true and .executable != null) | .executable'
+          cargo ndk --platform 26 -t x86_64 test --release -p recorder -p recorder-logic --no-run --message-format=json \
+            2> >(tee build.log >&2) | jq -r "$json" > tests.txt
+          (cd plenty-core && cargo ndk --platform 26 -t x86_64 test --release -p plenty-audio -p plenty-transcribe \
+            --features plenty-audio/mp3,plenty-transcribe/whisper --no-run --message-format=json \
+            2> >(tee -a ../build.log >&2) | jq -r "$json") >> tests.txt
+          cat tests.txt
+          echo "CXX_SHARED=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/libc++_shared.so" >> "$GITHUB_ENV"
       - name: Let the emulator use KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Run the checks
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Run them on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
-          profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: |
-            adb logcat -c || true
-            (adb logcat -v time RecDeviceTest:I TestRunner:I AndroidRuntime:E DEBUG:I '*:S' > logcat.txt &) ; ./gradlew --no-daemon :app:connectedFossDebugAndroidTest > gradle-tests.log 2>&1; rc=$?; cat gradle-tests.log >> build.log; sleep 2; exit $rc
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash tools/device-check.sh tests.txt "$CXX_SHARED" "$RUNNER_TEMP/m/english-39.bin" "$RUNNER_TEMP/m/jfk.wav"
       - name: Save the report
         if: always()
         env:
@@ -60,17 +78,11 @@ jobs:
           {
             echo "# Device checks"
             echo
-            for f in app/build/outputs/androidTest-results/connected/debug/flavors/foss/*.xml app/build/outputs/androidTest-results/connected/*/*.xml; do
-              [ -f "$f" ] || continue
-              grep -o '<testsuite [^>]*>' "$f"
-              grep -o '<testcase [^>]*>' "$f" | sed 's/^/- /'
-              grep -A3 '<failure' "$f" | head -60
-            done
+            grep -E "^- FAILED|^test result|^audio_ctx" device-tests.log 2>/dev/null
             echo
-            echo "## What the emulator said"
-            echo '```'
-            tail -200 logcat.txt 2>/dev/null
-            echo '```'
-          } > report.md 2>/dev/null
+            echo "## Every test"
+            echo
+            cat device-tests.log 2>/dev/null
+          } > report.md
           touch build.log
           bash plenty-apps/tools/publish_ci_result.sh device "${{ job.status }}" build.log report.md
