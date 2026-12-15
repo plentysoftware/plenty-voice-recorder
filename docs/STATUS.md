@@ -2,8 +2,7 @@
 
 ## Version
 
-Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritten in Rust on branch `rust` as
-**0.21.0** (VERSION_CODE 13; APKs 131, 132, 133), on Plenty Core's `recorder-core` (0.20.0 merged in).
+Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 13 (APKs 131, 132, 133), on **Plenty Core 0.21.0** (f316b3d, Voice Recorder's pieces released). Before it: 0.20.3 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
