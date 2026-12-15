@@ -213,8 +213,8 @@ None.
   - About: opened About
 - `091.png` tablet: Settings › About › App version, 0.21.0 (over the page)
   - App version, 0.21.0: changed the page
-- `092.png` tablet: Settings › About › Core version, 0.20.0 (over the page)
-  - Core version, 0.20.0: changed the page
+- `092.png` tablet: Settings › About › Core version, 0.21.0 (over the page)
+  - Core version, 0.21.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - Privacy: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
