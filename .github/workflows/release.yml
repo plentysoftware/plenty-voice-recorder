@@ -68,20 +68,14 @@ jobs:
           GGML_CPU_ARM_ARCH: armv8.2-a+dotprod+fp16
         run: |
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          SYSROOT="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
-          export BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android="--target=aarch64-linux-android26 --sysroot=$SYSROOT"
           cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release
-      - name: The app's library for 32-bit phones and the emulator (whisper.cpp's plain build)
+      - name: The app's library for 32-bit phones and the emulator (whisper.cpp's plain build on the emulator; none on 32-bit phones)
         working-directory: crates/app
         env:
           GGML_NATIVE: "OFF"
         run: |
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          # whisper-rs's bindgen needs the versioned target (the NDK refuses an unversioned one), or it falls back
-          # to 64-bit bindings that don't fit 32-bit phones
-          SYSROOT="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
-          export BINDGEN_EXTRA_CLANG_ARGS_armv7_linux_androideabi="--target=armv7a-linux-androideabi26 --sysroot=$SYSROOT"
-          export BINDGEN_EXTRA_CLANG_ARGS_x86_64_linux_android="--target=x86_64-linux-android26 --sysroot=$SYSROOT"
+          # 32-bit phones are built without whisper.cpp (its bindings can't yet be made for 32-bit ARM here)
           cargo ndk --platform 26 -t armeabi-v7a -t x86_64 -o jniLibs build --release
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - name: Signing key
