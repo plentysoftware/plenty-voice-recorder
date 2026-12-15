@@ -1,0 +1,19 @@
+[package]
+name = "recorder"
+description = "Plenty Voice Recorder's engine: recordings and their details in 0.20.3's shapes, names, formats and bit rates, transcripts and markers (with trim and cut), search, sort and grouping by day, merging, Plenty Connect's and other-device sync's records, the recycle bin, the app's own zip both ways and folder save and add, FUTO's models, settings and their rules, recovery, the takeover of 0.20.3's files, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# the pure-Rust deflate for zip (as Plenty Core's plenty-crypto)
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[dev-dependencies]
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl"] }
+
+[lints]
+workspace = true

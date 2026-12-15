@@ -1,56 +1,32 @@
 name: Build
+# Plenty Voice Recorder in Rust: the engine (and, from part 2, the app logic and the app) tested on the computer, and
+# the licences of everything in it checked. Part 2 adds the Android app (three debug APKs, one per processor, with
+# whisper.cpp and LAME built for each), as Plenty Recipes' Build.
 on:
   push:
-    branches: ['**']
-  workflow_dispatch:
+    branches: [rust, main]
   pull_request:
-permissions:
-  contents: write
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+      - uses: Swatinem/rust-cache@v2
         with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Build Plenty Voice Recorder and run its tests
+          workspaces: |
+            . -> target
+      - name: The engine's tests (crates/recorder), as Plenty Core asks
         run: |
-          set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest 2>&1 | tee build.log
-      - name: What's in the app
-        if: success()
-        run: |
-          apk=$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)
-          {
-            echo "# What's in the debug APK"
-            echo
-            echo "- APK: $(stat -c %s "$apk") bytes"
-            echo
-            echo '```'
-            unzip -l "$apk" | grep "\.so$"
-            echo '```'
-            echo
-            echo "## Unit tests"
-            echo '```'
-            for f in app/build/test-results/testFossDebugUnitTest/*.xml; do grep -o 'testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f"; done
-            echo '```'
-          } > report.md
-      - name: Save the report
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          touch build.log report.md
-          # main's result in "build"; a work branch's (p2-...) in its own folder, build-<branch>
-          kind=build
-          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
-          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test --workspace
+      - uses: taiki-e/install-action@v2
         with:
-          name: plenty-voice-recorder-debug
-          path: app/build/outputs/apk/foss/debug/*.apk
+          tool: cargo-deny
+      - name: Licences of every crate (deny.toml)
+        run: cargo deny --manifest-path Cargo.toml check licenses
