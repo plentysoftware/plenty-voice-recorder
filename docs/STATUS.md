@@ -27,6 +27,11 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
   plenty-audio's and plenty-transcribe's tests run on an emulator, whisper.cpp writing down the JFK clip), Native
   (FUTO's three models checked against the app's pins and writing down the clip). (4) Transcription's page says
   plainly where to get a model when there's none ("Tap one under Models below…").
+  Runs on `rust`: Native 49597818481, Device 49620812372 (76 + 26 + 29 + 6 tests and the JFK clip on the emulator),
+  Screens and Household green (all six screens; Household joined "The Testers" and went through Settings joined).
+  Fixed on the way: Plenty Connect's page showed `plenty_sync_settings` for the Settings row (now "Settings").
+  **Not checked:** the two-pane layout by eye (the screens check has no recordings to open; tablet and sideways
+  passed with the list alone) and the 32-bit APK on a phone.
 
 ### Part B: checked on the Pixel 9a (arm64 debug build, installed fresh each time)
 
