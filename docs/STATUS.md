@@ -17,6 +17,16 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
   `crates/app` (every screen of the handover, Settings' own pages, the three widgets, the tile, the shortcuts);
   `android/` with 0.20.3's names; Build (three debug APKs, whisper.cpp and LAME built on GitHub) and Release.
 - **Part B (16 Dec, the Pixel 9a, done; debug APK 0.21.0 from Build 49586885543):** below.
+- **Laptop pass (16 Dec, after part B, done):** (1) **32-bit phones transcribe**: whisper.cpp is in the armeabi-v7a
+  APK (Plenty Core `tools/android-bindgen.sh` gives bindgen the versioned target; Check's native job builds
+  armeabi-v7a); a 32-bit phone with NEON can transcribe, one without is told "Transcription needs a newer phone".
+  (2) **Tablets and sideways** (wider than 600 px): the list stays on the left (40%, 320 to 440 px) beside the open
+  recording, kept up to date (star, name, delete); another recording opens from it; Back closes the recording.
+  (3) **The old workflows check the Rust app**: Screens (Plenty Core's screens.py, six screens, built once),
+  Household (plenty-connect's test server, joined by link, every screen), Device (the engine's, logic's,
+  plenty-audio's and plenty-transcribe's tests run on an emulator, whisper.cpp writing down the JFK clip), Native
+  (FUTO's three models checked against the app's pins and writing down the clip). (4) Transcription's page says
+  plainly where to get a model when there's none ("Tap one under Models below…").
 
 ### Part B: checked on the Pixel 9a (arm64 debug build, installed fresh each time)
 
@@ -94,14 +104,16 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
 
 ### Things the next helpers should know
 
-- The 32-bit APK still has no transcription (held item above); the recording fix in Core covers its microphone too
-  (same Java class). The 32-bit APK wasn't installed (the Pixel is 64-bit).
+- The 32-bit APK transcribes now (laptop pass) but was never installed (the Pixel is 64-bit): Declan's, on an old
+  32-bit phone if one is at hand.
 - For the tablet layout: a `Text` with `wrap` directly inside a `Rectangle` doesn't get the Rectangle's width (it
   ran off the screen in the transcript); put it in a layout. `Lines` in `recorder.slint` is the fixed example. The
   list footer counts all recordings even on Starred or in a search ("2 recordings" with one shown): 0.20.3's rule,
-  left as is. uiautomator's text for the player card ("At 0:15 of 0:15") doesn't update while playing (AccessKit
-  label); worth a look in the accessibility pass.
-- Old workflows (`screens.yml`, `household.yml`): untouched.
+  left as is. The waveform's spoken place ("At 0:15 of 0:15") does update while playing when a screen reader
+  (TalkBack, Voice Access, Switch Access) is on: Slint sends accessibility changes only while Android says a service
+  is on, and uiautomator alone doesn't count, so a dump shows the place from when it was last asked. Nothing to fix;
+  check it with TalkBack on.
+- Old workflows: moved to the Rust app (laptop pass). Household checks the debug build only (no R8 in a Rust app).
 
 ## Decisions made for Declan
 
@@ -126,6 +138,10 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
   handover's hint said so; before, any tap moved a handle). **A transcript line starts at its piece's start** (0.20.3's
   rule: up to about 2 s before the first word after a long pause; the first line is right) and ends with it.
 - 16 Dec (part B): the **footer count stays 0.20.3's** (all recordings, also on Starred).
+- 16 Dec (laptop pass, people may notice): **tablets and sideways show the list beside the open recording**; with
+  nothing open the list takes the whole width (no empty right half). 32-bit phones transcribe again (0.20.3 did),
+  only with NEON (every Android 8 32-bit phone we know of has it).
+- 16 Dec (laptop pass): the **player's spoken place** is left as it is (see above: it updates for screen readers).
 
 ## Held (waiting for Declan's go)
 
@@ -133,11 +149,8 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
   half precision), and phones with only Cortex-A53 cores (no `asimddp`/`asimdhp` in `/proc/cpuinfo`) say
   "Transcription needs a newer phone" (Settings › Transcription, New recording, Transcribe); recording and playing
   are untouched. The emulator gets the plain build. Go, or keep the plain build everywhere.
-- **Transcription on 32-bit phones (new, part A):** whisper-rs's bindings can't be made for 32-bit ARM under
-  cargo-ndk yet (bindgen asks the NDK for an unversioned target and falls back to 64-bit bindings), so the 32-bit APK
-  has no whisper.cpp and says "Transcription needs a newer phone"; 0.20.3 transcribed there. Suggested: fix it in
-  Plenty Core's `plenty-transcribe` (bindings made with the versioned target, `armv7a-linux-androideabi26`) before
-  the release, checked by Check's native job for armeabi-v7a.
+  (Laptop pass, 16 Dec: still held for Declan; nothing more to build, it's already the suggestion.)
+- ~~Transcription on 32-bit phones~~: **done** in the laptop pass (as suggested, in Plenty Core).
 
 ## For the Plenty Core chat
 
@@ -148,6 +161,9 @@ Released: **0.20.3 (beta)**, Kotlin, on `main` (VERSION_CODE 12). Being rewritte
   app's Rust library before the microphone starts (951c853: without it no sound reached Rust, in any app that uses the
   recorder service); `Waveform` in handles mode seeks on a tap away from a handle and draws the playhead; and
   `plenty-transcribe`'s lines end with their piece. Not merged, not released.
+- **Laptop pass (16 Dec): `recorder-core` is now at b3ee47f (Check green, 49595149410)**: `tools/android-bindgen.sh`
+  (whisper.cpp for 32-bit ARM: bindgen given `armv7a-linux-androideabi26`), Check's native job builds armeabi-v7a.
+  Any app with whisper.cpp (or another bindgen crate) on 32-bit ARM runs its `cargo ndk` through it.
 
 ## For the Plenty Connect chat
 

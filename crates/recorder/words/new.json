@@ -70,6 +70,7 @@
     "rec_no_speed_change": "1×",
     "rec_skip_on": "Skip silence on",
     "rec_undo": "Undo",
+    "rec_sync_settings": "Settings",
     "rec_transcription_no_model_here": "There's no speech model on this phone yet. Tap one under Models below to download it from FUTO (English-74 is recommended), or import one you have."
   }
 }
