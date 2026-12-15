@@ -1,0 +1,10 @@
+{
+  "about": "Words the design handover 1.2.0 (§5.10, §6.4) rewords on purpose, each replacing 0.20.3's under its name.",
+  "words": {
+    "rec_nearby_hint": "On the other device, open Plenty Voice Recorder, go to Settings, Your data, Transfer between devices, then Scan another device's code. Both need to be on the same Wi-Fi. Keep this open until it's done.",
+    "rec_send_nearby": "Send to a device nearby",
+    "rec_send_nearby_info": "A QR code for a device on the same Wi-Fi to scan in Plenty Voice Recorder. Encrypted, straight from this phone, with its transcript and markers.",
+    "rec_perm_camera_why": "To scan QR codes: joining Plenty Connect, pairing with another device, and receiving a recording from another device. Never for photos.",
+    "rec_none_starred_hint": "Star a recording (in its details, or hold it) to find it here."
+  }
+}

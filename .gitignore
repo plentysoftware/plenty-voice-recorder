@@ -8,3 +8,8 @@ local.properties
 *.jks
 *.keystore
 app/src/androidTest/assets/
+
+# Rust
+/target
+/crates/app/jniLibs
+/crates/app/target
