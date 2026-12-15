@@ -49,14 +49,14 @@ jobs:
         run: |
           set -o pipefail
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          # cargo-ndk keeps cargo's list of what it built to itself: the test programs are the new executables in deps/
-          touch "$RUNNER_TEMP/start"
+          # cargo-ndk keeps cargo's list of what it built to itself: the test programs are the executables in deps/, so
+          # the cached ones (from older commits) go first, and cargo links this commit's again
+          find target plenty-core/target -type f -path '*x86_64-linux-android*/deps/*' -perm -u+x ! -name '*.so' -delete 2>/dev/null || true
           cargo ndk --platform 26 -t x86_64 test --release -p recorder -p recorder-logic --no-run 2>&1 | tee build.log
           (cd plenty-core && cargo ndk --platform 26 -t x86_64 test --release -p plenty-audio -p plenty-transcribe \
             --features plenty-audio/mp3,plenty-transcribe/whisper --no-run) 2>&1 | tee -a build.log
-          ls -d target/* plenty-core/target/* || true
           find target plenty-core/target -type f -path '*x86_64-linux-android*/deps/*' -perm -u+x \
-            -newer "$RUNNER_TEMP/start" ! -name '*.so' ! -name '*.d' ! -name '*.rlib' ! -name '*.rmeta' | sort > tests.txt
+            ! -name '*.so' ! -name '*.d' ! -name '*.rlib' ! -name '*.rmeta' | sort > tests.txt
           [ -s tests.txt ] || { echo "No test programs were built"; exit 1; }
           cat tests.txt
           echo "CXX_SHARED=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/libc++_shared.so" >> "$GITHUB_ENV"
