@@ -1,8 +1,15 @@
-//! Plenty Voice Recorder's logic (part 1: as far as it got): what's kept in Plenty Core's store ([`kept`]), the
-//! takeover of 0.20.3's folder into it ([`takeover`]), doing the sound files' moves the engine asks for ([`files`]),
-//! and the recording session ([`session`]: the spec, the writer, marks, pauses, the waveform, transcription's pieces,
-//! saving with "Recording 4" and `named: false`, discarding). Everything the phone does goes through [`Phone`], so it
-//! all runs on the computer with a fake.
+//! Plenty Voice Recorder's logic, with no screens: everything the Slint app (`crates/app`) and the shell's hooks use,
+//! tested on the computer through [`Phone`] and each module's own small traits with fakes.
+//!
+//! - [`kept`], [`state`]: what's kept in Plenty Core's store (0.20.3's list-file shape), open in memory, and the
+//!   changes people make (rename names it, describe, star, delete to the bin with Undo, lines, markers, sharing,
+//!   trim and cut, the tidy-up with recovered recordings); [`bin`]: the recycle bin (0.20.3's entries).
+//! - [`takeover`]: 0.20.3's folder read once and moved in; [`files`]: the sound files' moves.
+//! - [`session`]: one recording being made in any format; [`player`]: playing with skip silence and our own
+//!   time-stretch, in the recording's own time; [`transcribe`]: the worker on the queue; [`models`]: FUTO's
+//!   downloads, imports and the newer-phone check.
+//! - [`connect`]: Plenty Connect's round with the sound in pieces; [`devices`]: other-device and folder sync;
+//!   [`data`]: Your data, the folders, Space used, the settings file and the backup.
 
 #![cfg_attr(
     test,
@@ -15,6 +22,9 @@
 )]
 
 pub mod bin;
+pub mod connect;
+pub mod data;
+pub mod devices;
 pub mod files;
 pub mod kept;
 pub mod models;
