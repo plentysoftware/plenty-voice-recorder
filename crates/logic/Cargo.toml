@@ -1,0 +1,18 @@
+[package]
+name = "recorder-logic"
+description = "Plenty Voice Recorder's logic: what's kept (Plenty Core's store), the takeover of 0.20.3's folder into it, the sound files' moves, and the recording session (format, writer, marks, pauses, transcription's pieces, saving and discarding), tested on the computer through a Phone trait with a fake"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+recorder = { path = "../recorder" }
+serde_json = { version = "1", features = ["preserve_order"] }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-audio = { path = "../../plenty-core/crates/plenty-audio", features = ["mp3"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

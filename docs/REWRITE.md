@@ -21,7 +21,7 @@ the app, **P** = seen working on the Pixel 9a. Nothing is ticked before it's tes
 ## Features
 
 - [ ] One tap to record: the app, a home-screen Quick record button, a Quick Settings tile; pause, carry on, mark, save or discard; pauses for a phone call and carries on after — C: the recording service (part 1, untested on a phone)
-- [ ] Every format: M4A, WAV, FLAC, MP3, 3GP; 8 to 48 kHz; mono or stereo — E: formats, rates, what's really used, bit rates (0.20.3's tests); C: WAV, FLAC, MP3 writers; M4A and 3GP through the phone's encoder
+- [ ] Every format: M4A, WAV, FLAC, MP3, 3GP; 8 to 48 kHz; mono or stereo — E: formats, rates, what's really used, bit rates (0.20.3's tests); C: WAV, FLAC, MP3 writers; M4A and 3GP through the phone's encoder; L: the session writes each (marks, pauses, Recording N with named false, too short to save, discard)
 - [ ] Any microphone; noise reduction and steady volume where the phone has them — C: the shell's microphone list and effects
 - [ ] Keeps recording with the screen off — C: the foreground service
 - [ ] Transcription on the phone, as you record or later; English-39, English-74 (recommended), English-244 with one tap; import your own; on and off while recording — E: FUTO's models (sizes, SHA-256s, names), imports checked, the quick window, threads; C: the queue (0.20.3's file names), the runner, whisper.cpp through whisper-rs, speech cutting
@@ -38,7 +38,7 @@ the app, **P** = seen working on the Pixel 9a. Nothing is ticked before it's tes
 - [ ] Your data: export everything or what you tick, any size; Transfer between devices — E: the zip both ways, 0.20.3's files in
 - [ ] The shared look, connect and privacy pieces
 - [ ] For tinkerers: settings as a readable file; What's stored — E: the settings file without `model`
-- [ ] The takeover of 0.20.3's files — E: the list file read as it is (sounds left in place), settings, imported models' names, the pull flag, missing sounds
+- [ ] The takeover of 0.20.3's files — E: the list file read as it is (sounds left in place), settings, imported models' names, the pull flag, missing sounds; L: end to end from a 0.20.3-shaped folder into Plenty Core's store (Android's settings XML, the shared bin's recordings), once, nothing old changed
 - [ ] **New:** bottom bar · name it later · Quick record · S1 · S2 · S3 · S4 · S5 · S6 · S7 — E: `named`, S1, S3, S7, S6's folder names
 
 ## Permissions
