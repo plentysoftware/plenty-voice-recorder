@@ -349,7 +349,8 @@ fn transcription(s: &Obj, st: &ModelState) -> Page {
     top.push(make::note(&if st.old_phone {
         w("rec_transcription_old_phone")
     } else if st.installed.is_empty() {
-        w("rec_transcribe_no_model")
+        // on this page itself: where to get one, plainly (not "in Settings, Transcription")
+        w("rec_transcription_no_model_here")
     } else {
         w("rec_transcription_private")
     }));

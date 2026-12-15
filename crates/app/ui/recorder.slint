@@ -170,14 +170,14 @@ export component RecorderWindow inherits PlentyWindow {
     title: "Plenty Voice Recorder";
     depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
         : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
-        + (root.screen == 0 && root.selecting ? 1 : 0)
+        + ((root.screen == 0 || root.two-pane) && root.selecting ? 1 : 0)
         + (root.screen == 0 && !root.selecting && (root.tab != 0 || root.main-search != "") ? 1 : 0)
         + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0);
     go-back => {
         if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) { root.dialog-back(); }
-        else if (root.screen == 0 && root.selecting) { root.select-close(); }
+        else if ((root.screen == 0 || root.two-pane) && root.selecting) { root.select-close(); }
         else if (root.screen == 0) { root.tabs-back(); }
         else if (root.screen == 1) { root.settings-back(); }
         else if (root.screen == 5) { root.screen = 1; }
@@ -203,6 +203,9 @@ export component RecorderWindow inherits PlentyWindow {
     in property <string> message-action: "Undo";
     in property <bool> long-messages;
     out property <bool> wide: root.width >= 600px;
+    // tablets and sideways (Standard §5.4): the list stays beside the open recording, at most 440px wide
+    out property <bool> two-pane: root.wide && root.screen == 10;
+    property <length> list-w: min(440px, max(320px, root.width * 0.4));
     callback undo();
     callback tick();
     callback fast-tick();
@@ -634,7 +637,10 @@ export component RecorderWindow inherits PlentyWindow {
 
 
     // ================================================================ the tabs: Recordings, Starred
-    if root.screen == 0: Rectangle {
+    // (on a wide screen also beside an open recording, on the left)
+    if root.screen == 0 || root.two-pane: Rectangle {
+        x: 0;
+        width: root.two-pane ? root.list-w : root.width;
         background: PlentyTheme.page;
         VerticalLayout {
             if !root.selecting: TopBar {
@@ -688,7 +694,7 @@ export component RecorderWindow inherits PlentyWindow {
                     if root.footer != "": Text { text: root.footer; color: PlentyTheme.quiet; font-size: 0.929rem; horizontal-alignment: center; wrap: word-wrap; }
                 }
             }
-            if root.pl-shown && !root.rec-on: HorizontalLayout {
+            if root.pl-shown && !root.rec-on && !root.two-pane: HorizontalLayout {
                 padding-left: 12px;
                 padding-right: 12px;
                 padding-bottom: 8px;
@@ -724,7 +730,7 @@ export component RecorderWindow inherits PlentyWindow {
                 held(i) => { root.record-held(); }
             }
         }
-        if root.message != "": Message {
+        if root.message != "" && !root.two-pane: Message {
             text: root.message;
             can-undo: root.can-undo;
             action-label: root.message-action;
@@ -738,8 +744,12 @@ export component RecorderWindow inherits PlentyWindow {
     }
 
     // ================================================================ a recording
+    // (on a wide screen on the right of the list, with a thin line between)
     if root.screen == 10: Rectangle {
+        x: root.two-pane ? root.list-w : 0;
+        width: root.two-pane ? root.width - root.list-w : root.width;
         background: PlentyTheme.page;
+        if root.two-pane: Rectangle { x: 0; y: 0; width: 1px; height: parent.height; background: PlentyTheme.quiet; opacity: 0.35; accessible-role: none; }
         VerticalLayout {
             TopBar {
                 title: root.o-title;

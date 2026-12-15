@@ -1,15 +1,17 @@
 name: Native
-# Checks the app's native code on a computer, with the real transcription models: each of FUTO's English models
-# (the ones Settings, Transcription offers) is downloaded, its size and SHA-256 noted, loaded the way the app
-# loads it and given a test recording to transcribe, with the normal window and the quick one the app uses for
-# FUTO's models. MP3 is made at the rates the app offers. The report goes to ci-results (folder "native").
+# The Rust app's native parts on a computer, with the real transcription models: each of FUTO's English models (the
+# ones Settings, Transcription offers) is downloaded and checked against the size and SHA-256 the app pins
+# (crates/recorder/src/models.rs), then loaded by Plenty Core's plenty-transcribe (whisper.cpp through whisper-rs, as
+# the app loads it) and given whisper.cpp's JFK sample to write down, with the full window and FUTO's quick one; MP3
+# through LAME is the engine's and logic's tests (Build). The report goes to ci-results (folder "native").
 on:
   workflow_dispatch:
   push:
-    branches: ['**']
+    branches: [main, rust]
     paths:
-      - 'app/src/main/cpp/**'
-      - 'app/src/main/kotlin/org/plentysoftware/recorder/Models.kt'
+      - 'plenty-core'
+      - 'crates/recorder/src/models.rs'
+      - 'crates/logic/src/models.rs'
       - '.github/workflows/native.yml'
 permissions:
   contents: write
@@ -18,58 +20,54 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@v4
+      - name: Plenty Core and plenty-apps
+        run: git submodule update --init --depth 1 plenty-core plenty-apps
+      - uses: Swatinem/rust-cache@v2
         with:
-          submodules: recursive
-      - name: Build the native code for this computer
+          key: native
+          workspaces: plenty-core -> target
+      - name: CMake and clang for whisper.cpp
         run: |
-          set -o pipefail
-          cmake -S app/src/main/cpp -B host -DREC_HOST_TEST=ON -DCMAKE_BUILD_TYPE=Release 2>&1 | tail -3 | tee build.log
-          cmake --build host -j4 --target rec_host_test 2>&1 | tail -20 | tee -a build.log
-      - name: Get FUTO's English models
+          rustup toolchain install stable --profile minimal
+          sudo apt-get install -y -q cmake libclang-dev > /dev/null
+      - name: FUTO's English models and the JFK sample
         run: |
-          sudo apt-get install -y -qq ffmpeg xxd > /dev/null 2>&1 || true
           mkdir -p models
           for m in 39 74 244; do
             curl -fsSL --retry 3 -o models/english-$m.bin "https://keyboard.futo.org/voice-input-english-$m.bin"
           done
-      - name: Transcribe and make MP3s
+          curl -fsSL --retry 3 -o models/jfk.wav https://raw.githubusercontent.com/ggml-org/whisper.cpp/96ec4d9823e9d0211944172da35f9f29134af990/samples/jfk.wav
+      - name: Each model checked against the app's pins, then writing down the clip
         run: |
           set -o pipefail
+          cargo test --release --manifest-path plenty-core/Cargo.toml -p plenty-transcribe --features whisper --no-run 2>&1 | tail -3 | tee build.log
           {
             echo "# Native check"
             echo
-            echo "## Models"
+            echo "## Models (against crates/recorder/src/models.rs)"
             echo
-            echo "| Model | Bytes | SHA-256 | First bytes |"
+            echo "| Model | Bytes | SHA-256 | Pinned |"
             echo "| --- | --- | --- | --- |"
             for m in 39 74 244; do
               f=models/english-$m.bin
-              echo "| English-$m | $(stat -c %s $f) | $(sha256sum $f | cut -d' ' -f1) | $(head -c 4 $f | xxd -p) |"
+              b=$(stat -c %s $f); h=$(sha256sum $f | cut -d' ' -f1)
+              if grep -q "bytes: $(python3 -c "print(f'{$b:_}')")," crates/recorder/src/models.rs && grep -q "\"$h\"" crates/recorder/src/models.rs; then p=yes; else p="FAILED: not the pinned file"; fi
+              echo "| English-$m | $b | $h | $p |"
             done
             echo
-            echo "## Transcribing samples/jfk.wav (11 s)"
-            s=app/src/main/cpp/whisper.cpp/samples/jfk.wav
+            echo "## Writing down samples/jfk.wav (11 s)"
             for m in 39 74 244; do
-              for ctx in 0 768; do
-                echo
-                echo "### English-$m, audio_ctx $ctx"
-                echo '```'
-                ./host/rec_host_test transcribe models/english-$m.bin $s $ctx 2>&1 || echo "FAILED rc=$?"
-                echo '```'
-              done
-            done
-            echo
-            echo "## MP3"
-            ffmpeg -v error -y -i $s -ar 44100 -ac 2 st44.wav
-            ffmpeg -v error -y -i $s -ar 8000 -ac 1 mo8.wav
-            ffmpeg -v error -y -i $s -ar 48000 -ac 1 mo48.wav
-            for t in "st44.wav 192" "mo8.wav 64" "mo48.wav 128" "$s 128"; do
-              set -- $t
-              ./host/rec_host_test mp3 $1 out.mp3 $2 && echo "- $1 at $2 kbps: $(ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bit_rate:format=duration -of csv=p=0 out.mp3 | tr '\n' ' ')" || echo "- $1: FAILED"
+              echo
+              echo "### English-$m"
+              echo '```'
+              PLENTY_WHISPER_MODEL="$PWD/models/english-$m.bin" PLENTY_WHISPER_CLIP="$PWD/models/jfk.wav" \
+                cargo test -q --release --manifest-path plenty-core/Cargo.toml -p plenty-transcribe --features whisper \
+                --test whisper_clip -- --nocapture 2>&1 | grep -E "audio_ctx|test result|panicked|assert" || echo "FAILED"
+              echo '```'
             done
           } 2>&1 | tee report.md
-          ! grep -q FAILED report.md
+          ! grep -qE "FAILED|panicked" report.md
       - name: Save the report
         if: always()
         env:

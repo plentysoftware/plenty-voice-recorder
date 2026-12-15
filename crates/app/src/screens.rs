@@ -795,7 +795,10 @@ pub(crate) fn open_recording(
         return;
     }
     st.s.open = id.to_string();
-    st.s.back_to = win.get_screen();
+    // on a wide screen another recording opens from the list beside: where this one came back to stays the same
+    if win.get_screen() != 10 {
+        st.s.back_to = win.get_screen();
+    }
     win.set_o_find(find.clone().unwrap_or_default().into());
     let (path, speed, skip) = {
         let r = st.r();
@@ -1079,6 +1082,10 @@ pub(crate) fn show_recording(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppP
     win.set_o_details(ModelRc::new(VecModel::from(rows)));
     st.s.detail_kinds = kinds;
     show_player(win, st);
+    // on a wide screen the list stays beside it (tablets and sideways): kept up with a star, a new name, a delete
+    if win.get_wide() {
+        show_main(win, st, phone);
+    }
 }
 
 fn time_of(ms: i64, h24: bool) -> String {
