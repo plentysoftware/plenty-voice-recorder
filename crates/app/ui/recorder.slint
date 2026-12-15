@@ -391,7 +391,7 @@ export component RecorderWindow inherits PlentyWindow {
     in property <[float]> t-bars;
     in-out property <float> t-start;
     in-out property <float> t-end: 1;
-    in property <float> t-at;
+    in-out property <float> t-at;
     in property <string> t-range;
     in property <string> t-result;
     in property <string> t-hint;
@@ -405,7 +405,6 @@ export component RecorderWindow inherits PlentyWindow {
     callback t-end-tapped();
     callback t-save();
     callback t-seek(float);
-    in-out property <float> t-at: 0;
 
     // a transcript line (fix a word, delete the line)
     in property <string> le-title;
