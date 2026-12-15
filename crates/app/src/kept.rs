@@ -200,7 +200,33 @@ pub fn rec(files: Option<&Path>, now: i64) -> Arc<Mutex<Rec>> {
         if let Some(rep) = report {
             r.bin.take_over(rep.bin);
             let _ = r.bin.save();
-            connect::taken_over(&r, rep.pulled_from_start);
+            // the shared look, region, screenshots and App lock, and where the pull got to, as 0.20.3 kept them
+            let left = files.parent().map(|d| {
+                plenty_store::takeover::read_left(
+                    d,
+                    &[plenty_store::takeover::MAIN_PREFS, "plenty_connect_pull"],
+                )
+            });
+            let plain = |name: &str| -> Obj {
+                left.as_ref()
+                    .and_then(|l| l.prefs.get(name))
+                    .map(|m| m.iter().map(|(k, v)| (k.clone(), v.plain())).collect())
+                    .unwrap_or_default()
+            };
+            let since = json::long_or(&plain("plenty_connect_pull"), recorder::sync::PULL_NAME, 0);
+            connect::taken_over(&r, rep.pulled_from_start, since);
+            let main = plain(plenty_store::takeover::MAIN_PREFS);
+            if !main.is_empty() {
+                let mut u = UiState::open(&store_dir);
+                u.shared = Shared::from_prefs(&main);
+                u.lock = Lock::from_prefs(&main);
+                u.welcomed = true;
+                u.save();
+            } else if rep.recordings > 0 {
+                let mut u = UiState::open(&store_dir);
+                u.welcomed = true;
+                u.save();
+            }
             if !rep.model_names.is_empty() {
                 let mut names = recorder_logic::models::names(&r.store_dir);
                 for (id, name) in rep.model_names {

@@ -1,8 +1,14 @@
-**Plenty Voice Recorder 0.20.3 (beta)**
+**Plenty Voice Recorder 0.21.0 (beta)**
 
-- Built on the newest shared Plenty code, so it lines up with Plenty Connect 0.20.3 (Plenty Budget is in its list of apps; Plenty Camera, which has no sync, is not). 
-- Moving your recordings to a new phone makes WAV recordings smaller, so a locked export of long lectures no longer runs the phone out of memory.
-- Backups: Settings › Backups makes a copy of your recordings every day or week, to a folder you pick, locked with your backup password. A locked copy can go to Plenty Connect too.
-- Big exports, Move to a new phone and Send to a phone nearby now work a piece at a time, so a long lecture never runs the phone out of memory.
-- Your settings are kept on your Plenty Connect server (needs Plenty Connect 0.21.3), so a new phone gets them back.
-- About has a Privacy row, the same as every Plenty app.
+Rewritten in Rust on Plenty Core. Everything you had is still here: your recordings, transcripts, markers, the recycle bin, downloaded models and your settings carry straight over, and the sound files stay exactly as they were.
+
+New:
+- A bottom bar with Recordings, Record and Starred. Record sits in the middle; while recording it shows the time.
+- Quick record: hold the Record tab, or use the Quick record widget, the home-screen button or the Quick Settings tile, and recording starts straight away.
+- Record now, name it later: a recording keeps "Recording 4" until you name it, with a Name it button on its card.
+- Three widgets: Quick record, Record (shows the time while recording) and Recent recordings.
+- Find in a transcript, with "2 of 5" and arrows. Opening a recording from a search jumps to the line that matched.
+- Sort the list (newest, oldest, longest, name), and recordings grouped by day.
+- Save just the recordings you pick to a folder.
+- Deleting goes straight to the recycle bin with Undo.
+- The family's Settings, recycle bin, Make it yours, Notifications (each kind can be turned off) and About.

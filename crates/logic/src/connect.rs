@@ -75,10 +75,14 @@ fn save_state(rec: &Rec, s: &Obj) {
     );
 }
 
-/// The takeover carried 0.20.3's pull over: whether it had pulled from the start (else the first pull starts over).
-pub fn taken_over(rec: &Rec, pulled_from_start: bool) {
+/// The takeover carried 0.20.3's pull over: whether it had pulled from the start (else the first pull starts over),
+/// and where it got to (`plenty_connect_pull`'s `recorder`), so nothing is pulled twice.
+pub fn taken_over(rec: &Rec, pulled_from_start: bool, since: i64) {
     let mut s = state(rec);
     s.insert(rules::PULLED_FLAG.into(), json!(pulled_from_start));
+    if pulled_from_start && since > 0 {
+        s.insert("since".into(), json!(since));
+    }
     save_state(rec, &s);
 }
 
