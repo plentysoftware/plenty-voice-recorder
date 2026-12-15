@@ -813,7 +813,11 @@ fn widget_hook(
         kept::refresh_ui();
     }
     let style = lock(&us).shared.choices.widget_style;
-    let backdrop = Backdrop::from_word(&style.to_string(), 0xFF00_0000 | crate::BAR);
+    let backdrop = match style {
+        1 => Backdrop::Light,
+        2 => Backdrop::Dark,
+        _ => Backdrop::App(crate::BAR),
+    };
     let (bg, fg) = (backdrop.background(), backdrop.text());
     let v = audio::live();
     let time = plenty_ui::waveform::clock(u64::try_from(v.ms).unwrap_or(0));
