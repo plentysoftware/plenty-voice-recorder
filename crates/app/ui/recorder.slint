@@ -156,7 +156,10 @@ component Lines inherits VerticalLayout {
                 accessible-role: button;
                 accessible-label: l.text;
                 accessible-action-default => { root.line-tapped(i); }
-                Text { text: l.text; color: PlentyTheme.text; font-size: 1.0rem; wrap: word-wrap; accessible-role: none; }
+                // in a layout so a long line wraps inside the card (a bare Text runs off the screen)
+                VerticalLayout {
+                    Text { text: l.text; color: PlentyTheme.text; font-size: 1.0rem; wrap: word-wrap; accessible-role: none; }
+                }
                 TouchArea { clicked => { root.line-tapped(i); } }
             }
         }
@@ -402,6 +405,7 @@ export component RecorderWindow inherits PlentyWindow {
     callback t-end-tapped();
     callback t-save();
     callback t-seek(float);
+    in-out property <float> t-at: 0;
 
     // a transcript line (fix a word, delete the line)
     in property <string> le-title;
@@ -968,6 +972,8 @@ export component RecorderWindow inherits PlentyWindow {
                                 cut: !root.t-keep;
                                 start: root.t-start;
                                 end: root.t-end;
+                                position: root.t-at;
+                                seek(f) => { root.t-at = f; root.t-seek(f); }
                                 label: root.t-range;
                                 start-moved(f) => { root.t-start = min(f, root.t-end); root.t-moved(); }
                                 end-moved(f) => { root.t-end = max(f, root.t-start); root.t-moved(); }

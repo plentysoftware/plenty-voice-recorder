@@ -894,7 +894,12 @@ fn player_thread(sound: Arc<dyn Sound>, rx: Receiver<Cmd>) {
                     }
                 }
                 sound.playing(playing);
-                if playing && player.as_ref().is_some_and(Player::ended) {
+                // at the end (played out, or a speed or skip silence change made there) means from the start
+                if playing
+                    && player.as_ref().is_some_and(|p| {
+                        p.ended() || (p.length_ms() > 0 && p.position_ms() + 100 >= p.length_ms())
+                    })
+                {
                     if let Some(p) = player.as_mut() {
                         p.seek(0);
                     }
