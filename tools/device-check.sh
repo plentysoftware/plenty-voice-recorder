@@ -4,6 +4,7 @@
 # JFK sample for plenty-transcribe's whisper test. Everything a test prints goes to device-tests.log.
 # Usage: tools/device-check.sh <file listing the test programs> <libc++_shared.so> <model> <clip>
 set -u
+[ -s "$1" ] || { echo "No test programs to run"; exit 1; }
 list="$1"; cxx="$2"; model="$3"; clip="$4"
 d=/data/local/tmp/plenty
 adb shell "rm -rf $d && mkdir -p $d/tmp" || exit 1

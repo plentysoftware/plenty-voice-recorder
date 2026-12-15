@@ -568,7 +568,7 @@ pub fn kinds(send_recordings: bool, send_settings: bool) -> Vec<(String, String,
         ("recordings".into(), w("rec_sync_kind"), send_recordings),
         (
             "settings".into(),
-            plenty_ui::words::word("plenty_sync_settings").to_string(),
+            w("rec_sync_settings"),
             send_settings,
         ),
     ]

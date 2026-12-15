@@ -36,7 +36,7 @@ jobs:
           rustup toolchain install stable --profile minimal
           rustup target add x86_64-linux-android
           cargo install cargo-ndk --locked
-          sudo apt-get install -y -q cmake libclang-dev jq > /dev/null
+          sudo apt-get install -y -q cmake libclang-dev > /dev/null
       - name: FUTO's English-39 (pinned by SHA-256) and the JFK sample, for the test only
         run: |
           mkdir -p "$RUNNER_TEMP/m"
@@ -49,12 +49,16 @@ jobs:
         run: |
           set -o pipefail
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          json='select(.reason == "compiler-artifact" and .profile.test == true and .executable != null) | .executable'
-          cargo ndk --platform 26 -t x86_64 test --release -p recorder -p recorder-logic --no-run --message-format=json \
-            2> >(tee build.log >&2) | jq -r "$json" > tests.txt
+          # cargo-ndk keeps cargo's list of what it built to itself: the test programs are the new executables in deps/
+          touch "$RUNNER_TEMP/start"
+          cargo ndk --platform 26 -t x86_64 test --release -p recorder -p recorder-logic --no-run 2>&1 | tee build.log
           (cd plenty-core && cargo ndk --platform 26 -t x86_64 test --release -p plenty-audio -p plenty-transcribe \
-            --features plenty-audio/mp3,plenty-transcribe/whisper --no-run --message-format=json \
-            2> >(tee -a ../build.log >&2) | jq -r "$json") >> tests.txt
+            --features plenty-audio/mp3,plenty-transcribe/whisper --no-run) 2>&1 | tee -a build.log
+          for t in target plenty-core/target; do
+            find "$t/x86_64-linux-android/release/deps" -maxdepth 1 -type f -perm -u+x -newer "$RUNNER_TEMP/start" \
+              ! -name '*.so' ! -name '*.d' ! -name '*.rlib' ! -name '*.rmeta'
+          done | sort > tests.txt
+          [ -s tests.txt ] || { echo "No test programs were built"; exit 1; }
           cat tests.txt
           echo "CXX_SHARED=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/libc++_shared.so" >> "$GITHUB_ENV"
       - name: Let the emulator use KVM
@@ -78,7 +82,7 @@ jobs:
           {
             echo "# Device checks"
             echo
-            grep -E "^- FAILED|^test result|^audio_ctx" device-tests.log 2>/dev/null
+            grep -E "^- FAILED|^test result|^audio_ctx" device-tests.log 2>/dev/null || echo "No tests ran."
             echo
             echo "## Every test"
             echo
