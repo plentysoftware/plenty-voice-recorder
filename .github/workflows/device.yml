@@ -35,8 +35,7 @@ jobs:
         run: |
           rustup toolchain install stable --profile minimal
           rustup target add x86_64-linux-android
-          cargo install cargo-ndk --locked
-          sudo apt-get install -y -q cmake libclang-dev > /dev/null
+          sudo apt-get install -y -q cmake libclang-dev jq > /dev/null
       - name: FUTO's English-39 (pinned by SHA-256) and the JFK sample, for the test only
         run: |
           mkdir -p "$RUNNER_TEMP/m"
@@ -49,14 +48,18 @@ jobs:
         run: |
           set -o pipefail
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          # cargo-ndk keeps cargo's list of what it built to itself: the test programs are the executables in deps/, so
-          # the cached ones (from older commits) go first, and cargo links this commit's again
-          find target plenty-core/target -type f -path '*x86_64-linux-android*/deps/*' -perm -u+x ! -name '*.so' -delete 2>/dev/null || true
-          cargo ndk --platform 26 -t x86_64 test --release -p recorder -p recorder-logic --no-run 2>&1 | tee build.log
-          (cd plenty-core && cargo ndk --platform 26 -t x86_64 test --release -p plenty-audio -p plenty-transcribe \
-            --features plenty-audio/mp3,plenty-transcribe/whisper --no-run) 2>&1 | tee -a build.log
-          find target plenty-core/target -type f -path '*x86_64-linux-android*/deps/*' -perm -u+x \
-            ! -name '*.so' ! -name '*.d' ! -name '*.rlib' ! -name '*.rmeta' | sort > tests.txt
+          # plain cargo with the NDK's clang for Android 8 (cargo-ndk keeps cargo's list of what it built to itself)
+          bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CC_x86_64_linux_android="$bin/x86_64-linux-android26-clang" \
+            CXX_x86_64_linux_android="$bin/x86_64-linux-android26-clang++" \
+            AR_x86_64_linux_android="$bin/llvm-ar" \
+            CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$bin/x86_64-linux-android26-clang"
+          json='select(.reason == "compiler-artifact" and .profile.test == true and .executable != null) | .executable'
+          cargo test --release --target x86_64-linux-android -p recorder -p recorder-logic --no-run \
+            --message-format=json-render-diagnostics 2> >(tee build.log >&2) | jq -r "$json" > tests.txt
+          (cd plenty-core && cargo test --release --target x86_64-linux-android -p plenty-audio -p plenty-transcribe \
+            --features plenty-audio/mp3,plenty-transcribe/whisper --no-run --message-format=json-render-diagnostics \
+            2> >(tee -a ../build.log >&2) | jq -r "$json") >> tests.txt
           [ -s tests.txt ] || { echo "No test programs were built"; exit 1; }
           cat tests.txt
           echo "CXX_SHARED=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/x86_64-linux-android/libc++_shared.so" >> "$GITHUB_ENV"
