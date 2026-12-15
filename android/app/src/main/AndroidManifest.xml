@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- only to sync with your own Plenty Connect server once you join it, FUTO's model downloads when you tap one,
+         and your other device on the Wi-Fi -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- recording, with the screen off (the microphone's foreground service, PlentyRecorder) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- transcription and syncing carrying on with the app closed (Android 14: data sync; 15 and later: media processing) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <!-- recording from a Bluetooth headset's microphone -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- where a recording was made: only asked for if you switch it on in Settings -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- scanning a code (joining Plenty Connect, pairing a device, a recording sent from a device nearby) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="audio">
+        <!-- the Rust library plenty-shell loads when the app isn't open (the notification's buttons, the widgets, the
+             door, sync, backups) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_voice_recorder" />
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also takes a shortcut while the app is open -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_voice_recorder" />
+        </activity>
+        <!-- 0.20.3's main activity's name, kept so home-screen icons keep working, with its shortcuts (`record`) -->
+        <activity-alias android:name="org.plentysoftware.recorder.MainActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_voice_recorder" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+        <!-- 0.20.3's Record shortcut target (`record`, `record-pinned`): Quick record. Not exported, as 0.20.3: the
+             launcher starts a shortcut as this app, so no other app can make this one start the microphone. -->
+        <activity android:name="org.plentysoftware.recorder.RecordShortcutActivity" android:exported="false"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="record" />
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link -->
+        <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity>
+        <!-- Android's app-settings button: 0.20.3's name (`.SettingsEntry`) -->
+        <activity android:name="org.plentysoftware.recorder.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="settings" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- the recording: plenty-shell's foreground service with the microphone type, so it carries on with the screen
+             off, its notification with Pause, Mark and Save -->
+        <service android:name="org.plentysoftware.shell.PlentyRecorder" android:exported="false"
+            android:foregroundServiceType="microphone" />
+        <!-- 0.20.3's Quick Settings tile, its class name kept: Quick record -->
+        <service android:name="org.plentysoftware.recorder.RecordTile" android:exported="true"
+            android:icon="@drawable/rec_ic_mic" android:label="@string/rec_record"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="record" />
+        </service>
+        <!-- the three widgets (handover §6.2), plenty-shell's PlentyWidget, the list's rows through PlentyWidgetRows -->
+        <receiver android:name="org.plentysoftware.recorder.QuickRecordWidget" android:exported="true" android:label="@string/rec_record">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rec_widget_quick_info" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.recorder.RecordWidget" android:exported="true" android:label="@string/rec_widget_record_description">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rec_widget_record_info" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.recorder.RecentWidget" android:exported="true" android:label="@string/rec_widget_recent_description">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rec_widget_recent_info" />
+        </receiver>
+        <service android:name="org.plentysoftware.shell.PlentyWidgetRows" android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name="org.plentysoftware.shell.PlentyWidgetTap" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>

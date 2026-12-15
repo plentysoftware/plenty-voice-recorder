@@ -1,7 +1,9 @@
 name: Build
-# Plenty Voice Recorder in Rust: the engine (and, from part 2, the app logic and the app) tested on the computer, and
-# the licences of everything in it checked. Part 2 adds the Android app (three debug APKs, one per processor, with
-# whisper.cpp and LAME built for each), as Plenty Recipes' Build.
+# Plenty Voice Recorder in Rust: the engine and the app logic tested on the computer (LAME included), the licences of
+# everything in the app checked, and the Android app built for phones and the emulator (three debug APKs, one per
+# processor), with whisper.cpp and LAME built for each by CMake and the C compiler here, never on Declan's laptop.
+# arm64 is built for ARMv8.2 (dot product and half-precision maths: as fast as 0.20.3 on the Pixel 9a); a phone with
+# only Cortex-A53 cores is told "Transcription needs a newer phone" (STATUS, held item).
 on:
   push:
     branches: [rust, main]
@@ -10,7 +12,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,14 +21,72 @@ jobs:
         with:
           workspaces: |
             . -> target
-      - name: The engine's tests (crates/recorder), as Plenty Core asks
+            crates/app -> target
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: The engine's and the app logic's tests (crates/recorder, crates/logic, LAME built here), as Plenty Core asks
         run: |
           rustup toolchain install stable --profile minimal --component clippy,rustfmt
           cargo fmt --all --check
           cargo clippy --workspace --all-targets -- -D warnings
           cargo test --workspace
+      - name: Slint with its screen-reader changes (fidderr/slint@a7e3398, the same download as on Declan's computer)
+        run: |
+          curl -sSL -o slint.tgz https://codeload.github.com/fidderr/slint/tar.gz/a7e339888d0b4067f283789df3dc60b3f446e124
+          echo "db4cfb48af49db3b717be18ac5c778db4ca66bc21262413992828c5fe4abf79b  slint.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/slint" && tar -xzf slint.tgz -C "$RUNNER_TEMP/slint" --strip-components=1
+          sed -i "s#/home/dev/plenty/trial-deps/slint-a11y-a7e339888#$RUNNER_TEMP/slint#g" crates/app/Cargo.toml
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-deny
-      - name: Licences of every crate (deny.toml)
-        run: cargo deny --manifest-path Cargo.toml check licenses
+      - name: Licences of every crate in the engine, the logic and the app (deny.toml)
+        run: |
+          cargo deny --manifest-path Cargo.toml check licenses
+          cp deny.toml crates/app/deny.toml
+          cargo deny --manifest-path crates/app/Cargo.toml check licenses
+      - name: The app's own tests (crates/app on the computer; fontconfig for Slint's fonts)
+        working-directory: crates/app
+        run: |
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q libfontconfig1-dev libxkbcommon-dev cmake libclang-dev > /dev/null
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test --release
+      - name: Android's platform 36
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+      - name: Rust for Android
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          cargo install cargo-ndk --locked
+      - name: Clippy for Android (arm64, with whisper.cpp and LAME)
+        working-directory: crates/app
+        env:
+          GGML_NATIVE: "OFF"
+          GGML_CPU_ARM_ARCH: armv8.2-a+dotprod+fp16
+        run: |
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo ndk -t arm64-v8a --platform 26 clippy -- -D warnings
+      - name: The app's library for arm64 phones (whisper.cpp for ARMv8.2)
+        working-directory: crates/app
+        env:
+          GGML_NATIVE: "OFF"
+          GGML_CPU_ARM_ARCH: armv8.2-a+dotprod+fp16
+        run: |
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release
+      - name: The app's library for 32-bit phones and the emulator (whisper.cpp's plain build)
+        working-directory: crates/app
+        env:
+          GGML_NATIVE: "OFF"
+        run: |
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo ndk --platform 26 -t armeabi-v7a -t x86_64 -o jniLibs build --release
+      - uses: gradle/actions/setup-gradle@v4
+      - name: The Android app (debug)
+        run: ./gradlew --no-daemon -p android assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plenty-voice-recorder-debug
+          path: android/app/build/outputs/apk/debug/*.apk

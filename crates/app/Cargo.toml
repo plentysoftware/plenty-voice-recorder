@@ -1,0 +1,67 @@
+# Plenty Voice Recorder in Rust: the screens (Slint on plenty-ui), the phone (plenty-shell) and the shell's hooks. Its
+# own workspace: it builds against Slint's screen-reader branch (the pinned download in ~/plenty/trial-deps, and in
+# GitHub Actions), as Plenty Core's sample and the other released apps do.
+[package]
+name = "plenty-voice-recorder"
+version = "0.21.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "plenty_voice_recorder"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+recorder = { path = "../recorder" }
+recorder-logic = { path = "../logic", default-features = false }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync", features = ["http"] }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-audio = { path = "../../plenty-core/crates/plenty-audio" }
+plenty-transcribe = { path = "../../plenty-core/crates/plenty-transcribe" }
+serde_json = { version = "1", features = ["preserve_order"] }
+slint = { path = "/home/dev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/slint", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility", "renderer-femtovg"] }
+
+# on the phone: LAME for MP3, whisper.cpp for transcription (built by GitHub, never on the laptop), the room left
+[target.'cfg(target_os = "android")'.dependencies]
+recorder-logic = { path = "../logic", features = ["mp3"] }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-transcribe = { path = "../../plenty-core/crates/plenty-transcribe", features = ["whisper"] }
+rustix = { version = "1", default-features = false, features = ["std", "fs"] }
+
+[build-dependencies]
+slint-build = { path = "/home/dev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/build" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# the time-stretch, resampling and decoding run while playing and recording: built for speed
+[profile.release.package.plenty-audio]
+opt-level = 3
+[profile.release.package.symphonia-core]
+opt-level = 3
+[profile.release.package.symphonia-codec-aac]
+opt-level = 3
+
+[workspace]
+
+# Plenty Core 0.11.0: AccessKit with the clickable fix (plenty-core/vendor/accesskit_android-0.9.1/PLENTY-CHANGE.md)
+[patch.crates-io]
+accesskit_android = { path = "../../plenty-core/vendor/accesskit_android-0.9.1" }
