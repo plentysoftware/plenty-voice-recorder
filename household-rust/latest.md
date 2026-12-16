@@ -1,9 +1,9 @@
 # household-rust: cancelled
 
-- commit: 3bca57f1b910b7d08b6cf7bddd7364f167892256
+- commit: 55237246ce369dc6b32111131c9050b6f5d3dcd3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49732086134
-- time: 2026-12-16T08:23:28Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49878182137
+- time: 2026-12-16T19:12:26Z
 
 ## Errors
 ```
@@ -11,7 +11,7 @@
 ## End of the log
 ```
    Compiling plenty-backup v0.21.0 (/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-core/crates/plenty-backup)
-    Finished `release` profile [optimized] target(s) in 1m 14s
+    Finished `release` profile [optimized] target(s) in 1m 26s
      Copying libraries to /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -30,29 +30,29 @@ Daemon will be stopped at the end of the build
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
 > Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
 > Task :shell:mergeDebugAssets
-> Task :app:parseDebugLocalResources
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
+> Task :shell:parseDebugLocalResources
 > Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:parseDebugLocalResources
+> Task :shell:generateDebugRFile
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:generateDebugRFile
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:compressDebugAssets
+> Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
+> Task :app:checkDebugDuplicateClasses
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
 > Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :app:checkDebugDuplicateClasses
 > Task :shell:writeDebugAarMetadata
+> Task :app:mergeDebugJavaResource
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
@@ -107,6 +107,9 @@ Unable to strip the following libraries, packaging them as they are: libplenty_v
 > Task :shell:checkDebugAarMetadata
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
 
 > Task :app:packageDebug
 There are no .so files available to package in the APK for arm64-v8a.
@@ -114,10 +117,7 @@ There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797408609992.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797447582399.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 18s
+BUILD SUCCESSFUL in 23s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
