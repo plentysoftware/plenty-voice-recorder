@@ -146,6 +146,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at fcb83c4
   nothing open the list takes the whole width (no empty right half). 32-bit phones transcribe again (0.20.3 did),
   only with NEON (every Android 8 32-bit phone we know of has it).
 - 16 Dec (laptop pass): the **player's spoken place** is left as it is (see above: it updates for screen readers).
+- 16 Dec: the old Kotlin app/ removed (Declan); main gets it at the next release, when Build checks it. The root settings.gradle.kts, build.gradle.kts and gradle/libs.versions.toml went with it (the Rust build uses android/'s own); gradlew, gradle/wrapper and gradle.properties stay. tools/words.py read app/'s strings once; to run it again, take them from the old tag.
 
 ## Held (waiting for Declan's go)
 
