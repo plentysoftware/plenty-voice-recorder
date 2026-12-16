@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rust`, VERSION_CODE 13 (APKs 131, 132, 133), on **Plenty Core 0.21.0** (f316b3d, Voice Recorder's pieces released). Before it: 0.20.3 (beta), Kotlin.
+Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at fcb83c4`), on `main` and `rust`, VERSION_CODE 13 (APKs 131, 132, 133), on **Plenty Core 0.21.0** (f316b3d, Voice Recorder's pieces released). Before it: 0.20.3 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -158,13 +158,13 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026), on `main` and `rus
 
 ## For the Plenty Core chat
 
-- `recorder-core` (not merged, not released): part 1's sound pieces and part A's screen pieces (UI-CHANGES.md);
-  0.20.0 (Plants) merged in; sample screens 25–26 Plants, 27 Voice Recorder (Camera takes the next free). Release
-  with Voice Recorder after part B.
+- `recorder-core` (merged and released as Plenty Core 0.21.0): part 1's sound pieces and part A's screen pieces (UI-CHANGES.md);
+  0.20.0 (Plants) merged in; sample screens 25–26 Plants, 27 Voice Recorder (Camera takes the next free). Released
+  with Voice Recorder as Plenty Core 0.21.0, after part B.
 - **Part B (16 Dec): `recorder-core` is now at 7004414 (Check green)**, three commits on 3f2ea36: `PlentyRecorder` loads the
   app's Rust library before the microphone starts (951c853: without it no sound reached Rust, in any app that uses the
   recorder service); `Waveform` in handles mode seeks on a tap away from a handle and draws the playhead; and
-  `plenty-transcribe`'s lines end with their piece. Not merged, not released.
+  `plenty-transcribe`'s lines end with their piece. Part B is done; merged and released as Plenty Core 0.21.0.
 - **Laptop pass (16 Dec): `recorder-core` is now at b3ee47f (Check green, 49595149410)**: `tools/android-bindgen.sh`
   (whisper.cpp for 32-bit ARM: bindgen given `armv7a-linux-androideabi26`), Check's native job builds armeabi-v7a.
   Any app with whisper.cpp (or another bindgen crate) on 32-bit ARM runs its `cargo ndk` through it.
