@@ -1,3 +1,193 @@
+# Screens check: org.plentysoftware.recorder.debug
+
+## Problems
+
+None.
+
+## normal
+
+- `001.png` normal: joining
+- `002.png` normal: first open 1
+- `003.png` normal: main screen
+- `004.png` normal: Settings
+- `005.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `006.png` normal: Settings › Plenty Connect › Sync now (over the page)
+  - Sync now: changed the page
+  - Sync now, Synced: did nothing on screen
+- `007.png` normal: Settings › Plenty Connect › Sync in the background, Every hour (over the page)
+  - Sync in the background, Every hour: opened a dialog
+  - Encrypted link, On: did nothing on screen
+- `008.png` normal: Settings › Plenty Connect › Voice recordings (switched)
+  - Voice recordings: switched on, then back
+- `009.png` normal: Settings › Plenty Connect › Settings (switched)
+  - Settings: switched on, then back
+- `010.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `011.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `012.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `013.png` normal: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `014.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `015.png` normal: Settings › Your data
+  - Your data: opened Your data
+- `016.png` normal: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `017.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: opened another app or Android's own screen
+  - Share: opened another app or Android's own screen
+- `018.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+  - Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).: opened another app or Android's own screen
+  - Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.: opened another app or Android's own screen
+  - Save recordings to a folder: opened another app or Android's own screen
+  - Add recordings from a folder: opened another app or Android's own screen
+  - Recordings, Nothing yet.: did nothing on screen
+  - Recycle bin, Nothing yet.: did nothing on screen
+  - Transcription models, Nothing yet.: did nothing on screen
+  - Waiting to be transcribed, Nothing yet.: did nothing on screen
+  - Waveforms, Nothing yet.: did nothing on screen
+- `019.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `020.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `021.png` normal: Settings › Backups › How often, Every day (over the page)
+  - How often, Every day: opened a dialog
+- `022.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `023.png` normal: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `024.png` normal: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `025.png` normal: Settings › Backups › Also keep a copy on Plenty Connect (switched)
+  - Also keep a copy on Plenty Connect: switched on, then back
+- `026.png` normal: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `027.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `028.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `029.png` normal: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `030.png` normal: Settings › Recording
+  - Recording: opened Recording
+- `031.png` normal: Settings › Recording › Format, M4A: small, plays everywhere (over the page)
+  - Format, M4A: small, plays everywhere: opened a dialog
+- `032.png` normal: Settings › Recording › Quality, High · 128 kbps (over the page)
+  - Quality, High · 128 kbps: opened a dialog
+- `033.png` normal: Settings › Recording › Channels, Mono (one channel) (over the page)
+  - Channels, Mono (one channel): opened a dialog
+- `034.png` normal: Settings › Recording › Microphone, Automatic (over the page)
+  - Microphone, Automatic: opened a dialog
+- `035.png` normal: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
+  - Keep the screen on. While the recording screen is open.: switched on, then back
+- `036.png` normal: Settings › Recording › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `037.png` normal: Settings › Recording › Start recording straight away (switched)
+  - Start recording straight away: switched on, then back
+  - Save where each recording was made: opened another app or Android's own screen
+- `038.png` normal: Settings › Recording › Skip silence (switched)
+  - Skip silence: switched on, then back
+- `039.png` normal: Settings › Transcription
+  - Transcription: opened Transcription
+- `040.png` normal: Settings › Transcription › Transcription (switched)
+  - Transcription: switched on, then back
+- `041.png` normal: Settings › Transcription › Start transcribing when recording starts (switched)
+  - Start transcribing when recording starts: switched on, then back
+- `042.png` normal: Settings › Transcription › English-39, Download · 44 MB (over the page)
+  - English-39, Download · 44 MB: opened a dialog
+- `043.png` normal: Settings › Transcription › English-74 (recommended), Download · 82 MB (over the page)
+  - English-74 (recommended), Download · 82 MB: opened a dialog
+- `044.png` normal: Settings › Transcription › English-244, Download · 264 MB (over the page)
+  - English-244, Download · 264 MB: opened a dialog
+  - Import a model file: opened another app or Android's own screen
+  - More models on FUTO's site: opened another app or Android's own screen
+- `045.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `046.png` normal: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
+  - While recording. With Pause, Mark and Save: switched on, then back
+- `047.png` normal: Settings › Notifications › While recording (switched)
+  - While recording: switched on, then back
+- `048.png` normal: Settings › Notifications › Transcribing. How far it has got, with Stop (switched)
+  - Transcribing. How far it has got, with Stop: switched on, then back
+- `049.png` normal: Settings › Notifications › Transcribing (switched)
+  - Transcribing: switched on, then back
+- `050.png` normal: Settings › Notifications › When a recording stops by itself. The phone filled up, or the app was closed (switched)
+  - When a recording stops by itself. The phone filled up, or the app was closed: switched on, then back
+- `051.png` normal: Settings › Notifications › When a recording stops by itself (switched)
+  - When a recording stops by itself: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `052.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Microphone, Not allowed. To record when you tap Record, from the phone's microphone or one you plug in or pair. Nothing is recorded otherwise.: opened another app or Android's own screen
+  - Camera, Not allowed. To scan QR codes: joining Plenty Connect, pairing with another device, and receiving a recording from another device. Never for photos.: opened another app or Android's own screen
+  - Where, Not allowed. To save where each recording was made, only if you switch on Save where it was recorded (Settings, Recording). It goes nowhere but your own server and your other phone, and nobody else sees it.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `053.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `054.png` normal: Settings › Make it yours › Add a widget (over the page)
+  - Add a widget: opened a dialog
+  - Add Quick record to the home screen: opened another app or Android's own screen
+- `055.png` normal: Settings › Make it yours › Add Quick record to quick settings (over the page)
+  - Add Quick record to quick settings: opened a dialog
+- `056.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `057.png` normal: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `058.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `059.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `060.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `061.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `062.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `063.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `064.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `065.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `066.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `067.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `068.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `069.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `070.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `071.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `072.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `073.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `074.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `075.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `076.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `077.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `078.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `079.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
 
 ## Server log
 ```
