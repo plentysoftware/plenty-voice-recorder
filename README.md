@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-voice-recorder/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://github.com/plentysoftware/plenty-voice-recorder/releases"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="https://plentysoftware.org/apps/voice-recorder/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-voice-recorder"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
@@ -73,7 +73,7 @@ Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the f
 |---|---|
 | **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://plentysoftware.org/apps/voice-recorder/](https://plentysoftware.org/apps/voice-recorder/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Voice Recorder. |
 | **Obtainium** | [Add Plenty Voice Recorder to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-voice-recorder), or add `https://github.com/plentysoftware/plenty-voice-recorder`. |
-| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-voice-recorder/releases/latest). |
+| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-voice-recorder/releases). |
 
 ```
 https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
@@ -407,7 +407,7 @@ whisper.cpp (for transcription) and LAME (for MP3) are built from source by `car
 - [LAME](https://lame.sourceforge.io) 3.100 (LGPL-2.0), through [mp3lame-encoder](https://github.com/DoumanAsh/mp3lame-encoder) (LGPL-3.0): MP3 recording.
 - [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading recordings to play, trim and transcribe them.
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://plentysoftware.org/apps/credits/).
+Every library it uses, with its licence: [the credits page](https://plentysoftware.org/apps/credits/).
 
 ## Privacy
 
