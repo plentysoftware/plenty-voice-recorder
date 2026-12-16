@@ -1,16 +1,16 @@
-# screens-rust: success
+# screens-rust: failure
 
-- commit: 3bca57f1b910b7d08b6cf7bddd7364f167892256
+- commit: 55237246ce369dc6b32111131c9050b6f5d3dcd3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49732086132
-- time: 2026-12-16T07:53:49Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49878182154
+- time: 2026-12-16T19:02:20Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 1m 31s
+    Finished `release` profile [optimized] target(s) in 1m 26s
      Copying libraries to /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -27,35 +27,35 @@ Daemon will be stopped at the end of the build
 > Task :shell:packageDebugResources
 > Task :app:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:javaPreCompileDebug
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:parseDebugLocalResources
+> Task :shell:javaPreCompileDebug
 > Task :shell:mergeDebugAssets
-> Task :app:parseDebugLocalResources
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
+> Task :shell:parseDebugLocalResources
 > Task :app:mergeDebugAssets
+> Task :app:parseDebugLocalResources
+> Task :app:compressDebugAssets
+> Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:generateDebugGlobalSynthetics
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:compressDebugAssets
+> Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
+> Task :app:checkDebugDuplicateClasses
 > Task :app:compileDebugKotlin NO-SOURCE
 > Task :app:compileDebugJavaWithJavac
 > Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJavaResource
 > Task :shell:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:compileDebugNavigationResources
 > Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
@@ -84,21 +84,21 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_voice_recorder.so. Run with --info option to learn more.
 
-> Task :app:processDebugResources
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeLibDexDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeLibDexDebug
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
@@ -116,7 +116,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797403125354.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797447587277.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/build/reports/problems/problems-report.html
 
@@ -129,5 +129,5 @@ For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/comman
 BUILD SUCCESSFUL in 23s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-74 screenshots, 0 problems: out/report.md
+screenshots not allowed: files/plenty-store/recorder-ui.json reads 'cat: files/plenty-store/recorder-ui.json: No such file or directory'
 ```
