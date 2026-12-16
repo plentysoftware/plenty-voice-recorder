@@ -174,3 +174,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at fcb83c4
 
 - Handover §12: Standard §5.3 (three notification buttons), §5.1 and the layout sheet (the round Record button, the
   bottom bar with Record as an action tab, the player card), §19.6 (Voice Recorder's exception). Nothing for the server.
+
+## Screens pictures (17 Dec 2026)
+
+- Screens screenshots were black (the app hides itself from screenshots until "Allow screenshots?" is answered, and the check never answered it). Fixed on `rust` 7256271: `tools/screens_seed.sh` writes `files/plenty-store/recorder-ui.json` with screenshots allowed (and True black, a new install's look) before the first start, on the emulator's debug build only (run-as), so first open is still a new person's; a broken seed fails the check. Screens 49881371294 green; the pictures on ci-results `screens-rust*` show the app. Release builds still start hidden.
