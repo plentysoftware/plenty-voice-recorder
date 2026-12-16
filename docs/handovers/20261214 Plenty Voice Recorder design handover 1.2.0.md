@@ -2,7 +2,7 @@
 
 # Plenty Voice Recorder: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Voice Recorder again in Rust on Plenty Core. **From:** the Plenty Voice Recorder design chat, 14 December 2026, after reading the repo (`main` at 0.20.3, and the screenshots on `ci-results` in `screens-p3-voice-recorder-0203/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, Plenty Core's `plenty-ui` (its Settings page, icons and words), the app's rewrite handover 1.1.0 and its card. **Replaces:** `20261212 Plenty Voice Recorder rewrite handover 1.1.0.md` and this handover's 1.0.0 and 1.1.0 (same day; never given to Claude Code); move them all to `9-Old/`. **New since 1.0.0:** a bottom bar (Recordings · Record · Starred) with Record inside it, name it later, Quick record, and three widgets.
+**For:** the build session, building Plenty Voice Recorder again in Rust on Plenty Core. **From:** the Plenty Voice Recorder design chat, 14 December 2026, after reading the repo (`main` at 0.20.3, and the screenshots on `ci-results` in `screens-p3-voice-recorder-0203/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, Plenty Core's `plenty-ui` (its Settings page, icons and words), the app's rewrite handover 1.1.0 and its card. **Replaces:** `20261212 Plenty Voice Recorder rewrite handover 1.1.0.md` and this handover's 1.0.0 and 1.1.0 (same day; never given to the build session); move them all to `9-Old/`. **New since 1.0.0:** a bottom bar (Recordings · Record · Starred) with Record inside it, name it later, Quick record, and three widgets.
 
 Plenty Calculator was the first app on Plenty Core and set the pattern. Where this handover and `plenty-ui` disagree, fix `plenty-ui` first (Standard §17 rule 9), not the app.
 
@@ -29,7 +29,7 @@ Plenty Calculator was the first app on Plenty Core and set the pattern. Where th
 
 ## 1. Read this first
 
-- **Rules that never bend:** no Claude credit anywhere (no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments); commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
+- **Rules that never bend:** commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
 - **Outline first.** Before writing code, give Declan the rewrite outline (Standard §17 rule 7): what you'll build, in what order, the crates (§11), how long. Wait for his go. This handover is what the outline is built from.
 - **Our own code.** Today's Kotlin is a guide to what the app does. Don't copy it, or any other project's code. Today's own FLAC writer (`FlacWriter.kt`) and speech cutter (`Speech.kt`) are ours, so they can be rewritten in Rust from the same ideas; whisper.cpp, LAME and Media3 are other people's and are never copied in.
 - **Android first.** No iPhone work, designs or documents.
@@ -420,7 +420,7 @@ Candidates. Test each on the Pixel 9a, run `cargo deny`, credit each in About an
 **Declan puts these in the inbox:**
 - This handover → `/srv/plenty-inbox/4-Apps/Voice-Recorder/Handovers/` (1.0.0, if it's there, → `9-Old/`)
 - The pictures → `/srv/plenty-inbox/4-Apps/Voice-Recorder/Designs/`, replacing the same names; `20261214 Plenty Voice Recorder Record widget.png` is replaced by `…Widgets.png` (delete the old one)
-- `20261212 Plenty Voice Recorder rewrite handover 1.1.0.md` → `/srv/plenty-inbox/9-Old/` (Claude Code does this, updates the card and adds a line to `Inbox-log.md`)
+- `20261212 Plenty Voice Recorder rewrite handover 1.1.0.md` → `/srv/plenty-inbox/9-Old/` (the build session does this, updates the card and adds a line to `Inbox-log.md`)
 
 **The pictures** (390 px wide at 2×, true black theme):
 
@@ -441,4 +441,4 @@ Candidates. Test each on the Pixel 9a, run `cargo deny`, credit each in About an
 | `20261214 Plenty Voice Recorder Settings Notifications.png` | Each kind of notification (§7.4) |
 | `20261214 Plenty Voice Recorder Settings Make it yours.png` | Widgets and shortcuts at the top, then the look, with Names under the tabs (§4 #12) |
 
-The live design canvas these came from is Declan's, in Claude ("Plenty Voice Recorder design").
+The live design canvas these came from is Declan's ("Plenty Voice Recorder design").

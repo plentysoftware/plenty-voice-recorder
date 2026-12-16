@@ -2,7 +2,7 @@
 
 # Plenty Voice Recorder in Rust: the outline
 
-**For:** Declan. **From:** Claude Code, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Voice Recorder design handover 1.2.0.md`, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, today's app (0.20.3, `main` 3167a7a), and the released Rust apps (Plenty Budget and Plenty Notes 0.21.0, Plenty Recipes 0.21.0 on Plenty Core 0.19.0). Declan said to keep flowing when the earlier answers cover it, so work started straight after this was written, on the family's earlier answers. Anything that truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
+**For:** Declan. **From:** the build session, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Voice Recorder design handover 1.2.0.md`, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, today's app (0.20.3, `main` 3167a7a), and the released Rust apps (Plenty Budget and Plenty Notes 0.21.0, Plenty Recipes 0.21.0 on Plenty Core 0.19.0). Declan said to keep flowing when the earlier answers cover it, so work started straight after this was written, on the family's earlier answers. Anything that truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
 
 ## What gets built
 
