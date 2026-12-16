@@ -1,12 +1,12 @@
 # Device checks
 
-test result: ok. 76 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
-test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.57s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-audio_ctx 0: 64.9 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
-audio_ctx 678: 41.3 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 106.65s
+test result: ok. 76 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.84s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+audio_ctx 0: 53.6 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
+audio_ctx 678: 56.2 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 109.94s
 
 ## Every test
 
@@ -91,7 +91,7 @@ test words::tests::every_word_the_engine_asks_for_is_there ... ok
 test words::tests::new_words_never_replace_0_20_4s ... ok
 test words::tests::words_fill_and_count ... ok
 
-test result: ok. 76 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+test result: ok. 76 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
 
 exit 0
 ```
@@ -126,7 +126,22 @@ test takeover::tests::today_s_folder_comes_across_once ... ok
 test transcribe::tests::a_saved_recording_is_cut_queued_and_written_down_in_its_own_time ... ok
 test transcribe::tests::stopping_and_deleting_drop_the_pieces ... ok
 
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.84s
+
+exit 0
+```
+### plenty_transcribe-d95e3bd46acc51fd
+```
+
+running 6 tests
+test model::tests::a_server_that_sends_it_all_again_and_a_damaged_file ... ok
+test model::tests::downloads_through_the_redirect_and_carries_on ... ok
+test queue::tests::names_as_0_20_3_writes_them ... ok
+test queue::tests::pieces_wait_in_order_and_survive ... ok
+test runner::tests::a_model_that_wont_load_leaves_the_pieces ... ok
+test runner::tests::pieces_in_order_one_model_load ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
 exit 0
 ```
@@ -164,22 +179,7 @@ test wav::tests::finished_files_and_files_cut_short ... ok
 test wav::tests::nothing_odd_is_made ... ok
 test wav::tests::the_header_says_whats_in_it ... ok
 
-test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.57s
-
-exit 0
-```
-### plenty_transcribe-d95e3bd46acc51fd
-```
-
-running 6 tests
-test model::tests::a_server_that_sends_it_all_again_and_a_damaged_file ... ok
-test model::tests::downloads_through_the_redirect_and_carries_on ... ok
-test queue::tests::names_as_0_20_3_writes_them ... ok
-test queue::tests::pieces_wait_in_order_and_survive ... ok
-test runner::tests::a_model_that_wont_load_leaves_the_pieces ... ok
-test runner::tests::pieces_in_order_one_model_load ... ok
-
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
 
 exit 0
 ```
@@ -220,7 +220,7 @@ whisper_init_state: compute buffer (conv)   =   13.21 MB
 whisper_init_state: compute buffer (encode) =   64.81 MB
 whisper_init_state: compute buffer (cross)  =    3.89 MB
 whisper_init_state: compute buffer (decode) =   95.91 MB
-audio_ctx 0: 64.9 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
+audio_ctx 0: 53.6 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
 whisper_backend_init_gpu: no GPU found
 whisper_init_state: kv self size  =    3.15 MB
 whisper_init_state: kv cross size =    9.44 MB
@@ -229,12 +229,12 @@ whisper_init_state: compute buffer (conv)   =   13.21 MB
 whisper_init_state: compute buffer (encode) =   64.81 MB
 whisper_init_state: compute buffer (cross)  =    3.89 MB
 whisper_init_state: compute buffer (decode) =   95.91 MB
-audio_ctx 678: 41.3 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
+audio_ctx 678: 56.2 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
 whisper_init_from_file_with_params_no_state: loading model from '/no/such/model.bin'
 whisper_init_from_file_with_params_no_state: failed to open '/no/such/model.bin'
 ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 106.65s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 109.94s
 
 exit 0
 ```
