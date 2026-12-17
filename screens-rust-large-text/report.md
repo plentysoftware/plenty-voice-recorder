@@ -100,7 +100,7 @@ None.
 - `039.png` large-text: Settings › Transcription › English-244, Download · 264 MB (over the page)
   - English-244, Download · 264 MB: opened a dialog
   - Import a model file: opened another app or Android's own screen
-  - More models on FUTO's site: did nothing on screen
+  - More models on FUTO's site: opened another app or Android's own screen
 - `040.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
 - `041.png` large-text: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
@@ -138,11 +138,10 @@ None.
   - Accent: opened a list of 10 choices
 - `055.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `056.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
-  - Style, Plenty: opened a dialog
-- `057.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+  - Style, Plenty: did nothing on screen
+- `056.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `058.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `057.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `059.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `058.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
