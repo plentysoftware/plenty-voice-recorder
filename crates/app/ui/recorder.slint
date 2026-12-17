@@ -257,6 +257,8 @@ export component RecorderWindow inherits PlentyWindow {
     callback sort-tapped();
     in property <[RRow]> rows;
     in property <string> footer;
+    // no recordings at all yet: the top bar has no search or sort
+    in property <bool> nothing-yet;
     in property <string> empty-title;
     in property <string> empty-line;
     in property <bool> selecting;
@@ -645,11 +647,11 @@ export component RecorderWindow inherits PlentyWindow {
         VerticalLayout {
             if !root.selecting: TopBar {
                 title: root.main-title;
-                searchable: true;
+                searchable: !root.nothing-yet;
                 search-hint: root.search-hint;
                 search <=> root.main-search;
                 searched(t) => { root.main-searched(t); }
-                IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/sort.svg"); label: root.w-sort; clicked => { root.sort-tapped(); } }
+                if !root.nothing-yet: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/sort.svg"); label: root.w-sort; clicked => { root.sort-tapped(); } }
                 IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.open-settings(); } }
             }
             if root.selecting: SelectBar {

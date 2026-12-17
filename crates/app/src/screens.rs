@@ -232,6 +232,8 @@ pub(crate) fn show_main(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone)
         (rows, ids, footer, empty)
     };
     st.s.ids = ids;
+    // no recordings at all: one line and one button, no search or sort (Standard §6.2)
+    win.set_nothing_yet(matches!(&empty, Some((t, _)) if *t == w("rec_none")));
     win.set_rows(ModelRc::new(VecModel::from(rows)));
     win.set_footer(footer.into());
     match empty {
