@@ -1,5 +1,9 @@
 # Plenty Voice Recorder: status
 
+## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+
+- Recordings with none yet: no search or sort (one line and one button, Standard §6.2). e5302ba: Build 50075490837, Screens 50075490389, Household 50075490917 green.
+
 ## Version
 
 Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at fcb83c4`), on `main` and `rust`, VERSION_CODE 13 (APKs 131, 132, 133), on **Plenty Core 0.21.0** (f316b3d, Voice Recorder's pieces released). Before it: 0.20.3 (beta), Kotlin.
