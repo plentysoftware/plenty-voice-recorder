@@ -96,6 +96,20 @@ impl Bin {
         safe_file_name(&f).then_some(f)
     }
 
+    /// The recording an entry holds (its id).
+    pub fn recording_of(e: &BinEntry) -> Option<String> {
+        let o: Obj = json::object(&e.data)?;
+        let id = json::text(&o, "id");
+        (!id.is_empty()).then_some(id)
+    }
+
+    /// Whether a recording (its id) is waiting in the bin.
+    pub fn holds(&self, recording: &str) -> bool {
+        self.entries
+            .iter()
+            .any(|e| Bin::recording_of(e).as_deref() == Some(recording))
+    }
+
     /// Brings one back into `lib`: its id, and the file moves. None when there's nothing to bring back (it's left in
     /// the bin). `bin_dir` is where the bin's sound files are.
     pub fn restore(

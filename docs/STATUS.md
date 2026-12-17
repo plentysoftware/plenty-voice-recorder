@@ -147,6 +147,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (16 Dec 2026, `v0.21.0 at fcb83c4
   only with NEON (every Android 8 32-bit phone we know of has it).
 - 16 Dec (laptop pass): the **player's spoken place** is left as it is (see above: it updates for screen readers).
 - 16 Dec: the old Kotlin app/ removed (Declan); main gets it at the next release, when Build checks it. The root settings.gradle.kts, build.gradle.kts and gradle/libs.versions.toml went with it (the Rust build uses android/'s own); gradlew, gradle/wrapper and gradle.properties stay. tools/words.py read app/'s strings once; to run it again, take them from the old tag.
+- 17 Dec, Declan ("all yes"): **every app's backup carries the bin.** A backup zip adds `bin.json` (the bin's entries as 0.20.3 wrote them) and the bin's sounds as `bin/<file>`, which older builds pass over; bringing a backup in puts each entry back in the bin with its sound and deletion time (not ones here already, nor ones 30 days old), and never revives a recording waiting in this phone's bin. Also: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
 ## Held (waiting for Declan's go)
 
