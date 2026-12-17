@@ -7,13 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::path::Path;
 
 use jiff::tz::TimeZone;
-use recorder::export::{self, Contents};
+use recorder::export::{self, BinPart, Contents};
 use recorder::json::Obj;
 use recorder::recording::Recording;
 use recorder::words::{count, fill, w};
 use serde_json::Value;
 use zip::ZipArchive;
 
+use crate::bin::{Bin, KEEP_MS};
 use crate::state::Rec;
 use crate::Phone;
 
@@ -36,12 +37,13 @@ pub fn export<W: Write + Seek>(
     copy: bool,
 ) -> Result<usize, String> {
     let list = chosen(rec, ids);
-    export::pack(out, &list, copy, |r| {
-        let p = rec.sound(&r.id)?;
-        let f = std::fs::File::open(p).ok()?;
-        Some(Box::new(f) as Box<dyn Read>)
-    })
-    .map_err(|_| w("plenty_move_failed"))
+    export::pack(out, &list, copy, |r| open_sound(rec, r)).map_err(|_| w("plenty_move_failed"))
+}
+
+fn open_sound(rec: &Rec, r: &Recording) -> Option<Box<dyn Read>> {
+    let p = rec.sound(&r.id)?;
+    let f = std::fs::File::open(p).ok()?;
+    Some(Box::new(f) as Box<dyn Read>)
 }
 
 /// The zip's file name now.
@@ -94,6 +96,10 @@ pub fn import<R: Read + Seek>(
     let now = phone.now_ms();
     let mut added = 0;
     for (o, audio) in items {
+        // one waiting in this phone's bin stays there
+        if !copy && rec.bin.holds(&recorder::json::text(&o, "id")) {
+            continue;
+        }
         let tmp = rec
             .folders
             .recordings
@@ -129,8 +135,59 @@ pub fn import<R: Read + Seek>(
             }
         }
     }
+    bin_back(rec, &mut z, now);
     rec.save(now)?;
     Ok(export::added_words(added))
+}
+
+/// Puts a backup's bin entries back in the bin, each with its sound and the time it was deleted, leaving out ones
+/// already here (in the bin or among the recordings) and ones that have waited 30 days. A binned recording never
+/// comes back as a recording. Gives back how many went in.
+fn bin_back<R: Read + Seek>(rec: &mut Rec, z: &mut ZipArchive<R>, now: i64) -> usize {
+    let text = {
+        let Ok(f) = z.by_name(export::BIN_LIST) else {
+            return 0;
+        };
+        let mut s = String::new();
+        if f.take(export::MAX_LIST + 1).read_to_string(&mut s).is_err() {
+            return 0;
+        }
+        s
+    };
+    let Ok(entries) = plenty_store::takeover::read_bin(&text) else {
+        return 0;
+    };
+    let mut added = 0;
+    for e in entries {
+        let Some(id) = Bin::recording_of(&e) else {
+            continue;
+        };
+        if e.kind != recorder::recording::BIN_KIND
+            || now - e.at >= KEEP_MS
+            || rec.bin.entries.iter().any(|x| x.id == e.id)
+            || rec.bin.holds(&id)
+            || rec.lib.get(&id).is_some()
+        {
+            continue;
+        }
+        if let Some(f) = Bin::sound_of(&e) {
+            let tmp = rec.folders.bin.join(format!("{f}.tmp"));
+            let copied = z
+                .by_name(&format!("{}{f}", export::BIN_SOUNDS))
+                .ok()
+                .and_then(|mut entry| {
+                    let mut out = std::fs::File::create(&tmp).ok()?;
+                    std::io::copy(&mut entry, &mut out).ok()
+                });
+            if copied.is_none() || std::fs::rename(&tmp, rec.folders.bin.join(&f)).is_err() {
+                let _ = std::fs::remove_file(&tmp);
+            }
+        }
+        rec.bin.entries.push(e);
+        added += 1;
+    }
+    rec.bin.entries.sort_by_key(|e| std::cmp::Reverse(e.at));
+    added
 }
 
 /// A folder the person picked, to write into (the shell's document tree).
@@ -326,11 +383,27 @@ pub fn reset_settings(rec: &mut Rec) -> Result<(), String> {
     rec.save_settings()
 }
 
-/// A backup: the whole zip written to `tmp` (in the cache), for the shell to lock with the backup password as it
+/// A backup: the whole zip (the recycle bin too: its entries and their sounds, which an older build passes over)
+/// written to `tmp` (in the cache), for the shell to lock with the backup password as it
 /// copies it into the backup folder (Plenty Core's `schedule::lock`). Gives back its size.
 pub fn backup_to(rec: &Rec, tmp: &Path) -> Result<u64, String> {
     let f = std::fs::File::create(tmp).map_err(|_| w("plenty_move_failed"))?;
-    export(rec, f, None, false)?;
+    let bin = BinPart {
+        list: rec.bin.to_json().to_string(),
+        files: rec.bin.entries.iter().filter_map(Bin::sound_of).collect(),
+    };
+    export::pack_with_bin(
+        f,
+        &chosen(rec, None),
+        false,
+        |r| open_sound(rec, r),
+        Some(&bin),
+        |name| {
+            let f = std::fs::File::open(rec.folders.bin.join(name)).ok()?;
+            Some(Box::new(f) as Box<dyn Read>)
+        },
+    )
+    .map_err(|_| w("plenty_move_failed"))?;
     std::fs::metadata(tmp)
         .map(|m| m.len())
         .map_err(|_| w("plenty_move_failed"))
@@ -542,5 +615,60 @@ mod tests {
         assert_eq!(size_words(1_500_000_000), "1.5 GB");
         assert_eq!(size_words(120_400_000), "120 MB");
         assert_eq!(size_words(1), "1 KB");
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let now = 1_765_000_000_000;
+        let d1 = tempfile::tempdir().unwrap();
+        let mut rec = two(d1.path());
+        let (binned, _) = rec.delete(&["b-2".into()], now - 1000).unwrap();
+        assert_eq!(binned.len(), 1);
+        // one that has waited 30 days doesn't come back
+        let mut old = rec.bin.entries[0].clone();
+        old.id = "bin-old".into();
+        old.data = old.data.replace("b-2", "c-3");
+        old.at = now - KEEP_MS;
+        rec.bin.entries.push(old);
+        let tmp = d1.path().join("backup.zip");
+        backup_to(&rec, &tmp).unwrap();
+        let d2 = tempfile::tempdir().unwrap();
+        let mut other = Rec::open(d2.path()).unwrap();
+        let phone = P(AtomicI64::new(1));
+        import(
+            &mut other,
+            &phone,
+            std::fs::File::open(&tmp).unwrap(),
+            &|_| None,
+        )
+        .unwrap();
+        assert!(other.lib.get("a-1").is_some(), "the live one is live");
+        assert!(other.lib.get("b-2").is_none(), "the binned one isn't");
+        drop(other);
+        let mut other = Rec::open(d2.path()).unwrap();
+        assert_eq!(other.bin.entries.len(), 1, "it's back in the bin");
+        assert_eq!(other.bin.entries[0].id, binned[0]);
+        assert_eq!(other.bin.entries[0].at, now - 1000, "with the same time");
+        assert_eq!(
+            std::fs::read(other.folders.bin.join("b-2.m4a")).unwrap(),
+            b"Idea",
+            "and its sound"
+        );
+        // again: nothing new
+        import(
+            &mut other,
+            &phone,
+            std::fs::File::open(&tmp).unwrap(),
+            &|_| None,
+        )
+        .unwrap();
+        assert_eq!(other.bin.entries.len(), 1);
+        assert_eq!(other.lib.all().len(), 1);
+        // and it comes back from the bin with its sound
+        assert_eq!(
+            other.restore(&binned, now).unwrap(),
+            vec!["b-2".to_string()]
+        );
+        assert_eq!(std::fs::read(other.sound("b-2").unwrap()).unwrap(), b"Idea");
     }
 }

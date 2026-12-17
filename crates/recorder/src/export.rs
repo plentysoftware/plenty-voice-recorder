@@ -59,27 +59,76 @@ pub fn list_text(entries: Vec<Obj>, copy: bool) -> String {
     serde_json::to_string_pretty(&top).unwrap_or_default()
 }
 
+/// A backup's bin entries (0.20.3's bin file: `id`, `kind`, `title`, `detail`, `at`, `data`), beside the list. Older
+/// builds read only the list and the sounds it names, so they pass over the bin.
+pub const BIN_LIST: &str = "bin.json";
+/// Where a backup keeps the bin's sound files: `bin/<its file in the bin>`.
+pub const BIN_SOUNDS: &str = "bin/";
+
+/// The recycle bin a backup carries: its entries as 0.20.3's bin file, and the names of its sound files.
+#[derive(Debug, Clone, Default)]
+pub struct BinPart {
+    /// The entries' text.
+    pub list: String,
+    /// The bin's sound files to carry (plain names in the bin's folder).
+    pub files: Vec<String>,
+}
+
+fn sound_options(ext: &str) -> SimpleFileOptions {
+    let raw = RAW.contains(&ext.to_lowercase().as_str());
+    SimpleFileOptions::default()
+        .compression_method(CompressionMethod::Deflated)
+        .compression_level(Some(if raw { 9 } else { 1 }))
+        .large_file(true)
+}
+
 /// Writes the zip: each recording's sound (read from `open`, which gives None for one whose sound isn't here: it's
 /// left out), then the list. Returns how many went in.
 pub fn pack<W: Write + Seek>(
     out: W,
     list: &[&Recording],
     copy: bool,
+    open: impl FnMut(&Recording) -> Option<Box<dyn Read>>,
+) -> io::Result<usize> {
+    pack_with_bin(out, list, copy, open, None, |_| None)
+}
+
+/// Writes a backup's zip: as [`pack`], and the bin too (`bin`): each of its sound files (read from `open_bin`, which
+/// gives None for one that isn't here: it's left out) as `bin/<name>`, and its entries as [`BIN_LIST`].
+pub fn pack_with_bin<W: Write + Seek>(
+    out: W,
+    list: &[&Recording],
+    copy: bool,
     mut open: impl FnMut(&Recording) -> Option<Box<dyn Read>>,
+    bin: Option<&BinPart>,
+    mut open_bin: impl FnMut(&str) -> Option<Box<dyn Read>>,
 ) -> io::Result<usize> {
     let mut z = ZipWriter::new(out);
     let mut entries = Vec::new();
     for r in list {
         let Some(mut sound) = open(r) else { continue };
         let name = format!("recordings/{}", file_name(&r.id, &r.ext));
-        let raw = RAW.contains(&r.ext.to_lowercase().as_str());
-        let opts = SimpleFileOptions::default()
-            .compression_method(CompressionMethod::Deflated)
-            .compression_level(Some(if raw { 9 } else { 1 }))
-            .large_file(true);
-        z.start_file(name.clone(), opts).map_err(io::Error::other)?;
+        z.start_file(name.clone(), sound_options(&r.ext))
+            .map_err(io::Error::other)?;
         io::copy(&mut sound, &mut z)?;
         entries.push(entry(r, &name, copy));
+    }
+    if let Some(b) = bin {
+        for f in &b.files {
+            let Some(mut sound) = open_bin(f.as_str()) else {
+                continue;
+            };
+            let ext = f.rsplit('.').next().unwrap_or_default();
+            z.start_file(format!("{BIN_SOUNDS}{f}"), sound_options(ext))
+                .map_err(io::Error::other)?;
+            io::copy(&mut sound, &mut z)?;
+        }
+        z.start_file(
+            BIN_LIST,
+            SimpleFileOptions::default().compression_method(CompressionMethod::Deflated),
+        )
+        .map_err(io::Error::other)?;
+        z.write_all(b.list.as_bytes())?;
     }
     let n = entries.len();
     // the list last: an import finds it, then takes each sound
