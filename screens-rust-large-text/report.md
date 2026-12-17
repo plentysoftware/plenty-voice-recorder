@@ -100,7 +100,7 @@ None.
 - `039.png` large-text: Settings › Transcription › English-244, Download · 264 MB (over the page)
   - English-244, Download · 264 MB: opened a dialog
   - Import a model file: opened another app or Android's own screen
-  - More models on FUTO's site: opened another app or Android's own screen
+  - More models on FUTO's site: did nothing on screen
 - `040.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
 - `041.png` large-text: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
