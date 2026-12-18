@@ -5,6 +5,8 @@
     "rec_send_nearby": "Send to a device nearby",
     "rec_send_nearby_info": "A QR code for a device on the same Wi-Fi to scan in Plenty Voice Recorder. Encrypted, straight from this phone, with its transcript and markers.",
     "rec_perm_camera_why": "To scan QR codes: joining Plenty Connect, pairing with another device, and receiving a recording from another device. Never for photos.",
-    "rec_none_starred_hint": "Star a recording (in its details, or hold it) to find it here."
+    "rec_none_starred_hint": "Star a recording (in its details, or hold it) to find it here.",
+    "rec_none_hint": "Tap Record at the bottom to make one.",
+    "rec_transcribe_needs_model_info": "Download a speech model to transcribe (English-74, about 80 MB, is recommended)."
   }
 }

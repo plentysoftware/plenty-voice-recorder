@@ -16,7 +16,7 @@ pub const RECORDING: &str = "rec_recording";
 /// Transcription's page.
 pub const TRANSCRIPTION: &str = "rec_transcription";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 
 /// What Settings' main page holds (Plenty Core builds it in the fixed order).
 pub fn app() -> App {
@@ -64,6 +64,8 @@ pub fn app() -> App {
             ),
         ],
         bottom_bar: true,
+        // the app's file can carry a password and the Plenty Connect details
+        export: Default::default(),
     }
 }
 
@@ -73,7 +75,7 @@ pub fn credits() -> Vec<String> {
         "Slint (GPL-3.0)",
         "whisper.cpp 1.8.3 (MIT), through whisper-rs (Unlicense): speech recognition that runs on the phone",
         "FUTO's Whisper models (Apache-2.0): the transcription models",
-        "LAME (LGPL), through mp3lame-encoder (LGPL-3.0): the MP3 encoder",
+        "LAME 4.0 (LGPL), through mp3lame-encoder (LGPL-3.0): the MP3 encoder",
         "symphonia (MPL-2.0): reading sound files",
         "md-5 (MIT or Apache-2.0)",
         "ndk (MIT or Apache-2.0)",
@@ -510,7 +512,8 @@ pub fn page(s: &Obj, id: &str, a: Allowed, m: &Mics, st: &ModelState) -> Option<
 pub fn your_data(space: &[(String, String)]) -> Vec<Section> {
     let mut sp: Vec<Row> = space
         .iter()
-        .map(|(k, v)| make::action(k, None, "rec_space_row", Some(v), false))
+        // plain lines: they looked tappable and did nothing (the alignment findings)
+        .map(|(k, v)| make::note(&format!("{k}: {v}")))
         .collect();
     sp.insert(0, make::note(&w("rec_storage_note")));
     vec![

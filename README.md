@@ -404,7 +404,7 @@ whisper.cpp (for transcription) and LAME (for MP3) are built from source by `car
 
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), through [whisper-rs](https://codeberg.org/tazz4843/whisper-rs) (Unlicense): transcription on the phone.
 - [FUTO's Whisper models](https://keyboard.futo.tech/voice-input-models) (Apache-2.0, fine-tuned from OpenAI's Whisper): downloaded from FUTO only when you choose one. None comes with the app.
-- [LAME](https://lame.sourceforge.io) 3.100 (LGPL-2.0), through [mp3lame-encoder](https://github.com/DoumanAsh/mp3lame-encoder) (LGPL-3.0): MP3 recording.
+- [LAME](https://lame.sourceforge.io) 4.0 (LGPL-2.0), through [mp3lame-encoder](https://github.com/DoumanAsh/mp3lame-encoder) (LGPL-3.0): MP3 recording.
 - [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading recordings to play, trim and transcribe them.
 
 Every library it uses, with its licence: [the credits page](https://plentysoftware.org/apps/credits/).

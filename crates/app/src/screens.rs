@@ -509,23 +509,28 @@ fn open_new(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let next = st.r().lib.next_name(&w("rec_recording_word"));
     win.set_n_name(SharedString::new());
     win.set_n_name_hint(next.into());
+    win.set_n_details_open(false);
     show_new(win, st, phone);
     win.set_screen(11);
-    // the first recording ever asks about transcription first
-    let asked = recorder::settings::flag(&settings, "asked_transcription");
-    if !asked {
-        let _ = st.r().set("asked_transcription", true.into());
-        confirm(
-            win,
-            st,
-            "ask_transcribe",
-            &w("rec_ask_transcribe_title"),
-            &w("rec_ask_transcribe_body"),
-            &w("rec_ask_transcribe_yes"),
-            &w("rec_ask_transcribe_no"),
-            false,
-        );
+}
+
+/// After the first recording ever is saved, the question about transcription (it came before the recorder, so a
+/// question stood between Record and recording: the click-through).
+fn ask_transcription_once(win: &RecorderWindow, st: &mut Ui) {
+    if recorder::settings::flag(&st.r().settings, "asked_transcription") {
+        return;
     }
+    let _ = st.r().set("asked_transcription", true.into());
+    confirm(
+        win,
+        st,
+        "ask_transcribe",
+        &w("rec_ask_transcribe_title"),
+        &w("rec_ask_transcribe_body"),
+        &w("rec_ask_transcribe_yes"),
+        &w("rec_ask_transcribe_no"),
+        false,
+    );
 }
 
 fn show_new(win: &RecorderWindow, st: &Ui, phone: &dyn AppPhone) {
@@ -583,6 +588,13 @@ fn show_new(win: &RecorderWindow, st: &Ui, phone: &dyn AppPhone) {
         value: mic_word.into(),
         tappable: true,
     });
+    let summary: Vec<String> = rows
+        .iter()
+        .filter(|r| r.tappable)
+        .map(|r| r.value.to_string())
+        .collect();
+    win.set_n_summary(summary.join(" · ").into());
+    win.set_n_change(w("rec_change_this").into());
     win.set_n_rows(ModelRc::new(VecModel::from(rows)));
     win.set_n_note(
         if st.s.mic.1 {
@@ -781,6 +793,7 @@ fn saved(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone) {
     } else {
         say(win, Some(words));
     }
+    ask_transcription_once(win, st);
 }
 
 // ---------------------------------------------------------------- a recording
@@ -2421,7 +2434,7 @@ pub(crate) fn confirmed(
         }
         "ask_transcribe" => {
             let _ = st.r().set("transcription", true.into());
-            st.s.back_to = 11;
+            st.s.back_to = win.get_screen();
             open_settings_page(win, st, phone, crate::pages::TRANSCRIPTION);
             true
         }

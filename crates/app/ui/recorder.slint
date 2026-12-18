@@ -346,6 +346,10 @@ export component RecorderWindow inherits PlentyWindow {
     in property <string> n-name-hint;
     in-out property <string> n-name;
     in property <string> n-this-label;
+    // the recording's settings in one line until tapped (the click-through: five settings stood before Record)
+    in-out property <bool> n-details-open: false;
+    in property <string> n-summary;
+    in property <string> n-change;
     in property <[RDetail]> n-rows;
     in property <string> n-note;
     in property <string> n-tr-label;
@@ -874,7 +878,8 @@ export component RecorderWindow inherits PlentyWindow {
                     spacing: PlentyTheme.gap;
                     TextBox { label: root.n-name-label; hint: root.n-name-hint; text <=> root.n-name; }
                     Label { text: root.n-this-label; }
-                    Card { DetailRows { rows: root.n-rows; tapped(i) => { root.n-row-tapped(i); } } }
+                    if !root.n-details-open: Card { Row { label: root.n-summary; line: root.n-change; opens: true; clicked => { root.n-details-open = true; } } }
+                    if root.n-details-open: Card { DetailRows { rows: root.n-rows; tapped(i) => { root.n-row-tapped(i); } } }
                     if root.n-note != "": Text { text: root.n-note; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
                     Label { text: root.n-tr-label; }
                     Card {
