@@ -4,177 +4,159 @@
 
 None.
 
+The app's language: en-AU.
+Made-up content: tools/screens_seed.sh (done).
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
-- `001.png` sideways: first open 1
-- `002.png` sideways: main screen
-- `003.png` sideways: Settings
-- `004.png` sideways: Settings › Plenty Connect
+- `001.png` sideways: main screen
+- `002.png` sideways: Settings
+- `003.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `004.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` sideways: Settings › Other ways to sync
+- `005.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `006.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `008.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `011.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `009.png` sideways: Settings › Your data
   - Your data: opened Your data
-- `012.png` sideways: Settings › Your data › Choose what to export (over the page)
-  - Choose what to export: opened a dialog
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `013.png` sideways: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-  - Save to a folder: opened another app or Android's own screen
-  - Share: opened another app or Android's own screen
-- `014.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
-  - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
+  - Transfer between devices: did nothing on screen
   - Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).: opened another app or Android's own screen
   - Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.: opened another app or Android's own screen
   - Save recordings to a folder: opened another app or Android's own screen
   - Add recordings from a folder: opened another app or Android's own screen
-  - Recordings, Nothing yet.: did nothing on screen
-  - Recycle bin, Nothing yet.: did nothing on screen
-  - Transcription models, Nothing yet.: did nothing on screen
-  - Waiting to be transcribed, Nothing yet.: did nothing on screen
-  - Waveforms, Nothing yet.: did nothing on screen
-- `015.png` sideways: Settings › Your data › What's stored (over the page)
+- `010.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `016.png` sideways: Settings › Backups
+- `011.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `017.png` sideways: Settings › Backups › How often, Every day (over the page)
+- `012.png` sideways: Settings › Backups › How often, Every day (over the page)
   - How often, Every day: opened a dialog
-- `018.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `019.png` sideways: Settings › Backups › Password for backups (switched)
+- `013.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `014.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `020.png` sideways: Settings › Backups › Cancel (over the page)
+- `015.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `021.png` sideways: Settings › Backups › Back up now, Never (over the page)
-  - Back up now, Never: changed the page
-- `022.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `023.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `024.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `025.png` sideways: Settings › Recording
+  - Back up now, Never: did nothing on screen
+  - Recycle bin: did nothing on screen
+- `016.png` sideways: Settings › Recording
   - Recording: opened Recording
-- `026.png` sideways: Settings › Recording › Format, M4A: small, plays everywhere (over the page)
+- `017.png` sideways: Settings › Recording › Format, M4A: small, plays everywhere (over the page)
   - Format, M4A: small, plays everywhere: opened a dialog
-- `027.png` sideways: Settings › Recording › Quality, High · 128 kbps (over the page)
-  - Quality, High · 128 kbps: opened a dialog
-- `028.png` sideways: Settings › Recording › Channels, Mono (one channel) (over the page)
+  - Quality, High · 128 kbps: did nothing on screen
+- `018.png` sideways: Settings › Recording › Channels, Mono (one channel) (over the page)
   - Channels, Mono (one channel): opened a dialog
-- `029.png` sideways: Settings › Recording › Microphone, Automatic (over the page)
+- `019.png` sideways: Settings › Recording › Microphone, Automatic (over the page)
   - Microphone, Automatic: opened a dialog
-- `030.png` sideways: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
+- `020.png` sideways: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
   - Keep the screen on. While the recording screen is open.: switched on, then back
-- `031.png` sideways: Settings › Recording › Keep the screen on (switched)
+- `021.png` sideways: Settings › Recording › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `032.png` sideways: Settings › Recording › Start recording straight away (switched)
+- `022.png` sideways: Settings › Recording › Start recording straight away (switched)
   - Start recording straight away: switched on, then back
   - Save where each recording was made: opened another app or Android's own screen
-- `033.png` sideways: Settings › Recording › Skip silence (switched)
-  - Skip silence: switched on, then back
-- `034.png` sideways: Settings › Transcription
-  - Transcription: opened Transcription
-- `035.png` sideways: Settings › Transcription › Transcription (switched)
-  - Transcription: switched on, then back
-- `036.png` sideways: Settings › Transcription › Start transcribing when recording starts (switched)
-  - Start transcribing when recording starts: switched on, then back
-- `037.png` sideways: Settings › Transcription › English-39, Download · 44 MB (over the page)
-  - English-39, Download · 44 MB: opened a dialog
-- `038.png` sideways: Settings › Transcription › English-74 (recommended), Download · 82 MB (over the page)
-  - English-74 (recommended), Download · 82 MB: opened a dialog
-- `039.png` sideways: Settings › Transcription › English-244, Download · 264 MB (over the page)
-  - English-244, Download · 264 MB: opened a dialog
-  - Import a model file: opened another app or Android's own screen
-  - More models on FUTO's site: did nothing on screen
-- `040.png` sideways: Settings › Notifications
+- `023.png` sideways: Settings › Recording › Skip silence (switched)
+  - Skip silence: switched (no change shown), then back
+  - Transcription: did nothing on screen
+- `024.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `041.png` sideways: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
+- `025.png` sideways: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
   - While recording. With Pause, Mark and Save: switched on, then back
-- `042.png` sideways: Settings › Notifications › While recording (switched)
+- `026.png` sideways: Settings › Notifications › While recording (switched)
   - While recording: switched on, then back
-- `043.png` sideways: Settings › Notifications › Transcribing. How far it has got, with Stop (switched)
+- `027.png` sideways: Settings › Notifications › Transcribing. How far it has got, with Stop (switched)
   - Transcribing. How far it has got, with Stop: switched on, then back
-- `044.png` sideways: Settings › Notifications › Transcribing (switched)
+- `028.png` sideways: Settings › Notifications › Transcribing (switched)
   - Transcribing: switched on, then back
-- `045.png` sideways: Settings › Notifications › When a recording stops by itself. The phone filled up, or the app was closed (switched)
+- `029.png` sideways: Settings › Notifications › When a recording stops by itself. The phone filled up, or the app was closed (switched)
   - When a recording stops by itself. The phone filled up, or the app was closed: switched on, then back
-- `046.png` sideways: Settings › Notifications › When a recording stops by itself (switched)
+- `030.png` sideways: Settings › Notifications › When a recording stops by itself (switched)
   - When a recording stops by itself: switched on, then back
-  - Notification settings: opened another app or Android's own screen
-- `047.png` sideways: Settings › Permissions
-  - Permissions: opened Permissions
-  - Microphone, Not allowed. To record when you tap Record, from the phone's microphone or one you plug in or pair. Nothing is recorded otherwise.: opened another app or Android's own screen
-  - Camera, Not allowed. To scan QR codes: joining Plenty Connect, pairing with another device, and receiving a recording from another device. Never for photos.: opened another app or Android's own screen
-  - Where, Not allowed. To save where each recording was made, only if you switch on Save where it was recorded (Settings, Recording). It goes nowhere but your own server and your other phone, and nobody else sees it.: opened another app or Android's own screen
-  - App permissions: opened another app or Android's own screen
-- `048.png` sideways: Settings › Make it yours
+  - Notification settings: did nothing on screen
+  - Permissions: did nothing on screen
+- `031.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `049.png` sideways: Settings › Make it yours › Add a widget (over the page)
+- `032.png` sideways: Settings › Make it yours › Add a widget (over the page)
   - Add a widget: opened a dialog
   - Add Quick record to the home screen: opened another app or Android's own screen
-- `050.png` sideways: Settings › Make it yours › Add Quick record to quick settings (over the page)
+- `033.png` sideways: Settings › Make it yours › Add Quick record to quick settings (over the page)
   - Add Quick record to quick settings: opened a dialog
-- `051.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `034.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `052.png` sideways: Settings › Make it yours › Theme, True black (over the page)
-  - Theme, True black: opened a dialog
-- `053.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - Theme, True black: did nothing on screen
+- `035.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `054.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `036.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `055.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `037.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `056.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `038.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `057.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `039.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `058.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+- `040.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `059.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `041.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `060.png` sideways: Settings › Accessibility
-  - Accessibility: opened Accessibility
-- `061.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
-  - Text size, Normal: opened a dialog
-- `062.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
-  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `063.png` sideways: Settings › Accessibility › Bold text (switched)
-  - Bold text: switched on, then back
-- `064.png` sideways: Settings › Accessibility › High contrast (switched)
-  - High contrast: switched on, then back
-- `065.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
-  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `066.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
-  - Easier reading spacing: switched on, then back
-- `067.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
-  - Show ticks on switches: switched on, then back
-- `068.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
-  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `069.png` sideways: Settings › Accessibility › Bigger buttons (switched)
-  - Bigger buttons: switched on, then back
-- `070.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
-  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `071.png` sideways: Settings › Accessibility › No swiping (switched)
-  - No swiping: switched on, then back
-- `072.png` sideways: Settings › Accessibility › Less motion (switched)
-  - Less motion: switched on, then back
-- `073.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
-  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `074.png` sideways: Settings › Accessibility › Messages stay longer (switched)
-  - Messages stay longer: switched on, then back
-  - Phone's accessibility settings: opened another app or Android's own screen
+  - Accessibility: did nothing on screen
+- `042.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `043.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `044.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `045.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `046.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `047.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `048.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `049.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `050.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `051.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `052.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `053.png` sideways: Settings › Format
+  - Format: opened Format
+- `054.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `055.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `056.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `057.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `058.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `059.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+  - Help: opened another app or Android's own screen
+- `060.png` sideways: Settings › About
+  - About: opened About
+- `061.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `062.png` sideways: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
