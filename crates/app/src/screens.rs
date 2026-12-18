@@ -830,6 +830,10 @@ pub(crate) fn open_recording(
     }
     find_changed(st, find.as_deref().unwrap_or(""));
     show_recording(win, st, phone);
+    // two columns: another recording chosen from the list beside it opens at the same depth (Plenty Core 0.33.0)
+    if win.get_screen() == 10 {
+        win.invoke_refocus();
+    }
     win.set_screen(10);
 }
 
@@ -2535,18 +2539,63 @@ pub(crate) fn ticks_done(
 }
 
 fn export_all(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone) {
-    let name = recorder_logic::data::export_name(phone.now(), &tz());
+    export_or_ask(win, st, phone, false);
+}
+
+/// Export everything, saved (or shared): with Lock exports and backups on (the privacy round), a password first.
+fn export_or_ask(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone, share: bool) {
+    if plenty_shell::privacy_round::lock_exports() {
+        st.pass_for = if share { "lock:share" } else { "lock:save" }.into();
+        crate::ask_password(
+            win,
+            &w("plenty_protect_title"),
+            &w("plenty_protect_body"),
+            &w("ok"),
+        );
+        return;
+    }
+    export_out(win, st, phone, share, None);
+}
+
+/// The app's zip made, locked in the age format when a password is given, then saved where the person picks (or
+/// shared).
+pub(crate) fn export_out(
+    win: &RecorderWindow,
+    st: &Ui,
+    phone: &dyn AppPhone,
+    share: bool,
+    password: Option<&str>,
+) {
+    let mut name = recorder_logic::data::export_name(phone.now(), &tz());
     let tmp = phone.cache().unwrap_or_else(std::env::temp_dir).join(&name);
     let made = std::fs::File::create(&tmp)
         .map_err(|_| w("plenty_move_failed"))
         .and_then(|f| recorder_logic::data::export(&st.r(), f, None, false));
+    let made = match (made, password) {
+        (Ok(_), Some(p)) => plenty_shell::privacy_round::lock_file(&tmp, p).map(|locked| {
+            name = plenty_privacy::lock::locked_name(&name);
+            locked
+        }),
+        (Ok(_), None) => Ok(tmp),
+        (Err(e), _) => Err(e),
+    };
+    let mime = if password.is_some() {
+        "application/octet-stream"
+    } else {
+        "application/zip"
+    };
     match made {
-        Ok(_) => {
+        Ok(path) if share => {
+            if let Err(e) = phone.share_paths(&[(path, mime.into())]) {
+                say(win, Some(e));
+            }
+        }
+        Ok(path) => {
             let w3 = win.as_weak();
             phone.save_file(
                 &name,
-                "application/zip",
-                tmp,
+                mime,
+                path,
                 Box::new(move |ok| {
                     let _ = slint::invoke_from_event_loop(move || {
                         if let (Some(win), true) = (w3.upgrade(), ok) {
@@ -2877,17 +2926,7 @@ pub(crate) fn settings_action(
             );
         }
         "rec_export_all" | "move_save" => export_all(win, st, phone),
-        "move_share" => {
-            let name = recorder_logic::data::export_name(phone.now(), &tz());
-            let tmp = phone.cache().unwrap_or_else(std::env::temp_dir).join(&name);
-            let made = std::fs::File::create(&tmp)
-                .map_err(|_| w("plenty_move_failed"))
-                .and_then(|f| recorder_logic::data::export(&st.r(), f, None, false));
-            match made.and_then(|_| phone.share_paths(&[(tmp, "application/zip".into())])) {
-                Ok(()) => {}
-                Err(e) => say(win, Some(e)),
-            }
-        }
+        "move_share" => export_or_ask(win, st, phone, true),
         "move_nearby" => {
             let Some((host, package)) = phone.nearby() else {
                 say(win, Some(w("plenty_move_no_wifi")));

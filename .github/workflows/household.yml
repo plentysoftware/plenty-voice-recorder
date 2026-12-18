@@ -71,7 +71,10 @@ jobs:
         run: |
           PLENTY_TEST_FIXTURES=1 NODE_ENV=test nohup node --disable-warning=ExperimentalWarning test/blackbox/start-node.mjs 18990 > "$GITHUB_WORKSPACE/server.log" 2>&1 &
           for i in $(seq 1 50); do curl -sf http://127.0.0.1:18990/api/v1/health > /dev/null && break; sleep 0.5; done
-          link=$(PLENTY_TEST_URL=http://127.0.0.1:18990 PLENTY_CONNECT_DIR="$PWD" node "$GITHUB_WORKSPACE/tools/screens-household.mjs")
+          # the web page's sign-in is kept for the walk after a reinstall, which asks for a new code (a code joins once
+          # and lasts 15 minutes)
+          echo "PLENTY_HOUSEHOLD_STATE=$GITHUB_WORKSPACE/.household-state.json" >> "$GITHUB_ENV"
+          link=$(PLENTY_HOUSEHOLD_STATE="$GITHUB_WORKSPACE/.household-state.json" PLENTY_TEST_URL=http://127.0.0.1:18990 PLENTY_CONNECT_DIR="$PWD" node "$GITHUB_WORKSPACE/tools/screens-household.mjs")
           echo "PLENTY_SCREENS_JOIN=$link" >> "$GITHUB_ENV"
       - name: Join it and go through every screen
         uses: reactivecircus/android-emulator-runner@v2
@@ -83,10 +86,11 @@ jobs:
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: |
             adb install -r household.apk
-            bash -c 'set -o pipefail; PLENTY_SCREENS_BEFORE=tools/screens_seed.sh PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.recorder.debug out 2>&1 | tee -a build.log'
+            bash -c 'set -o pipefail; PLENTY_SCREENS_BEFORE=tools/screens_seed.sh PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.recorder.debug out 2>&1 | tee -a build.log' || touch first-walk-problems
             adb uninstall org.plentysoftware.recorder.debug
             adb install household.apk
-            bash -c 'set -o pipefail; PLENTY_SEED_RECORDINGS=0 PLENTY_SCREENS_BEFORE=tools/screens_seed.sh PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.recorder.debug out-reinstall 2>&1 | tee -a build.log'
+            bash -c 'set -o pipefail; PLENTY_SCREENS_JOIN="$(node tools/household-code-again.mjs)" PLENTY_SEED_RECORDINGS=0 PLENTY_SCREENS_BEFORE=tools/screens_seed.sh PLENTY_SCREEN_VARIANTS=normal python3 plenty-core/tools/screens.py org.plentysoftware.recorder.debug out-reinstall 2>&1 | tee -a build.log'
+            test ! -f first-walk-problems
       - name: Save the screenshots and report
         if: always()
         env:
