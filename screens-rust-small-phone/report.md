@@ -4,177 +4,221 @@
 
 None.
 
+The app's language: en-AU.
+Made-up content: tools/screens_seed.sh (done).
+
 ## small-phone
 
-- `001.png` small-phone: first open 1
-- `002.png` small-phone: main screen
-- `003.png` small-phone: Settings
-- `004.png` small-phone: Settings › Plenty Connect
+- `001.png` small-phone: main screen
+- `002.png` small-phone: Settings
+- `003.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
+- `004.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` small-phone: Settings › Other ways to sync
+- `005.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+- `006.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `007.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+- `008.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `009.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `011.png` small-phone: Settings › Your data
+- `010.png` small-phone: Settings › Your data
   - Your data: opened Your data
-- `012.png` small-phone: Settings › Your data › Choose what to export (over the page)
+- `011.png` small-phone: Settings › Your data › Choose what to export (over the page)
   - Choose what to export: opened a dialog
   - Choose what to import: opened another app or Android's own screen
-- `013.png` small-phone: Settings › Your data › Transfer between devices
+- `012.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: opened another app or Android's own screen
+  - Save to a folder: did nothing on screen
   - Share: opened another app or Android's own screen
-- `014.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `013.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
+  - Scan another device's code: did nothing on screen
   - Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).: opened another app or Android's own screen
   - Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.: opened another app or Android's own screen
   - Save recordings to a folder: opened another app or Android's own screen
   - Add recordings from a folder: opened another app or Android's own screen
-  - Recordings, Nothing yet.: did nothing on screen
-  - Recycle bin, Nothing yet.: did nothing on screen
-  - Transcription models, Nothing yet.: did nothing on screen
-  - Waiting to be transcribed, Nothing yet.: did nothing on screen
-  - Waveforms, Nothing yet.: did nothing on screen
-- `015.png` small-phone: Settings › Your data › What's stored (over the page)
+- `014.png` small-phone: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `016.png` small-phone: Settings › Backups
+- `015.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `017.png` small-phone: Settings › Backups › How often, Every day (over the page)
+- `016.png` small-phone: Settings › Backups › How often, Every day (over the page)
   - How often, Every day: opened a dialog
-- `018.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `017.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `019.png` small-phone: Settings › Backups › Password for backups (switched)
+- `018.png` small-phone: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `020.png` small-phone: Settings › Backups › Cancel (over the page)
+- `019.png` small-phone: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `021.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+- `020.png` small-phone: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `022.png` small-phone: Settings › Recycle bin
+- `021.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `023.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `022.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `024.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+- `023.png` small-phone: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` small-phone: Settings › Recording
+- `024.png` small-phone: Settings › Recording
   - Recording: opened Recording
-- `026.png` small-phone: Settings › Recording › Format, M4A: small, plays everywhere (over the page)
+- `025.png` small-phone: Settings › Recording › Format, M4A: small, plays everywhere (over the page)
   - Format, M4A: small, plays everywhere: opened a dialog
-- `027.png` small-phone: Settings › Recording › Quality, High · 128 kbps (over the page)
+- `026.png` small-phone: Settings › Recording › Quality, High · 128 kbps (over the page)
   - Quality, High · 128 kbps: opened a dialog
-- `028.png` small-phone: Settings › Recording › Channels, Mono (one channel) (over the page)
+- `027.png` small-phone: Settings › Recording › Channels, Mono (one channel) (over the page)
   - Channels, Mono (one channel): opened a dialog
-- `029.png` small-phone: Settings › Recording › Microphone, Automatic (over the page)
+- `028.png` small-phone: Settings › Recording › Microphone, Automatic (over the page)
   - Microphone, Automatic: opened a dialog
-- `030.png` small-phone: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
+- `029.png` small-phone: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
   - Keep the screen on. While the recording screen is open.: switched on, then back
-- `031.png` small-phone: Settings › Recording › Keep the screen on (switched)
+- `030.png` small-phone: Settings › Recording › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `032.png` small-phone: Settings › Recording › Start recording straight away (switched)
+- `031.png` small-phone: Settings › Recording › Start recording straight away (switched)
   - Start recording straight away: switched on, then back
   - Save where each recording was made: opened another app or Android's own screen
-- `033.png` small-phone: Settings › Recording › Skip silence (switched)
+- `032.png` small-phone: Settings › Recording › Skip silence (switched)
   - Skip silence: switched on, then back
-- `034.png` small-phone: Settings › Transcription
+- `033.png` small-phone: Settings › Transcription
   - Transcription: opened Transcription
-- `035.png` small-phone: Settings › Transcription › Transcription (switched)
+- `034.png` small-phone: Settings › Transcription › Transcription (switched)
   - Transcription: switched on, then back
-- `036.png` small-phone: Settings › Transcription › Start transcribing when recording starts (switched)
+- `035.png` small-phone: Settings › Transcription › Start transcribing when recording starts (switched)
   - Start transcribing when recording starts: switched on, then back
-- `037.png` small-phone: Settings › Transcription › English-39, Download · 44 MB (over the page)
-  - English-39, Download · 44 MB: opened a dialog
-- `038.png` small-phone: Settings › Transcription › English-74 (recommended), Download · 82 MB (over the page)
+  - English-39, Download · 44 MB: did nothing on screen
+- `036.png` small-phone: Settings › Transcription › English-74 (recommended), Download · 82 MB (over the page)
   - English-74 (recommended), Download · 82 MB: opened a dialog
-- `039.png` small-phone: Settings › Transcription › English-244, Download · 264 MB (over the page)
+- `037.png` small-phone: Settings › Transcription › English-244, Download · 264 MB (over the page)
   - English-244, Download · 264 MB: opened a dialog
   - Import a model file: opened another app or Android's own screen
   - More models on FUTO's site: opened another app or Android's own screen
-- `040.png` small-phone: Settings › Notifications
+- `038.png` small-phone: Settings › Notifications
   - Notifications: opened Notifications
-- `041.png` small-phone: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
+- `039.png` small-phone: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
   - While recording. With Pause, Mark and Save: switched on, then back
-- `042.png` small-phone: Settings › Notifications › While recording (switched)
+- `040.png` small-phone: Settings › Notifications › While recording (switched)
   - While recording: switched on, then back
-- `043.png` small-phone: Settings › Notifications › Transcribing. How far it has got, with Stop (switched)
+- `041.png` small-phone: Settings › Notifications › Transcribing. How far it has got, with Stop (switched)
   - Transcribing. How far it has got, with Stop: switched on, then back
-- `044.png` small-phone: Settings › Notifications › Transcribing (switched)
+- `042.png` small-phone: Settings › Notifications › Transcribing (switched)
   - Transcribing: switched on, then back
-- `045.png` small-phone: Settings › Notifications › When a recording stops by itself. The phone filled up, or the app was closed (switched)
+- `043.png` small-phone: Settings › Notifications › When a recording stops by itself. The phone filled up, or the app was closed (switched)
   - When a recording stops by itself. The phone filled up, or the app was closed: switched on, then back
-- `046.png` small-phone: Settings › Notifications › When a recording stops by itself (switched)
+- `044.png` small-phone: Settings › Notifications › When a recording stops by itself (switched)
   - When a recording stops by itself: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `047.png` small-phone: Settings › Permissions
+- `045.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Microphone, Not allowed. To record when you tap Record, from the phone's microphone or one you plug in or pair. Nothing is recorded otherwise.: opened another app or Android's own screen
   - Camera, Not allowed. To scan QR codes: joining Plenty Connect, pairing with another device, and receiving a recording from another device. Never for photos.: opened another app or Android's own screen
   - Where, Not allowed. To save where each recording was made, only if you switch on Save where it was recorded (Settings, Recording). It goes nowhere but your own server and your other phone, and nobody else sees it.: opened another app or Android's own screen
-  - App permissions: opened another app or Android's own screen
-- `048.png` small-phone: Settings › Make it yours
+  - App permissions: did nothing on screen
+- `046.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `049.png` small-phone: Settings › Make it yours › Add a widget (over the page)
+- `047.png` small-phone: Settings › Make it yours › Add a widget (over the page)
   - Add a widget: opened a dialog
   - Add Quick record to the home screen: did nothing on screen
-- `050.png` small-phone: Settings › Make it yours › Add Quick record to quick settings (over the page)
+- `048.png` small-phone: Settings › Make it yours › Add Quick record to quick settings (over the page)
   - Add Quick record to quick settings: opened a dialog
-- `051.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+- `049.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `052.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
+- `050.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `053.png` small-phone: Settings › Make it yours › App colour (a list of 10)
-  - App colour: opened a list of 10 choices
-- `054.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - App colour: did nothing on screen
+- `051.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `055.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `052.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `056.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `053.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `057.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `054.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `058.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `055.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `059.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `056.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `060.png` small-phone: Settings › Accessibility
+- `057.png` small-phone: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `061.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+- `058.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `062.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `059.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `063.png` small-phone: Settings › Accessibility › Bold text (switched)
+- `060.png` small-phone: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `064.png` small-phone: Settings › Accessibility › High contrast (switched)
+- `061.png` small-phone: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `065.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `062.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `066.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+- `063.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `067.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+- `064.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `068.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `065.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `069.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+- `066.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `070.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `067.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `071.png` small-phone: Settings › Accessibility › No swiping (switched)
+- `068.png` small-phone: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `072.png` small-phone: Settings › Accessibility › Less motion (switched)
+- `069.png` small-phone: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `073.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `070.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `074.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+- `071.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
+- `072.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `073.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `074.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `075.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `076.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `077.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `078.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `079.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `080.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `081.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `082.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `083.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `084.png` small-phone: Settings › Format
+  - Format: opened Format
+- `085.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `086.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `087.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `088.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `089.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `090.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+  - Help: opened another app or Android's own screen
+- `091.png` small-phone: Settings › About
+  - About: opened About
+- `092.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `093.png` small-phone: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
