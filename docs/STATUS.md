@@ -1,8 +1,53 @@
 # Plenty Voice Recorder: status
 
-## Alignment round (18 Dec, on `rust`, goes out with 0.22.0)
+## 0.22.0 ready (18 Dec 2026, on `rust`; the main session releases)
 
-- Recordings with none yet: no search or sort (one line and one button, Standard §6.2). e5302ba: Build 50075490837, Screens 50075490389, Household 50075490917 green.
+On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad, from 0.21.0; v0.32.0 is the same code). VERSION_CODE 14 (APKs 141, 142, 143). Release note: `.github/release-note.md`. Runs: **paused 18 Dec (laptop heat) while the code commit's (1ca8e72) Build, Screens and Household ran on GitHub; not yet seen green. Next: check those runs, fix anything red, fill in the run ids here.** Code, version, release note and this list are done.
+
+**Plenty Core 0.32.0's changes, done:**
+- `Tapped::Move(m)` answered as the moves were before; `Tapped::Open(url)` opens Help's Plenty Software row.
+- **The restore:** nothing to hand Plenty Connect. Voice Recorder's records keep their own ids (0.20.3's, not this install's prefix) and a new install pulls from the start, so your own recordings already come back after a reinstall or on a new phone, as yours (`owner_here`), their sound fetched when played; `AppInfo` already sent `group` and `install` (the same device after leaving and joining again). Household now proves it: made-up recordings go up, the app is uninstalled, installed and joined again, and walked again.
+- Slint from `plenty-core/tools/slint.sh` (Build, Release, Screens, Household); `../../../slint/…` paths; licence `GPL-3.0-only`.
+- From Core 0.21.0: `privacy` in `Ctx`, `export` in `settings::App`; Privacy and security is Plenty Core's own page again (the app's copy of it, without the privacy round's rows, is gone).
+- **The privacy round's pieces:** Offline mode, a proxy or Tor (Orbot) for the speech models, What this app sent (`sent.json` beside the store; Clear this list), Is this app genuine? in About.
+- Screens: `PLENTY_SCREENS_BEFORE=tools/screens_seed.sh` (screenshots allowed, plus three made-up recordings with a note, a mark, a star and a transcript line, as 0.20.3's files), 180 minutes; Household: the seed before the first start (its pictures show the app) and the reinstall walk; Gradle with 4 GB.
+
+**Findings fixed** (Phone click-through 1.2.0 §21; alignment findings part 2 §3):
+- UI 2 and 3: New recording's five settings sit in one line ("M4A · High · 128 kbps · 44.1 kHz · Mono · Automatic", tap to change them) so Record is the first thing to press; the "Transcribe your recordings?" question comes after the first recording is saved, not between Record and recording. The Record tab stays the recorder's screen with Back to where it came from (the handover's action tab).
+- UI 4: the empty list says "Tap Record at the bottom to make one."
+- Missing 5: the transcription rows name the recommended model's size ("English-74, about 80 MB"); the question already did.
+- Part 2 §3.3: Your data's storage lines are plain lines (they looked tappable and did nothing). §3.4: LAME is 4.0 (mp3lame-sys 0.2.0 bundles `lame-4.0`, `LAME_MAJOR_VERSION 4`): About and the README say so (plenty-fdroid's `apps.py` still says 3.100: the main session's).
+- Broken 1 (Join with the camera denied): **left for Plenty Core 0.33.0's Join Plenty Connect flow** (the brief, step 5).
+
+**Feature parity (0.22.0)** — 0.20.3's README and screens, the handover 1.2.0, the family review answers and the Standard 3.3.0:
+- [x] One tap to record from the app, the Quick record widget, the Record widget and the Quick Settings tile; pause, carry on, mark, save or discard; pauses for a call
+- [x] M4A, WAV, FLAC, MP3 (LAME 4.0), 3GP; 8 to 48 kHz; mono or stereo; quality
+- [x] Any microphone, Bluetooth noted; noise reduction and steady volume where the phone has them
+- [x] Keeps recording with the screen off or the app swiped away (the recording service)
+- [x] Transcription on the phone, as you record or later; English-39, -74 (recommended), -244 with one tap, or import your own; the newer-phone check; 32-bit phones with NEON
+- [x] Transcripts: tap a time to play, fix a word, delete a line, copy, share, save as .txt, timed .txt, .srt, .vtt; search finds words inside
+- [x] Details: description, who and on what, format, rate, channels, bit rate, length, size, when, where (if on)
+- [x] Play back: waveform with markers, back and forward 10 seconds, 0.75× to 2× with the pitch kept, skip silence
+- [x] Trim and cut, as new or replacing (the original to the bin); transcript and markers move with the sound
+- [x] Never lost: a full phone or a closed app keeps what was recorded (repaired WAV, readable FLAC and MP3)
+- [x] Name it later, describe, star (Starred tab) and search
+- [x] Share to another app at full quality; Send to a device nearby (QR); people on Plenty Connect
+- [x] Sync with another device and through a folder
+- [x] Save every recording to a folder; add from one
+- [x] Plenty Connect: every recording to the household server in pieces, with transcript and markers; household, chosen people or this phone only; the place yours alone; your own back after a reinstall
+- [x] Your data: export everything or what you tick, Transfer between devices (all six buttons), the settings file, What's stored, Space used
+- [x] Backups (the app's zip with sound, locked with the backup password), carrying the recycle bin
+- [x] The recycle bin with Undo
+- [x] Tablets and sideways: the list beside the open recording
+- [x] Make it yours, Accessibility, Language and region, Format, Notifications (While recording can be quiet), Permissions
+- [x] Privacy and security: App lock, Hide from screenshots, **Offline mode, a proxy or Tor, What this app sent (new)**; About with App and Core versions, Privacy last, **Is this app genuine? (new)**
+- [x] Join Plenty Connect from first open (QR) and from Settings (QR or paste)
+- [ ] Join by pasting a link from first open, or with the Plenty Connect already on the phone — **waits for Plenty Core 0.33.0** (the brief)
+- [ ] Share privately for recordings (the privacy round) — **held in Plenty Core** (Share privately for videos and recordings is a held item in Core's STATUS; it needs Declan's go)
+- [ ] Lock exports in the `age` format — **belongs in Plenty Core** (Your data's Export is Core's page); the app's backups and copies already take Plenty Core's password
+- [ ] The audio redactor (the privacy map's editor) — **needs Declan** (the privacy round plan: the editors stay with their apps' design chats; none was held for Voice Recorder)
+
+**Left, and why:** transcription on the oldest 64-bit phones (held for Declan since 15 Dec, built as suggested); listening by ear, recording with the screen off, through a call or on Bluetooth, and the widgets and tile (the phone round, the main session's: the microphone and home screen are off limits here); screenshots and the card for 0.22.0 (the main session's).
 
 ## Version
 
