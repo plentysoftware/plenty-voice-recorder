@@ -248,9 +248,56 @@ pub fn ui(files: Option<&Path>) -> Arc<Mutex<UiState>> {
     UI.get_or_init(|| {
         let dir = files_of(files).join(recorder_logic::state::STORE_DIR);
         let _ = std::fs::create_dir_all(&dir);
-        Arc::new(Mutex::new(UiState::open(&dir)))
+        let u = UiState::open(&dir);
+        privacy_start(&dir, &u.shared);
+        Arc::new(Mutex::new(u))
     })
     .clone()
+}
+
+static SENT: OnceLock<PathBuf> = OnceLock::new();
+
+/// The privacy round's Going online pieces, set once the switches are read (and again whenever one changes):
+/// offline mode and the proxy for outside fetches (the speech models), and every outside address reached noted for
+/// What this app sent (`sent.json` beside the store; nothing personal, only hosts and times).
+fn privacy_start(dir: &Path, shared: &Shared) {
+    let path = dir.join("sent.json");
+    let _ = SENT.set(path.clone());
+    privacy_changed(shared);
+    plenty_sync::outside::set_recorder(Some(Box::new(move |address: &str| {
+        let _ = plenty_privacy::sent::record_in(&path, address, crate::now_ms());
+    })));
+}
+
+/// Offline mode and the proxy as the switches now say.
+pub fn privacy_changed(shared: &Shared) {
+    let _ = plenty_sync::outside::set(shared.offline, &shared.proxy);
+}
+
+/// What this app sent, the most recent first (for Privacy and security).
+pub fn sent_lines() -> Vec<plenty_ui::privacy::SentLine> {
+    let Some(path) = SENT.get() else {
+        return Vec::new();
+    };
+    let mut log = plenty_privacy::sent::SentLog::load(path);
+    log.forget_old(crate::now_ms());
+    log.summary()
+        .into_iter()
+        .map(|s| plenty_ui::privacy::SentLine {
+            host: s.host,
+            times: s.times,
+            last: s.last,
+        })
+        .collect()
+}
+
+/// Clears What this app sent.
+pub fn clear_sent() {
+    if let Some(path) = SENT.get() {
+        let mut log = plenty_privacy::sent::SentLog::load(path);
+        log.clear();
+        let _ = log.save(path);
+    }
 }
 
 /// Takes a lock, even after a panic elsewhere.

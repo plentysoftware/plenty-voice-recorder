@@ -146,6 +146,10 @@ pub trait AppPhone {
     fn widgets_changed(&self) {}
     /// Opens a link.
     fn open_link(&self, _url: &str) {}
+    /// Is this app genuine? (Some(true): signed with the Plenty app key alone; None when the phone didn't say.)
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
     /// One of Android's own settings pages.
     fn open_system(&self, _page: &str) {}
     /// Hide from screenshots.
@@ -372,6 +376,8 @@ pub(crate) struct Ui {
     pub(crate) sharing: Option<(plenty_ui::share::Sheet, String)>,
     pub(crate) downloading: Arc<Mutex<Option<(String, u64)>>>,
     pub(crate) download_stop: Arc<std::sync::atomic::AtomicBool>,
+    /// Is this app genuine? (the app's signature against the Plenty app key), asked once at start.
+    pub(crate) genuine: Option<bool>,
 }
 
 impl Ui {
@@ -381,6 +387,26 @@ impl Ui {
 
     pub(crate) fn ui(&self) -> std::sync::MutexGuard<'_, UiState> {
         lock(&self.us)
+    }
+
+    /// The privacy round's pieces Voice Recorder turns on (docs/PRIVACY-ROUND.md): offline mode, a proxy or Tor for
+    /// the speech models it fetches, What this app sent, and Is this app genuine? in About.
+    fn privacy(&self) -> plenty_ui::privacy::Privacy {
+        let now = now_ms();
+        let offset = zone()
+            .to_offset(jiff::Timestamp::from_millisecond(now).unwrap_or_default())
+            .seconds();
+        plenty_ui::privacy::Privacy {
+            pieces: plenty_ui::privacy::Pieces {
+                offline: true,
+                proxy: true,
+                sent: true,
+                ..Default::default()
+            },
+            genuine: self.genuine,
+            sent: kept::sent_lines(),
+            now: (now, i64::from(offset) * 1000),
+        }
     }
 
     pub(crate) fn region(&self, phone: &dyn AppPhone) -> Region {
@@ -438,13 +464,14 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: pages::credits(),
             internet: true,
             your_data: pages::your_data(&space),
             lock: (u.lock.on, u.lock.after_ms),
             online: pages::online(),
             phone_first_day: self.first_day.get(),
+            privacy: self.privacy(),
         }
     }
 }
@@ -734,12 +761,7 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     }
     let u = st.ui();
     match id {
-        ids::PRIVACY => Some(plenty_ui::settings::privacy(
-            u.lock.on,
-            u.lock.after_ms,
-            u.shared.hide_screens,
-            &pages::online(),
-        )),
+        // Privacy and security is Plenty Core's own (with the privacy round's rows, from Ctx)
         ids::BACKUPS => {
             let o = &u.own;
             let keep = plenty_backup::schedule::default_keep(
@@ -973,6 +995,9 @@ fn set_value(
         c
     };
     if changed {
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            kept::privacy_changed(&st.ui().shared);
+        }
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.ui().shared.hide_screens);
         }
@@ -1287,6 +1312,7 @@ pub fn run(
         sharing: None,
         downloading: Arc::new(Mutex::new(None)),
         download_stop: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+        genuine: phone.genuine(),
     }));
     if let Some(sound) = phone.sound() {
         if !audio::recording() {
@@ -1728,6 +1754,10 @@ fn settings_action(win: &RecorderWindow, st: &mut Ui, phone: &dyn AppPhone, id: 
         return;
     }
     match id {
+        plenty_ui::privacy::CLEAR_SENT => {
+            kept::clear_sent();
+            show_settings(win, st, phone);
+        }
         "scan" | "connect_scan" => {
             let w3 = win.as_weak();
             with_camera(
@@ -1937,6 +1967,9 @@ fn wire_settings(win: &RecorderWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
                     settings_action(&win, &mut s, phone.as_ref(), &id)
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): answered as they were before
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id()),
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Colour => {
                 if let Row::Colour {
                     title,

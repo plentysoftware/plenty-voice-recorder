@@ -330,6 +330,14 @@ impl crate::AppPhone for Android {
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
+    fn genuine(&self) -> Option<bool> {
+        use plenty_privacy::genuine::{verdict, Genuine};
+        match verdict(&plenty_shell::signer::digests(self.0)) {
+            Genuine::Yes => Some(true),
+            Genuine::NotOurs => Some(false),
+            Genuine::Unknown => None,
+        }
+    }
     fn open_system(&self, page: &str) {
         let _ = plenty_shell::files::open_system(self.0, page);
     }
