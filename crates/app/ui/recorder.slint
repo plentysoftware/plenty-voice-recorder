@@ -4,8 +4,9 @@
 // waveform with markers, speed, skip silence, the description, the transcript with find, the details), Trim or cut,
 // and the shared first open, joining, Settings, the bin and dialogs.
 import { PlentyTheme, PlentyWindow, SettingsRowData, ColourPicker, LockScreen, SelectBar, BarAction, FirstOpen, TextBox, Chip, SettingsList, SettingsSectionData, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, TimePicker, DatePicker, EmptyScreen, SendOnceDialog, JoinScreen, QrCode, ShareSheet, SharePlace, SharePerson, SwitchRow, SectionTitle, Waveform, PlayerCard, RoundButton, SearchBar } from "@plenty/plenty.slint";
+import { PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen, ChoiceDialog } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
-export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, MenuItem, Tab, SharePlace, SharePerson }
+export { PlentyTheme, PlentyJoin, HelpItem, SettingsSectionData, SettingsRowData, BinItem, MenuItem, Tab, SharePlace, SharePerson }
 
 // a list row: a group label (kind 0) or a recording's card (kind 1)
 export struct RRow { kind: int, label: string, name: string, line: string, third: string, third-accent: bool, playing: bool, starred: bool, transcript: bool, cloud: int, name-it: bool, selected: bool, spoken: string }
@@ -169,12 +170,13 @@ component Lines inherits VerticalLayout {
 export component RecorderWindow inherits PlentyWindow {
     title: "Plenty Voice Recorder";
     depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
-        : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
+        : (PlentyJoin.open ? 1 : 0) + (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
         + ((root.screen == 0 || root.two-pane) && root.selecting ? 1 : 0)
         + (root.screen == 0 && !root.selecting && (root.tab != 0 || root.main-search != "") ? 1 : 0)
         + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0);
     go-back => {
         if (root.lock-shown) { root.lock-cancel(); }
+        else if (PlentyJoin.open) { PlentyJoin.tapped("back"); }
         else if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) { root.dialog-back(); }
         else if ((root.screen == 0 || root.two-pane) && root.selecting) { root.select-close(); }
@@ -182,12 +184,23 @@ export component RecorderWindow inherits PlentyWindow {
         else if (root.screen == 1) { root.settings-back(); }
         else if (root.screen == 5) { root.screen = 1; }
         else if (root.screen == 7) { root.join-back(); }
+        else if (root.screen == 30) { root.screen = 1; }
+        else if (root.screen == 31) { root.screen = root.feedback-from; }
         else { root.screen-back(); }
     }
     changed screen => { self.take-back-focus(); }
+    // a recording opened beside the list while another was open: the same Back depth, so Back's focus is taken again
+    public function refocus() { self.take-back-focus(); }
     // 0 the tabs, 1 settings, 2 first open, 5 the bin, 7 joining, 8 use Plenty Connect?, 9 blocked for privacy,
-    // 10 a recording, 11 new recording, 12 recording, 13 trim or cut
+    // 10 a recording, 11 new recording, 12 recording, 13 trim or cut, 30 Help, 31 Send feedback
+    // (8, the app's own "Use Plenty Connect?", went: Join Plenty Connect's own flow asks it, Plenty Core 0.33.0)
     in-out property <int> screen: 2;
+    // Help and Send feedback (Plenty Core 0.33.0's HelpScreen and FeedbackScreen)
+    in property <[HelpItem]> help-items;
+    in property <string> feedback-details;
+    in-out property <int> feedback-from: 1;
+    callback help-web();
+    callback feedback-send(bool, string, bool);
     callback screen-back();
     callback tabs-back();
     // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a QR code, 13 send once, 14 a password, 20 time, 21 date, 22 words,
@@ -1051,20 +1064,6 @@ export component RecorderWindow inherits PlentyWindow {
         third-pressed => { root.fo-join(); }
         link-pressed => { root.fo-link-pressed(); }
     }
-    if root.screen == 8: FirstOpen {
-        icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/plenty-connect.svg");
-        show-icon: true;
-        title: root.fo-title;
-        body: root.fo-body;
-        tagline: root.fo-tagline;
-        main: root.fo-main;
-        second: root.fo-second;
-        card-title: root.fo-card-title;
-        card-lines: root.fo-card-lines;
-        steps: 1;
-        main-pressed => { root.uc-yes(); }
-        second-pressed => { root.uc-no(); }
-    }
     if root.screen == 7: JoinScreen {
         bar-title: root.j-bar;
         title: root.j-title;
@@ -1103,6 +1102,18 @@ export component RecorderWindow inherits PlentyWindow {
             tapped(s, r) => { root.settings-tapped(s, r); }
             toggled(s, r, on) => { root.settings-toggled(s, r, on); }
         }
+    }
+    if root.screen == 30: HelpScreen {
+        items: root.help-items;
+        go-back => { root.screen = 1; }
+        web => { root.help-web(); }
+        feedback => { root.feedback-from = 30; root.screen = 31; }
+    }
+    if root.screen == 31: FeedbackScreen {
+        details: root.feedback-details;
+        go-back => { root.screen = root.feedback-from; }
+        email(m, d) => { root.feedback-send(true, m, d); }
+        github(m, d) => { root.feedback-send(false, m, d); }
     }
     if root.screen == 5: RecycleBin {
         title: root.bin-title;
@@ -1144,11 +1155,12 @@ export component RecorderWindow inherits PlentyWindow {
         picked(i) => { root.menu-picked(i); }
         closed => { root.menu = 0; }
     }
-    if root.dialog == 1: Dialog {
+    // a choice acts on one tap (Plenty Core 0.33.0's ChoiceDialog: no Use)
+    if root.dialog == 1: ChoiceDialog {
         title: root.choice-title;
-        main-label: root.w-use;
-        for name[i] in root.choice-options: Choice { label: name; chosen: root.choice-index == i; clicked => { root.choice-index = i; } }
-        main => { root.dialog = 0; root.chose(root.choice-index); }
+        options: root.choice-options;
+        chosen: root.choice-index;
+        picked(i) => { root.choice-index = i; root.dialog = 0; root.chose(i); }
         cancel => { root.dialog = 0; root.chose(-1); }
     }
     if root.dialog == 22: Dialog {
@@ -1156,7 +1168,7 @@ export component RecorderWindow inherits PlentyWindow {
         main-label: root.text-main;
         cancel-label: root.text-cancel;
         if root.text-body != "": Text { text: root.text-body; color: PlentyTheme.text; font-size: 1.071rem; wrap: word-wrap; }
-        TextBox { label: root.text-label; hint: root.text-hint; input-type: root.text-decimal ? InputType.decimal : InputType.text; text <=> root.text-text; problem: root.text-two ? "" : root.text-problem; }
+        TextBox { label: root.text-label; hint: root.text-hint; takes-focus: true; input-type: root.text-decimal ? InputType.decimal : InputType.text; text <=> root.text-text; problem: root.text-two ? "" : root.text-problem; }
         if root.text-two: TextBox { label: root.text-label2; hint: root.text-hint2; input-type: root.text-secret2 ? InputType.password : InputType.text; text <=> root.text-text2; problem: root.text-problem; }
         main => { root.text-done(root.text-text); }
         cancel => { root.dialog = 0; root.text-cancelled(); }
@@ -1232,7 +1244,7 @@ export component RecorderWindow inherits PlentyWindow {
         main-label: root.pw-main;
         cancel-label: root.pw-cancel;
         if root.pw-body != "": Text { text: root.pw-body; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; }
-        TextBox { label: root.pw-label; input-type: InputType.password; text <=> root.pw-text; problem: root.pw-problem; }
+        TextBox { label: root.pw-label; takes-focus: true; input-type: InputType.password; text <=> root.pw-text; problem: root.pw-problem; }
         main => { root.pw-done(root.pw-text); }
         cancel => { root.pw-text = ""; root.dialog = 0; root.pw-cancelled(); }
     }
@@ -1295,6 +1307,9 @@ export component RecorderWindow inherits PlentyWindow {
         cancel => { root.dialog = 0; root.confirm-cancelled(); }
         other => { root.dialog = 0; root.confirm-other-tapped(); }
     }
+
+    // Join Plenty Connect's one flow (Plenty Core 0.33.0), over everything but App lock
+    if PlentyJoin.open: JoinStart { }
 
     // over everything, last
     if root.lock-shown: LockScreen {
