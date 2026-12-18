@@ -13,23 +13,23 @@
 ### English-39
 ```
 whisper_model_load: n_audio_ctx   = 1500
-audio_ctx 0: 0.7 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
-audio_ctx 678: 0.3 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
+audio_ctx 0: 0.5 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
+audio_ctx 678: 0.2 s:  And so my fellow Americans ask not what your country can do for you  ask what you can do for your country.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
 ```
 
 ### English-74
 ```
 whisper_model_load: n_audio_ctx   = 1500
-audio_ctx 0: 1.3 s:  And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.
-audio_ctx 678: 0.5 s:  And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s
+audio_ctx 0: 1.0 s:  And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.
+audio_ctx 678: 0.4 s:  And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s
 ```
 
 ### English-244
 ```
 whisper_model_load: n_audio_ctx   = 1500
-audio_ctx 0: 5.2 s:  And so, my fellow Americans, ask not what your country can do for you.  Ask what you can do for your country.
-audio_ctx 678: 2.0 s:  And so, my fellow Americans, ask not what your country can do for you.  Ask what you can do for your country.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.35s
+audio_ctx 0: 3.2 s:  And so, my fellow Americans, ask not what your country can do for you.  Ask what you can do for your country.
+audio_ctx 678: 1.3 s:  And so, my fellow Americans, ask not what your country can do for you.  Ask what you can do for your country.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.72s
 ```
