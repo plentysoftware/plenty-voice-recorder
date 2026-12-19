@@ -16,12 +16,11 @@ The family alignment update: Plenty Voice Recorder moves to the same Plenty Core
 
 **New**
 
+- **Join Plenty Connect, one way:** if Plenty Connect (or another Plenty app) is already joined on this phone, it offers to use it in one tap; otherwise Scan the QR code and Paste a join link sit on one page. The camera is only asked for when you tap Scan, and a refused camera never shows Android's scanner error.
+- **Help and Send feedback** are pages in the app: your questions answered, More help on the web, and a short form that goes from your own email or GitHub.
+- **Share privately** (on to start): what you share leaves under plain names. **Lock exports and backups** locks Export everything with a password in the open age format.
 - **Privacy and security › Going online:** Offline mode (nothing leaves the phone, Plenty Connect included), a proxy or Tor (Orbot) for the speech models it downloads, and **What this app sent** (every outside address reached this month, nothing personal).
 - **About › Is this app genuine?** checks this copy is Plenty Software's own build.
 - About names LAME 4.0, the MP3 encoder inside.
-
-**Still to come**
-
-- Joining Plenty Connect from the welcome screen without a camera (pasting a join link there) comes with the next Plenty Core.
 
 Everything 0.21.0 did is still here: recording in M4A, MP3, FLAC, WAV and 3GP, pause and marks, the notification's buttons, widgets and the tile, playing at 0.75× to 2× with the pitch kept and skip silence, trim and cut, transcription on the phone, Starred, the recycle bin, Plenty Connect, syncing with your other phone, backups and your data.

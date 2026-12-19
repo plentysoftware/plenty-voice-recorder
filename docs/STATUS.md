@@ -2,7 +2,7 @@
 
 ## 0.22.0 ready (18 Dec 2026, on `rust`; the main session releases)
 
-On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad, from 0.21.0; v0.32.0 is the same code). VERSION_CODE 14 (APKs 141, 142, 143). Release note: `.github/release-note.md`. Runs: **paused 18 Dec (laptop heat) while the code commit's (1ca8e72) Build, Screens and Household ran on GitHub; not yet seen green. Next: check those runs, fix anything red, fill in the run ids here.** Code, version, release note and this list are done.
+On **Plenty Core v0.33.0** (the submodule at the tag, b75dbcd; before it Core `main` 43bf3ad, from 0.21.0; v0.32.0 is the same code). VERSION_CODE 14 (APKs 141, 142, 143). Release note: `.github/release-note.md`. Runs: **paused 19 Dec (laptop heat) while the Core v0.33.0 commit's (e9dfc7c) Build, Screens and Household ran on GitHub; not yet seen. Next: read every PROBLEM line of any red run, fix them in one push, then release (Recipes, Voice Recorder and Budget by this helper; Calculator by its own helper).** Code on v0.33.0, version, release note and this list are done.
 
 **Plenty Core 0.32.0's changes, done:**
 - `Tapped::Move(m)` answered as the moves were before; `Tapped::Open(url)` opens Help's Plenty Software row.
@@ -41,11 +41,14 @@ On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad, from 
 - [x] Tablets and sideways: the list beside the open recording
 - [x] Make it yours, Accessibility, Language and region, Format, Notifications (While recording can be quiet), Permissions
 - [x] Privacy and security: App lock, Hide from screenshots, **Offline mode, a proxy or Tor, What this app sent (new)**; About with App and Core versions, Privacy last, **Is this app genuine? (new)**
-- [x] Join Plenty Connect from first open (QR) and from Settings (QR or paste)
-- [ ] Join by pasting a link from first open, or with the Plenty Connect already on the phone — **waits for Plenty Core 0.33.0** (the brief)
-- [ ] Share privately for recordings (the privacy round) — **held in Plenty Core** (Share privately for videos and recordings is a held item in Core's STATUS; it needs Declan's go)
-- [ ] Lock exports in the `age` format — **belongs in Plenty Core** (Your data's Export is Core's page); the app's backups and copies already take Plenty Core's password
+- [x] Join Plenty Connect, one way (Plenty Core 0.33.0): Use Plenty Connect? when another Plenty app here is joined, else Scan the QR code and Paste a join link on one page, from first open and Settings; the camera asked for only on Scan
+- [x] Share privately and plain file names (Plenty Core 0.33.0's `privacy_round`; for a recording's sound only the plain name: Core cleans pictures, PDFs and office files)
+- [x] Lock exports and backups in the `age` format (Plenty Core 0.33.0): with the switch on, the copy and exports ask for a password and go out as `.age`
 - [ ] The audio redactor (the privacy map's editor) — **needs Declan** (the privacy round plan: the editors stay with their apps' design chats; none was held for Voice Recorder)
+
+- [x] Help and Send feedback as the app's own pages (Plenty Core 0.33.0's HelpScreen and FeedbackScreen): the app's questions from its README, then the family's; More help on the web on plentysoftware.org
+- [x] Choice dialogs act on one tap (ChoiceDialog); a dialog's only text box takes the focus
+- [x] Debug builds signed with one key kept in the repo (`android/app/debug.keystore`), so each installs over the last on the test phone
 
 **Left, and why:** transcription on the oldest 64-bit phones (held for Declan since 15 Dec, built as suggested); listening by ear, recording with the screen off, through a call or on Bluetooth, and the widgets and tile (the phone round, the main session's: the microphone and home screen are off limits here); screenshots and the card for 0.22.0 (the main session's).
 
