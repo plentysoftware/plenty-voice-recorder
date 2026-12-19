@@ -1,17 +1,15 @@
 # screens-rust-sideways: success
 
-- commit: e9dfc7c2952624a18880171685035b9030208236
+- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50373319595
-- time: 2026-12-18T20:39:53Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
+- time: 2026-12-19T07:03:32Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-BUILD SUCCESSFUL in 42s
-63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 walk: sideways: Settings › Plenty Connect
 walk: sideways: Settings › Plenty Connect › Join Plenty Connect
@@ -44,6 +42,8 @@ walk: sideways: Settings › Backups › Cancel
 walk: sideways: Settings › Backups › OK
 walk: sideways: Settings › Backups › Back up now, Never
 walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Recycle bin › Use the recycle bin
+walk: sideways: Settings › Recycle bin › Cancel
 walk: sideways: Settings › Recording
 walk: sideways: Settings › Recording › Format, M4A: small, plays everywhere
 walk: sideways: Settings › Recording › Quality, High · 128 kbps
@@ -94,7 +94,7 @@ walk: sideways: Settings › Language and region › Format › Temperature, Reg
 walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
 walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-77 screenshots, 0 problems: out/report.md
+80 screenshots, 0 problems: out/report.md
 ```
