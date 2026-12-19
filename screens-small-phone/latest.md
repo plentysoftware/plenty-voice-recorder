@@ -1,133 +1,133 @@
 # screens-small-phone: success
 
-- commit: fcb83c4f3bd8df26bf237cbabeec8dfe436767bf
+- commit: 09a41c9445b65883de1eda15ca285d3051d22015
 - ref: main
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/49632827773
-- time: 2026-12-15T20:23:11Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50492147157
+- time: 2026-12-19T14:09:48Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-    Finished `release` profile [optimized] target(s) in 3m 22s
-     Copying libraries to /home/runner/work/plenty-voice-recorder/plenty-voice-recorder/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeLibDexDebug
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugResources
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugJniLibFolders
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/app/src/main/AndroidManifest.xml:30:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :app:mergeDebugNativeLibs
-> Task :app:processDebugManifestForPackage
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_voice_recorder.so. Run with --info option to learn more.
-
-> Task :app:processDebugResources
-> Task :shell:extractDebugAnnotations
-> Task :app:dexBuilderDebug
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :app:mergeProjectDexDebug
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797364708442.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-voice-recorder/plenty-voice-recorder/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-74 screenshots, 0 problems: out/report.md
+walk: small-phone: Settings › Your data › Lock exports and backups
+walk: small-phone: Settings › Your data › Transfer between devices
+walk: small-phone: Settings › Your data › Transfer between devices › Save to a folder
+walk: small-phone: Settings › Your data › Transfer between devices › Share
+walk: small-phone: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: small-phone: Settings › Your data › Transfer between devices › From a file
+walk: small-phone: Settings › Your data › Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).
+walk: small-phone: Settings › Your data › Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.
+walk: small-phone: Settings › Your data › Save recordings to a folder
+walk: small-phone: Settings › Your data › Add recordings from a folder
+walk: small-phone: Settings › Your data › What's stored
+walk: small-phone: Settings › Backups
+walk: small-phone: Settings › Backups › Backup folder, Not chosen
+walk: small-phone: Settings › Backups › How often, Every day
+walk: small-phone: Settings › Backups › Keep, The newest 7
+walk: small-phone: Settings › Backups › Password for backups
+walk: small-phone: Settings › Backups › Cancel
+walk: small-phone: Settings › Backups › Back up now, Never
+walk: small-phone: Settings › Recycle bin
+walk: small-phone: Settings › Recycle bin › Use the recycle bin
+walk: small-phone: Settings › Recycle bin › Cancel
+walk: small-phone: Settings › Recording
+walk: small-phone: Settings › Recording › Format, M4A: small, plays everywhere
+walk: small-phone: Settings › Recording › Quality, High · 128 kbps
+walk: small-phone: Settings › Recording › Channels, Mono (one channel)
+walk: small-phone: Settings › Recording › Microphone, Automatic
+walk: small-phone: Settings › Recording › Keep the screen on. While the recording screen is open.
+walk: small-phone: Settings › Recording › Keep the screen on
+walk: small-phone: Settings › Recording › Start recording straight away
+walk: small-phone: Settings › Recording › Save where each recording was made
+walk: small-phone: Settings › Recording › Skip silence
+walk: small-phone: Settings › Transcription
+walk: small-phone: Settings › Transcription › Transcription
+walk: small-phone: Settings › Transcription › Start transcribing when recording starts
+walk: small-phone: Settings › Transcription › English-39, Download · 44 MB
+walk: small-phone: Settings › Transcription › English-74 (recommended), Download · 82 MB
+walk: small-phone: Settings › Transcription › English-244, Download · 264 MB
+walk: small-phone: Settings › Transcription › Import a model file
+walk: small-phone: Settings › Transcription › More models on FUTO's site
+walk: small-phone: Settings › Notifications
+walk: small-phone: Settings › Notifications › While recording. With Pause, Mark and Save
+walk: small-phone: Settings › Notifications › While recording
+walk: small-phone: Settings › Notifications › Transcribing. How far it has got, with Stop
+walk: small-phone: Settings › Notifications › Transcribing
+walk: small-phone: Settings › Notifications › When a recording stops by itself. The phone filled up, or the app was closed
+walk: small-phone: Settings › Notifications › When a recording stops by itself
+walk: small-phone: Settings › Notifications › Notification settings
+walk: small-phone: Settings › Permissions
+walk: small-phone: Settings › Permissions › Microphone, Not allowed. To record when you tap Record, from the phone's microphone or one you plug in or pair. Nothing is recorded otherwise.
+walk: small-phone: Settings › Permissions › Camera, Not allowed. To scan QR codes: joining Plenty Connect, pairing with another device, and receiving a recording from another device. Never for photos.
+walk: small-phone: Settings › Permissions › Where, Not allowed. To save where each recording was made, only if you switch on Save where it was recorded (Settings, Recording). It goes nowhere but your own server and your other phone, and nobody else sees it.
+walk: small-phone: Settings › Permissions › App permissions
+walk: small-phone: Settings › Make it yours
+walk: small-phone: Settings › Make it yours › Add a widget
+walk: small-phone: Settings › Make it yours › Add Quick record to the home screen
+walk: small-phone: Settings › Make it yours › Add Quick record to quick settings
+walk: small-phone: Settings › Make it yours › Widget style, Match the app
+walk: small-phone: Settings › Make it yours › Theme, True black
+walk: small-phone: Settings › Make it yours › App colour
+walk: small-phone: Settings › Make it yours › Accent
+walk: small-phone: Settings › Make it yours › Same colours in every Plenty app
+walk: small-phone: Settings › Make it yours › Style, Plenty
+walk: small-phone: Settings › Make it yours › Corners, Round
+walk: small-phone: Settings › Make it yours › Spacing, Normal
+walk: small-phone: Settings › Make it yours › Names under the tabs, Always
+walk: small-phone: Settings › Accessibility
+walk: small-phone: Settings › Accessibility › Text size, Normal
+walk: small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: small-phone: Settings › Accessibility › Bold text
+walk: small-phone: Settings › Accessibility › High contrast
+walk: small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: small-phone: Settings › Accessibility › Easier reading spacing
+walk: small-phone: Settings › Accessibility › Show ticks on switches
+walk: small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: small-phone: Settings › Accessibility › Bigger buttons
+walk: small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: small-phone: Settings › Accessibility › No swiping
+walk: small-phone: Settings › Accessibility › Less motion
+walk: small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: small-phone: Settings › Accessibility › Messages stay longer
+walk: small-phone: Settings › Accessibility › Phone's accessibility settings
+walk: small-phone: Settings › Language and region
+walk: small-phone: Settings › Language and region › Language, English
+walk: small-phone: Settings › Language and region › Region, As the phone: Australia
+walk: small-phone: Settings › Language and region › Format
+walk: small-phone: Settings › Language and region › Format › Units, Region default: Metric
+walk: small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
+walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: small-phone: Settings › Format
+walk: small-phone: Settings › Privacy and security
+walk: small-phone: Settings › Privacy and security › App lock, Off
+walk: small-phone: Settings › Privacy and security › Hide from screenshots
+walk: small-phone: Settings › Privacy and security › Offline mode
+walk: small-phone: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+walk: small-phone: Settings › Privacy and security › Share privately
+walk: small-phone: Settings › Privacy and security › Plain file names
+walk: small-phone: Settings › Privacy and security › Lock exports and backups
+walk: small-phone: Settings › Help
+walk: small-phone: Settings › Help › Does it keep recording with the screen off?
+walk: small-phone: Settings › Help › What format are recordings, and how big?
+walk: small-phone: Settings › Help › How does transcription work? Is it private?
+walk: small-phone: Settings › Help › Can I use a Bluetooth headset or another microphone?
+walk: small-phone: Settings › Help › Where are my recordings? Can I copy them to my computer?
+walk: small-phone: Settings › Help › How do I send a recording to someone?
+walk: small-phone: Settings › Help › Are recordings saved to my server?
+walk: small-phone: Settings › Help › Can my two phones keep the same recordings without a server?
+walk: small-phone: Settings › Help › Is it really free? What's the catch?
+walk: small-phone: Settings › Help › Do I need a server or an account?
+walk: small-phone: Settings › Help › How do I keep my things safe?
+walk: small-phone: Settings › Help › How do I get updates?
+walk: small-phone: Settings › Help › More help on the web
+walk: small-phone: Settings › About
+walk: small-phone: Settings › Plenty Software
+97 screenshots, 0 problems: out/report.md
 ```
