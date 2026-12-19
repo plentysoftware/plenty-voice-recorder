@@ -43,6 +43,8 @@
 Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the screen off, and can save every recording to your own Plenty Connect server. Rebuilt in Rust from 0.21.0, with everything it did before, and transcription now on 32-bit phones too.
 
 > **Beta.** Plenty Voice Recorder is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
+>
+> **0.22.0 (beta), released 19 Dec 2026:** on Plenty Core 0.33.0, the same shared code as every other Plenty app.
 
 ## What it does
 
