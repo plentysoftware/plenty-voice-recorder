@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
+- commit: 09a41c9445b65883de1eda15ca285d3051d22015
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250671
-- time: 2026-12-19T07:13:56Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50462863699
+- time: 2026-12-19T08:58:23Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-106 screenshots, 0 problems: out-reinstall/report.md
+104 screenshots, 0 problems: out-reinstall/report.md
 ```
