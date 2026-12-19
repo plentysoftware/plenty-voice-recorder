@@ -2572,10 +2572,13 @@ pub(crate) fn export_out(
         .map_err(|_| w("plenty_move_failed"))
         .and_then(|f| recorder_logic::data::export(&st.r(), f, None, false));
     let made = match (made, password) {
-        (Ok(_), Some(p)) => plenty_shell::privacy_round::lock_file(&tmp, p).map(|locked| {
-            name = plenty_privacy::lock::locked_name(&name);
+        (Ok(_), Some(p)) => {
+            let locked = plenty_shell::privacy_round::lock_file(&tmp, p);
+            if locked.is_ok() {
+                name = plenty_privacy::lock::locked_name(&name);
+            }
             locked
-        }),
+        }
         (Ok(_), None) => Ok(tmp),
         (Err(e), _) => Err(e),
     };
