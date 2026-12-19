@@ -83,7 +83,7 @@ Made-up content: tools/screens_seed.sh (done).
 - `033.png` normal: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
   - Keep the screen on. While the recording screen is open.: switched on, then back
 - `034.png` normal: Settings › Recording › Keep the screen on (switched)
-  - Keep the screen on: switched (no change shown), then back
+  - Keep the screen on: switched on, then back
 - `035.png` normal: Settings › Recording › Start recording straight away (switched)
   - Start recording straight away: switched on, then back
   - Save where each recording was made: opened another app or Android's own screen
@@ -197,8 +197,8 @@ Made-up content: tools/screens_seed.sh (done).
   - Thousands marks, $1,234.00: opened a dialog
 - `085.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `086.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `086.png` normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
 - `087.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `088.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
@@ -221,7 +221,7 @@ Made-up content: tools/screens_seed.sh (done).
 - `096.png` normal: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
 - `097.png` normal: Settings › Privacy and security › Lock exports and backups (switched)
-  - Lock exports and backups: switched (no change shown), then back
+  - Lock exports and backups: switched on, then back
 - `098.png` normal: Settings › Help
   - Help: opened Help
   - Does it keep recording with the screen off?: did nothing on screen
@@ -237,5 +237,14 @@ Made-up content: tools/screens_seed.sh (done).
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-  - About: did nothing on screen
+- `099.png` normal: Settings › About
+  - About: opened About
+- `100.png` normal: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `101.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen

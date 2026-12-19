@@ -1,21 +1,15 @@
 # screens-rust: success
 
-- commit: e9dfc7c2952624a18880171685035b9030208236
+- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50373319595
-- time: 2026-12-18T21:16:20Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
+- time: 2026-12-19T07:08:45Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Your data › Lock exports and backups
-walk: normal: Settings › Your data › Transfer between devices
-walk: normal: Settings › Your data › Transfer between devices › Save to a folder
-walk: normal: Settings › Your data › Transfer between devices › Share
-walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: normal: Settings › Your data › Transfer between devices › From a file
 walk: normal: Settings › Your data › Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).
 walk: normal: Settings › Your data › Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.
 walk: normal: Settings › Your data › Save recordings to a folder
@@ -100,7 +94,7 @@ walk: normal: Settings › Language and region › Format › Temperature, Regio
 walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
 walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Format
@@ -128,6 +122,12 @@ walk: normal: Settings › Help › How do I keep my things safe?
 walk: normal: Settings › Help › How do I get updates?
 walk: normal: Settings › Help › More help on the web
 walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-98 screenshots, 0 problems: out/report.md
+101 screenshots, 0 problems: out/report.md
 ```
