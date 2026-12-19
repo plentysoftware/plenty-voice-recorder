@@ -222,7 +222,7 @@ Made-up content: tools/screens_seed.sh (done).
 - `097.png` dark: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
 - `098.png` dark: Settings › Privacy and security › Lock exports and backups (switched)
-  - Lock exports and backups: switched (no change shown), then back
+  - Lock exports and backups: switched on, then back
 - `099.png` dark: Settings › Help
   - Help: opened Help
   - Does it keep recording with the screen off?: did nothing on screen

@@ -1,9 +1,9 @@
 # screens-rust-dark: success
 
-- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
+- commit: 09a41c9445b65883de1eda15ca285d3051d22015
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
-- time: 2026-12-19T07:10:17Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50462863674
+- time: 2026-12-19T08:55:04Z
 
 ## Errors
 ```
