@@ -1,22 +1,22 @@
 # screens-rust-large-text: success
 
-- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
+- commit: 09a41c9445b65883de1eda15ca285d3051d22015
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
-- time: 2026-12-19T07:16:40Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50462863674
+- time: 2026-12-19T09:00:15Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: large-text: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
+walk: large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
+walk: large-text: Settings › Your data
+walk: large-text: Settings › Your data › Choose what to export
 walk: large-text: Settings › Your data › Choose what to import
 walk: large-text: Settings › Your data › Lock exports and backups
 walk: large-text: Settings › Your data › Transfer between devices
-walk: large-text: Settings › Your data › Transfer between devices › Save to a folder
-walk: large-text: Settings › Your data › Transfer between devices › Share
-walk: large-text: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: large-text: Settings › Your data › Transfer between devices › From a file
 walk: large-text: Settings › Your data › Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).
 walk: large-text: Settings › Your data › Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.
 walk: large-text: Settings › Your data › Save recordings to a folder
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-94 screenshots, 0 problems: out/report.md
+91 screenshots, 0 problems: out/report.md
 ```
