@@ -81,9 +81,9 @@ Made-up content: tools/screens_seed.sh (done).
 - `032.png` normal: Settings › Recording › Microphone, Automatic (over the page)
   - Microphone, Automatic: opened a dialog
 - `033.png` normal: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
-  - Keep the screen on. While the recording screen is open.: switched on, then back
+  - Keep the screen on. While the recording screen is open.: switched (no change shown), then back
 - `034.png` normal: Settings › Recording › Keep the screen on (switched)
-  - Keep the screen on: switched on, then back
+  - Keep the screen on: switched (no change shown), then back
 - `035.png` normal: Settings › Recording › Start recording straight away (switched)
   - Start recording straight away: switched on, then back
   - Save where each recording was made: opened another app or Android's own screen
@@ -221,7 +221,7 @@ Made-up content: tools/screens_seed.sh (done).
 - `096.png` normal: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
 - `097.png` normal: Settings › Privacy and security › Lock exports and backups (switched)
-  - Lock exports and backups: switched on, then back
+  - Lock exports and backups: switched (no change shown), then back
 - `098.png` normal: Settings › Help
   - Help: opened Help
   - Does it keep recording with the screen off?: did nothing on screen
