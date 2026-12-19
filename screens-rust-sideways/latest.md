@@ -1,20 +1,15 @@
 # screens-rust-sideways: success
 
-- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
+- commit: 09a41c9445b65883de1eda15ca285d3051d22015
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
-- time: 2026-12-19T07:03:32Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50462863674
+- time: 2026-12-19T08:50:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-walk: sideways: Settings › Plenty Connect
-walk: sideways: Settings › Plenty Connect › Join Plenty Connect
-walk: sideways: Settings › Other ways to sync
-walk: sideways: Settings › Other ways to sync › Sync with another device, Off
 walk: sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
 walk: sideways: Settings › Other ways to sync › Sync through a folder, Off
 walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
@@ -42,8 +37,6 @@ walk: sideways: Settings › Backups › Cancel
 walk: sideways: Settings › Backups › OK
 walk: sideways: Settings › Backups › Back up now, Never
 walk: sideways: Settings › Recycle bin
-walk: sideways: Settings › Recycle bin › Use the recycle bin
-walk: sideways: Settings › Recycle bin › Cancel
 walk: sideways: Settings › Recording
 walk: sideways: Settings › Recording › Format, M4A: small, plays everywhere
 walk: sideways: Settings › Recording › Quality, High · 128 kbps
@@ -55,6 +48,13 @@ walk: sideways: Settings › Recording › Start recording straight away
 walk: sideways: Settings › Recording › Save where each recording was made
 walk: sideways: Settings › Recording › Skip silence
 walk: sideways: Settings › Transcription
+walk: sideways: Settings › Transcription › Transcription
+walk: sideways: Settings › Transcription › Start transcribing when recording starts
+walk: sideways: Settings › Transcription › English-39, Download · 44 MB
+walk: sideways: Settings › Transcription › English-74 (recommended), Download · 82 MB
+walk: sideways: Settings › Transcription › English-244, Download · 264 MB
+walk: sideways: Settings › Transcription › Import a model file
+walk: sideways: Settings › Transcription › More models on FUTO's site
 walk: sideways: Settings › Notifications
 walk: sideways: Settings › Notifications › While recording. With Pause, Mark and Save
 walk: sideways: Settings › Notifications › While recording
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-80 screenshots, 0 problems: out/report.md
+83 screenshots, 0 problems: out/report.md
 ```
