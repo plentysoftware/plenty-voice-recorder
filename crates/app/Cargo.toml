@@ -18,6 +18,8 @@ recorder-logic = { path = "../logic", default-features = false }
 jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+# the privacy round (privacy_round) and the join flow (join) on the computer too (Plenty Core 0.33.0)
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
 plenty-sync = { path = "../../plenty-core/crates/plenty-sync", features = ["http"] }
 plenty-privacy = { path = "../../plenty-core/crates/plenty-privacy" }
 plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
@@ -29,7 +31,6 @@ slint = { path = "../../../slint/api/rs/slint", default-features = false, featur
 # on the phone: LAME for MP3, whisper.cpp for transcription (built by GitHub, never on the laptop), the room left
 [target.'cfg(target_os = "android")'.dependencies]
 recorder-logic = { path = "../logic", features = ["mp3"] }
-plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
 rustix = { version = "1", default-features = false, features = ["std", "fs"] }
 # whisper.cpp on every phone and the emulator (32-bit ARM built through plenty-core/tools/android-bindgen.sh)
 plenty-transcribe = { path = "../../plenty-core/crates/plenty-transcribe", features = ["whisper"] }
