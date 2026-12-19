@@ -1,22 +1,22 @@
 # screens-rust-large-text: success
 
-- commit: e9dfc7c2952624a18880171685035b9030208236
+- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50373319595
-- time: 2026-12-18T20:42:56Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
+- time: 2026-12-19T07:16:40Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: large-text: Settings › Your data
-walk: large-text: Settings › Your data › Choose what to export
 walk: large-text: Settings › Your data › Choose what to import
 walk: large-text: Settings › Your data › Lock exports and backups
 walk: large-text: Settings › Your data › Transfer between devices
+walk: large-text: Settings › Your data › Transfer between devices › Save to a folder
+walk: large-text: Settings › Your data › Transfer between devices › Share
+walk: large-text: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: large-text: Settings › Your data › Transfer between devices › From a file
 walk: large-text: Settings › Your data › Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).
 walk: large-text: Settings › Your data › Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.
 walk: large-text: Settings › Your data › Save recordings to a folder
@@ -94,7 +94,7 @@ walk: large-text: Settings › Language and region › Format › Temperature, R
 walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
 walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-90 screenshots, 0 problems: out/report.md
+94 screenshots, 0 problems: out/report.md
 ```
