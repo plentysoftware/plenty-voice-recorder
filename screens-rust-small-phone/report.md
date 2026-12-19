@@ -196,8 +196,8 @@ Made-up content: tools/screens_seed.sh (done).
   - Thousands marks, $1,234.00: opened a dialog
 - `084.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `085.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `085.png` small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
 - `086.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `087.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
@@ -221,7 +221,7 @@ Made-up content: tools/screens_seed.sh (done).
 - `096.png` small-phone: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
 - `097.png` small-phone: Settings › Privacy and security › Lock exports and backups (switched)
-  - Lock exports and backups: switched on, then back
+  - Lock exports and backups: switched (no change shown), then back
 - `098.png` small-phone: Settings › Help
   - Help: opened Help
   - Does it keep recording with the screen off?: did nothing on screen

@@ -1,9 +1,9 @@
 # screens-rust-small-phone: success
 
-- commit: e9dfc7c2952624a18880171685035b9030208236
+- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50373319595
-- time: 2026-12-18T21:08:42Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
+- time: 2026-12-19T07:09:34Z
 
 ## Errors
 ```
@@ -94,7 +94,7 @@ walk: small-phone: Settings › Language and region › Format › Temperature, 
 walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
 walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
