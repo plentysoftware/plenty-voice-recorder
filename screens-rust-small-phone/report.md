@@ -202,27 +202,26 @@ Made-up content: tools/screens_seed.sh (done).
   - Time format, Region default: 12-hour: opened a dialog
 - `087.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `088.png` small-phone: Settings › Format
-  - Format: opened Format
-- `089.png` small-phone: Settings › Privacy and security
+  - Format: did nothing on screen
+- `088.png` small-phone: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `090.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+- `089.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `091.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+- `090.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `092.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+- `091.png` small-phone: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `093.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `092.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `094.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+- `093.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `095.png` small-phone: Settings › Privacy and security › Share privately (switched)
+- `094.png` small-phone: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `096.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+- `095.png` small-phone: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `097.png` small-phone: Settings › Privacy and security › Lock exports and backups (switched)
+- `096.png` small-phone: Settings › Privacy and security › Lock exports and backups (switched)
   - Lock exports and backups: switched (no change shown), then back
-- `098.png` small-phone: Settings › Help
+- `097.png` small-phone: Settings › Help
   - Help: opened Help
   - Does it keep recording with the screen off?: did nothing on screen
   - What format are recordings, and how big?: did nothing on screen
@@ -237,11 +236,11 @@ Made-up content: tools/screens_seed.sh (done).
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `099.png` small-phone: Settings › About
+- `098.png` small-phone: Settings › About
   - About: opened About
-- `100.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+- `099.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `101.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+- `100.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

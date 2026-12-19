@@ -1,9 +1,9 @@
 # screens-rust-small-phone: success
 
-- commit: 560c3d0a0f8dc3e7a1c8db08df0e4e07989806fc
+- commit: 09a41c9445b65883de1eda15ca285d3051d22015
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50453250769
-- time: 2026-12-19T07:09:34Z
+- run: https://github.com/plentysoftware/plenty-voice-recorder/actions/runs/50462863674
+- time: 2026-12-19T08:56:15Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-101 screenshots, 0 problems: out/report.md
+100 screenshots, 0 problems: out/report.md
 ```
