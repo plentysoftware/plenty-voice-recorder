@@ -1,0 +1,229 @@
+# Screens check: org.plentysoftware.recorder.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+Made-up content: tools/screens_seed.sh (done).
+
+## large-text
+
+- `001.png` large-text: Join Plenty Connect
+- `002.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` large-text: main screen
+- `005.png` large-text: Settings
+- `006.png` large-text: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `007.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `008.png` large-text: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `009.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `012.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `013.png` large-text: Settings › Your data
+  - Your data: opened Your data
+- `014.png` large-text: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `015.png` large-text: Settings › Your data › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+  - Transfer between devices: did nothing on screen
+  - Bring in a Plenty Voice Recorder file. A .zip made by Plenty Voice Recorder (Your data, Choose what to export, or Share).: opened another app or Android's own screen
+  - Save every recording as a file. One .zip with every recording, its transcript and markers. Any size.: opened another app or Android's own screen
+  - Save recordings to a folder: opened another app or Android's own screen
+  - Add recordings from a folder: opened another app or Android's own screen
+- `016.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+  - Backups: did nothing on screen
+- `017.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `018.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `019.png` large-text: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `020.png` large-text: Settings › Recording
+  - Recording: opened Recording
+- `021.png` large-text: Settings › Recording › Format, M4A: small, plays everywhere (over the page)
+  - Format, M4A: small, plays everywhere: opened a dialog
+- `022.png` large-text: Settings › Recording › Quality, High · 128 kbps (over the page)
+  - Quality, High · 128 kbps: opened a dialog
+- `023.png` large-text: Settings › Recording › Channels, Mono (one channel) (over the page)
+  - Channels, Mono (one channel): opened a dialog
+  - Microphone, Automatic: did nothing on screen
+- `024.png` large-text: Settings › Recording › Keep the screen on. While the recording screen is open. (switched)
+  - Keep the screen on. While the recording screen is open.: switched on, then back
+- `025.png` large-text: Settings › Recording › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `026.png` large-text: Settings › Recording › Start recording straight away (switched)
+  - Start recording straight away: switched (no change shown), then back
+  - Save where each recording was made: opened another app or Android's own screen
+- `027.png` large-text: Settings › Recording › Skip silence (switched)
+  - Skip silence: switched on, then back
+- `028.png` large-text: Settings › Transcription
+  - Transcription: opened Transcription
+- `029.png` large-text: Settings › Transcription › Transcription (switched)
+  - Transcription: switched on, then back
+- `030.png` large-text: Settings › Transcription › Start transcribing when recording starts (switched)
+  - Start transcribing when recording starts: switched on, then back
+- `031.png` large-text: Settings › Transcription › English-39, Download · 44 MB (over the page)
+  - English-39, Download · 44 MB: opened a dialog
+- `032.png` large-text: Settings › Transcription › English-74 (recommended), Download · 82 MB (over the page)
+  - English-74 (recommended), Download · 82 MB: opened a dialog
+- `033.png` large-text: Settings › Transcription › English-244, Download · 264 MB (over the page)
+  - English-244, Download · 264 MB: opened a dialog
+  - Import a model file: opened another app or Android's own screen
+  - More models on FUTO's site: opened another app or Android's own screen
+- `034.png` large-text: Settings › Notifications
+  - Notifications: opened Notifications
+- `035.png` large-text: Settings › Notifications › While recording. With Pause, Mark and Save (switched)
+  - While recording. With Pause, Mark and Save: switched on, then back
+- `036.png` large-text: Settings › Notifications › While recording (switched)
+  - While recording: switched on, then back
+- `037.png` large-text: Settings › Notifications › Transcribing. How far it has got, with Stop (switched)
+  - Transcribing. How far it has got, with Stop: switched on, then back
+- `038.png` large-text: Settings › Notifications › Transcribing (switched)
+  - Transcribing: switched on, then back
+- `039.png` large-text: Settings › Notifications › When a recording stops by itself. The phone filled up, or the app was closed (switched)
+  - When a recording stops by itself. The phone filled up, or the app was closed: switched on, then back
+- `040.png` large-text: Settings › Notifications › When a recording stops by itself (switched)
+  - When a recording stops by itself: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `041.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Microphone, Not allowed. To record when you tap Record, from the phone's microphone or one you plug in or pair. Nothing is recorded otherwise.: opened another app or Android's own screen
+  - Camera, Not allowed. To scan QR codes: joining Plenty Connect, pairing with another device, and receiving a recording from another device. Never for photos.: opened another app or Android's own screen
+  - Where, Not allowed. To save where each recording was made, only if you switch on Save where it was recorded (Settings, Recording). It goes nowhere but your own server and your other phone, and nobody else sees it.: opened another app or Android's own screen
+- `042.png` large-text: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `043.png` large-text: Settings › Make it yours › Add a widget (over the page)
+  - Add a widget: opened a dialog
+  - Add Quick record to the home screen: opened another app or Android's own screen
+- `044.png` large-text: Settings › Make it yours › Add Quick record to quick settings (over the page)
+  - Add Quick record to quick settings: opened a dialog
+  - Widget style, Match the app: did nothing on screen
+- `045.png` large-text: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `046.png` large-text: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+  - Accent: did nothing on screen
+- `047.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `048.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+  - Corners, Round: did nothing on screen
+- `049.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `050.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `051.png` large-text: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `052.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `053.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `054.png` large-text: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `055.png` large-text: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `056.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `057.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `058.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `059.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `060.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `061.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `062.png` large-text: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `063.png` large-text: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `064.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `065.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `066.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `067.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `068.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `069.png` large-text: Settings › Language and region › Format
+  - Format: opened Format
+- `070.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `071.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `072.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `073.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `074.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `075.png` large-text: Settings › Language and region › Format › Date format, Region default: 27/12/2026 (over the page)
+  - Date format, Region default: 27/12/2026: opened a dialog
+- `076.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `077.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `078.png` large-text: Settings › Format
+  - Format: opened Format
+- `079.png` large-text: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `080.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `081.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `082.png` large-text: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `083.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `084.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `085.png` large-text: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `086.png` large-text: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `087.png` large-text: Settings › Privacy and security › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+- `088.png` large-text: Settings › Help
+  - Help: opened Help
+  - Does it keep recording with the screen off?: did nothing on screen
+  - What format are recordings, and how big?: did nothing on screen
+  - How does transcription work? Is it private?: did nothing on screen
+  - Can I use a Bluetooth headset or another microphone?: did nothing on screen
+  - Where are my recordings? Can I copy them to my computer?: did nothing on screen
+  - How do I send a recording to someone?: did nothing on screen
+  - Are recordings saved to my server?: did nothing on screen
+  - Can my two phones keep the same recordings without a server?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `089.png` large-text: Settings › About
+  - About: opened About
+- `090.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `091.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
